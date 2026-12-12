@@ -46,3 +46,15 @@ next-env.d.ts
 .eslintcache
 .turbo
 .swc
+
+# local database
+*.db
+*.db-journal
+/data/
+
+# claude code local files
+.claude/settings.local.json
+.claude/worktrees/
+
+# generated from node_modules (scripts/copy-lottie-wasm.mjs)
+/public/animations/dotlottie-player.wasm

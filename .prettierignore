@@ -1,0 +1,8 @@
+.next
+node_modules
+public
+docs/assets
+package-lock.json
+docs
+src/components/ui
+.claude

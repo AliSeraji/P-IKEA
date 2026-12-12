@@ -1,0 +1,130 @@
+# CLAUDE.md
+
+Home-goods storefront for Shiraz, Iran, with an IKEA UAE–sourced catalog. Persian (fa-IR), RTL, prices in Toman, SMS OTP login.
+
+- **Source of truth:** `docs/PROJECT_PROMPT.md` (full brief). Read it before any new phase.
+- **Memory:** read `docs/memory/progress.md`, `decisions.md`, `open-questions.md` at the start of every session; update them at the end of every task.
+- **Work order:** phases in brief §1. Stop after each phase, summarize, and wait for approval.
+- **Next.js version:** 16.5 — APIs differ from older versions. Read `AGENTS.md` and the relevant guide in `node_modules/next/dist/docs/` before writing Next.js code.
+
+## Stack
+
+| Concern | Choice |
+|---|---|
+| Framework | Next.js 16.5 App Router, TypeScript strict, Turbopack, **Cache Components + Partial Prefetching on** |
+| UI | React 19, Tailwind CSS v4, shadcn/ui (`radix-nova` preset, RTL enabled, lucide icons) |
+| Animation | Tailwind for simple transitions; `motion/react` only for layout/gesture/exit animations |
+| Loader | `@lottiefiles/dotlottie-react`, dynamically imported |
+| State | Zustand (slices + one root store) |
+| Forms | react-hook-form + zod (shared client/server schemas) |
+| Lists | `@tanstack/react-virtual` for anything that can exceed ~50 items (rows: ~30) |
+| DB (dev) | SQLite + Drizzle behind repository interfaces (installed in Phase 2) |
+| Font | Vazirmatn via `next/font/google` |
+| Tests | Vitest |
+
+## Commands
+
+```
+npm run dev        # dev server (http://localhost:3000)
+npm run build      # production build
+npm run start      # serve the build
+npm run lint       # ESLint
+npm run typecheck  # tsc --noEmit
+npm test           # Vitest (run once)
+npm run test:watch
+npm run svg:optimize  # re-optimize docs/assets/background-pattern.svg into public/patterns/
+npm run lottie:wasm   # copy the Lottie WASM runtime into public/animations/ (also runs on install/dev/build)
+```
+
+## Folder structure
+
+```
+src/
+  app/                 routes, layouts, loading/error/not-found, robots.ts, sitemap.ts
+  components/ui/       shadcn primitives (generated; edit sparingly)
+  components/common/   shared app components (HorizontalList, Loader, JsonLd, CategoryTile, …)
+  components/layout/   Navbar, Footer, TorchBackground, MobileNav, …
+  features/<domain>/   feature components, hooks, server actions (auth, catalog, cart, checkout, admin)
+  store/               zustand root store + slices
+  lib/                 config (public), env (server), format, seo/, data/ (cached reads), repositories/, catalog/, cart/
+  hooks/               client hooks (useMediaQuery, usePrefersReducedMotion)
+  types/               domain types (Product, Category, Variant, Price)
+  mocks/               JSON fixtures matching the domain types
+public/
+  patterns/            background pattern (optimized SVG)
+  animations/          lottie files (loader)
+docs/
+  PROJECT_PROMPT.md    brief
+  memory/              progress, decisions, open questions
+```
+
+## Conventions
+
+### Rendering
+- Server Components by default. `"use client"` only at the smallest interactive leaf.
+- Cache Components is on: data access functions use `"use cache"` + `cacheLife(...)` (this replaces `export const revalidate`). Runtime APIs (`cookies`, `headers`, `searchParams`, uncached `params`) must sit inside `<Suspense>`.
+- Next 16 renamed `middleware.ts` to `proxy.ts`. `error.tsx` receives `{ error, retry }` (not `reset`).
+- Generated route types (`PageProps`, `LayoutProps`) come from `next typegen` (run by `npm run typecheck` and `next build`).
+- With Cache Components, routes stay mounted in React `<Activity>` after navigation: transient UI (menus, drawers, popovers) must close on navigation/hide (see `node_modules/next/dist/docs/app/guides/preserving-ui-state.md`). Use `useId` for DOM ids.
+- Server data (products, categories) is fetched on the server and passed as props. Never copy it into Zustand.
+
+### Zustand
+- One slice file per domain in `src/store/slices/`, typed with `StateCreator<AppState, [...], [], Slice>`.
+- One root store `useAppStore` in `src/store/index.ts` combining slices with a single `create()(persist(...))`.
+- Persist only `guestCart` and `guestWishlist`. The store uses `skipHydration`; `StoreHydrator` rehydrates after mount and sets `hasHydrated`. Components that show persisted data must check `hasHydrated` (avoids hydration mismatches).
+- Always use narrow selectors (`useAppStore((s) => s.x)`) or `useShallow` for several fields. Never subscribe to the whole store.
+- The store is only used in Client Components; never import it in server code.
+
+### Components
+- Shared components that take render functions (e.g. `HorizontalList`) have no `"use client"`, so Server Components can use them; their interactive part is a separate client component receiving rendered nodes.
+- `<Loader variant="page|section|inline" overlay? />` for full-page and blocking waits; skeletons for content areas.
+- Small, composable, reused. Extend an existing component through props before creating a new one.
+- `React.memo` for list items/cards; `useMemo`/`useCallback` only where they prevent real work.
+- No unnecessary comments: only a non-obvious "why".
+- No `any`.
+
+### Styling, RTL, i18n
+- `<html lang="fa" dir="rtl">`. Use logical utilities only (`ms-/me-/ps-/pe-/start-/end-/text-start`), never `left/right`.
+- Directional icons: author with LTR meaning (`ChevronRight` = forward) and add `rtl:-scale-x-100`.
+- All colors come from CSS variable tokens in `src/app/globals.css` (`--background`, `--card`, `--pattern-faint`, `--pattern-lit`, …). The final design is applied by changing tokens.
+- Show numbers/prices with `formatNumber`/`formatToman` from `src/lib/format.ts` (Persian digits). Normalize every numeric input with `toEnglishDigits` before validation.
+- Animate only `transform`/`opacity`; respect `prefers-reduced-motion` (`motion-safe:`/`motion-reduce:` variants).
+- High-frequency events (pointermove, scroll) never call `setState`: write CSS variables or refs inside `requestAnimationFrame`.
+
+### Performance
+- Virtualize long lists; paginate/infinite-scroll from the server.
+- `next/image` with correct `sizes`, lazy loading and placeholders; `priority` only on the LCP image.
+- Dynamic-import heavy client-only code (Lottie, admin, maps). Keep big libraries out of shared layouts.
+- Debounce search; keep filter/sort state in URL search params.
+- Off-screen home sections use `content-visibility: auto` (`.cv-auto` utility).
+
+### SEO (every page)
+- `export const metadata` / `generateMetadata` via `buildMetadata()` from `src/lib/seo/metadata.ts`: unique Persian title (≤ 60 chars) and description (≤ 160), canonical, OG/Twitter.
+- JSON-LD builders in `src/lib/seo/json-ld.ts`, rendered with `<JsonLd />`.
+- Add every public page to `src/app/sitemap.ts`; private routes are disallowed in `src/app/robots.ts` and `noindex`.
+- Missing entities call `notFound()`.
+- Use "IKEA" descriptively only; never imply this is the official IKEA store.
+
+### Security
+- Secrets are server-only (never `NEXT_PUBLIC_`). Server env is validated with zod in `src/lib/env.ts`; import it only from server code.
+- No secrets in code or git (`.env*.local` is git-ignored).
+
+## Environment variables
+
+See `.env.example`. Copy it to `.env.local`.
+
+| Variable | Scope | Notes |
+|---|---|---|
+| `NEXT_PUBLIC_SITE_URL` | public | Canonical origin for metadata, sitemap, JSON-LD |
+| `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` | public | Optional Search Console token |
+| `SMS_PROVIDER` | server | `console` (dev) or `ippanel` |
+| `IPPANEL_API_KEY` | server, secret | Required when `SMS_PROVIDER=ippanel` |
+| `IPPANEL_SENDER_NUMBER` | server | Required when `SMS_PROVIDER=ippanel` (not provided yet) |
+| `IPPANEL_PATTERN_CODE` | server | `efa0jtbqficph9i` — do not change |
+| `SESSION_SECRET` | server, secret | ≥ 32 chars (Phase 2) |
+| `ADMIN_PHONE_NUMBERS` | server | Comma-separated E.164 numbers bootstrapped as admins |
+| `DATABASE_URL` | server | SQLite file path (Phase 2) |
+| `TRANSLATOR_PROVIDER`, `TRANSLATOR_API_KEY` | server | Importer translation (Phase 6) |
+
+## Definition of done (every phase)
+`npm run build`, `npm run lint` and `npm test` pass; strict TS, no `any`; mobile + desktop, RTL correct, no layout shift, no hydration warnings; new public pages have metadata, canonical, JSON-LD and sitemap entries; `CLAUDE.md` and `docs/memory/*` updated.

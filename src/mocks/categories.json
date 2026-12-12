@@ -1,0 +1,498 @@
+[
+  {
+    "id": "cat-furniture",
+    "slug": "مبلمان",
+    "parentId": null,
+    "name": {
+      "fa": "مبلمان",
+      "en": "Furniture"
+    },
+    "intro": null,
+    "image": null,
+    "order": 0,
+    "seo": {
+      "title": null,
+      "description": null
+    }
+  },
+  {
+    "id": "cat-sofas",
+    "slug": "مبل-و-کاناپه",
+    "parentId": "cat-furniture",
+    "name": {
+      "fa": "مبل و کاناپه",
+      "en": "Sofas"
+    },
+    "intro": null,
+    "image": null,
+    "order": 0,
+    "seo": {
+      "title": null,
+      "description": null
+    }
+  },
+  {
+    "id": "cat-chairs",
+    "slug": "صندلی",
+    "parentId": "cat-furniture",
+    "name": {
+      "fa": "صندلی",
+      "en": "Chairs"
+    },
+    "intro": null,
+    "image": null,
+    "order": 1,
+    "seo": {
+      "title": null,
+      "description": null
+    }
+  },
+  {
+    "id": "cat-tables",
+    "slug": "میز",
+    "parentId": "cat-furniture",
+    "name": {
+      "fa": "میز",
+      "en": "Tables"
+    },
+    "intro": null,
+    "image": null,
+    "order": 2,
+    "seo": {
+      "title": null,
+      "description": null
+    }
+  },
+  {
+    "id": "cat-bedroom",
+    "slug": "اتاق-خواب",
+    "parentId": null,
+    "name": {
+      "fa": "اتاق خواب",
+      "en": "Bedroom"
+    },
+    "intro": null,
+    "image": null,
+    "order": 1,
+    "seo": {
+      "title": null,
+      "description": null
+    }
+  },
+  {
+    "id": "cat-beds",
+    "slug": "تخت-خواب",
+    "parentId": "cat-bedroom",
+    "name": {
+      "fa": "تخت خواب",
+      "en": "Beds"
+    },
+    "intro": null,
+    "image": null,
+    "order": 0,
+    "seo": {
+      "title": null,
+      "description": null
+    }
+  },
+  {
+    "id": "cat-wardrobes",
+    "slug": "کمد-لباس",
+    "parentId": "cat-bedroom",
+    "name": {
+      "fa": "کمد لباس",
+      "en": "Wardrobes"
+    },
+    "intro": null,
+    "image": null,
+    "order": 1,
+    "seo": {
+      "title": null,
+      "description": null
+    }
+  },
+  {
+    "id": "cat-mattresses",
+    "slug": "تشک",
+    "parentId": "cat-bedroom",
+    "name": {
+      "fa": "تشک",
+      "en": "Mattresses"
+    },
+    "intro": null,
+    "image": null,
+    "order": 2,
+    "seo": {
+      "title": null,
+      "description": null
+    }
+  },
+  {
+    "id": "cat-kitchen",
+    "slug": "آشپزخانه",
+    "parentId": null,
+    "name": {
+      "fa": "آشپزخانه",
+      "en": "Kitchen"
+    },
+    "intro": null,
+    "image": null,
+    "order": 2,
+    "seo": {
+      "title": null,
+      "description": null
+    }
+  },
+  {
+    "id": "cat-cookware",
+    "slug": "ظروف-پخت-و-پز",
+    "parentId": "cat-kitchen",
+    "name": {
+      "fa": "ظروف پخت و پز",
+      "en": "Cookware"
+    },
+    "intro": null,
+    "image": null,
+    "order": 0,
+    "seo": {
+      "title": null,
+      "description": null
+    }
+  },
+  {
+    "id": "cat-dinnerware",
+    "slug": "ظروف-غذاخوری",
+    "parentId": "cat-kitchen",
+    "name": {
+      "fa": "ظروف غذاخوری",
+      "en": "Dinnerware"
+    },
+    "intro": null,
+    "image": null,
+    "order": 1,
+    "seo": {
+      "title": null,
+      "description": null
+    }
+  },
+  {
+    "id": "cat-kitchen-storage",
+    "slug": "نظم‌دهی-آشپزخانه",
+    "parentId": "cat-kitchen",
+    "name": {
+      "fa": "نظم‌دهی آشپزخانه",
+      "en": "Kitchen storage"
+    },
+    "intro": null,
+    "image": null,
+    "order": 2,
+    "seo": {
+      "title": null,
+      "description": null
+    }
+  },
+  {
+    "id": "cat-storage",
+    "slug": "نگهداری-و-نظم‌دهی",
+    "parentId": null,
+    "name": {
+      "fa": "نگهداری و نظم‌دهی",
+      "en": "Storage & organisation"
+    },
+    "intro": null,
+    "image": null,
+    "order": 3,
+    "seo": {
+      "title": null,
+      "description": null
+    }
+  },
+  {
+    "id": "cat-bookcases",
+    "slug": "قفسه-کتاب",
+    "parentId": "cat-storage",
+    "name": {
+      "fa": "قفسه کتاب",
+      "en": "Bookcases"
+    },
+    "intro": null,
+    "image": null,
+    "order": 0,
+    "seo": {
+      "title": null,
+      "description": null
+    }
+  },
+  {
+    "id": "cat-boxes",
+    "slug": "جعبه-و-سبد",
+    "parentId": "cat-storage",
+    "name": {
+      "fa": "جعبه و سبد",
+      "en": "Boxes & baskets"
+    },
+    "intro": null,
+    "image": null,
+    "order": 1,
+    "seo": {
+      "title": null,
+      "description": null
+    }
+  },
+  {
+    "id": "cat-shelving",
+    "slug": "شلف-و-قفسه",
+    "parentId": "cat-storage",
+    "name": {
+      "fa": "شلف و قفسه",
+      "en": "Shelving units"
+    },
+    "intro": null,
+    "image": null,
+    "order": 2,
+    "seo": {
+      "title": null,
+      "description": null
+    }
+  },
+  {
+    "id": "cat-lighting",
+    "slug": "روشنایی",
+    "parentId": null,
+    "name": {
+      "fa": "روشنایی",
+      "en": "Lighting"
+    },
+    "intro": null,
+    "image": null,
+    "order": 4,
+    "seo": {
+      "title": null,
+      "description": null
+    }
+  },
+  {
+    "id": "cat-ceiling-lamps",
+    "slug": "چراغ-سقفی",
+    "parentId": "cat-lighting",
+    "name": {
+      "fa": "چراغ سقفی",
+      "en": "Ceiling lamps"
+    },
+    "intro": null,
+    "image": null,
+    "order": 0,
+    "seo": {
+      "title": null,
+      "description": null
+    }
+  },
+  {
+    "id": "cat-table-lamps",
+    "slug": "چراغ-رومیزی",
+    "parentId": "cat-lighting",
+    "name": {
+      "fa": "چراغ رومیزی",
+      "en": "Table lamps"
+    },
+    "intro": null,
+    "image": null,
+    "order": 1,
+    "seo": {
+      "title": null,
+      "description": null
+    }
+  },
+  {
+    "id": "cat-floor-lamps",
+    "slug": "چراغ-ایستاده",
+    "parentId": "cat-lighting",
+    "name": {
+      "fa": "چراغ ایستاده",
+      "en": "Floor lamps"
+    },
+    "intro": null,
+    "image": null,
+    "order": 2,
+    "seo": {
+      "title": null,
+      "description": null
+    }
+  },
+  {
+    "id": "cat-decoration",
+    "slug": "دکوراسیون",
+    "parentId": null,
+    "name": {
+      "fa": "دکوراسیون",
+      "en": "Decoration"
+    },
+    "intro": null,
+    "image": null,
+    "order": 5,
+    "seo": {
+      "title": null,
+      "description": null
+    }
+  },
+  {
+    "id": "cat-mirrors",
+    "slug": "آینه",
+    "parentId": "cat-decoration",
+    "name": {
+      "fa": "آینه",
+      "en": "Mirrors"
+    },
+    "intro": null,
+    "image": null,
+    "order": 0,
+    "seo": {
+      "title": null,
+      "description": null
+    }
+  },
+  {
+    "id": "cat-vases",
+    "slug": "گلدان",
+    "parentId": "cat-decoration",
+    "name": {
+      "fa": "گلدان",
+      "en": "Vases"
+    },
+    "intro": null,
+    "image": null,
+    "order": 1,
+    "seo": {
+      "title": null,
+      "description": null
+    }
+  },
+  {
+    "id": "cat-frames",
+    "slug": "قاب-عکس",
+    "parentId": "cat-decoration",
+    "name": {
+      "fa": "قاب عکس",
+      "en": "Frames"
+    },
+    "intro": null,
+    "image": null,
+    "order": 2,
+    "seo": {
+      "title": null,
+      "description": null
+    }
+  },
+  {
+    "id": "cat-textiles",
+    "slug": "منسوجات",
+    "parentId": null,
+    "name": {
+      "fa": "منسوجات",
+      "en": "Textiles"
+    },
+    "intro": null,
+    "image": null,
+    "order": 6,
+    "seo": {
+      "title": null,
+      "description": null
+    }
+  },
+  {
+    "id": "cat-rugs",
+    "slug": "فرش-و-گلیم",
+    "parentId": "cat-textiles",
+    "name": {
+      "fa": "فرش و گلیم",
+      "en": "Rugs"
+    },
+    "intro": null,
+    "image": null,
+    "order": 0,
+    "seo": {
+      "title": null,
+      "description": null
+    }
+  },
+  {
+    "id": "cat-curtains",
+    "slug": "پرده",
+    "parentId": "cat-textiles",
+    "name": {
+      "fa": "پرده",
+      "en": "Curtains"
+    },
+    "intro": null,
+    "image": null,
+    "order": 1,
+    "seo": {
+      "title": null,
+      "description": null
+    }
+  },
+  {
+    "id": "cat-bedding",
+    "slug": "روتختی-و-ملحفه",
+    "parentId": "cat-textiles",
+    "name": {
+      "fa": "روتختی و ملحفه",
+      "en": "Bedding"
+    },
+    "intro": null,
+    "image": null,
+    "order": 2,
+    "seo": {
+      "title": null,
+      "description": null
+    }
+  },
+  {
+    "id": "cat-bathroom",
+    "slug": "حمام",
+    "parentId": null,
+    "name": {
+      "fa": "حمام",
+      "en": "Bathroom"
+    },
+    "intro": null,
+    "image": null,
+    "order": 7,
+    "seo": {
+      "title": null,
+      "description": null
+    }
+  },
+  {
+    "id": "cat-bathroom-storage",
+    "slug": "کابینت-حمام",
+    "parentId": "cat-bathroom",
+    "name": {
+      "fa": "کابینت حمام",
+      "en": "Bathroom storage"
+    },
+    "intro": null,
+    "image": null,
+    "order": 0,
+    "seo": {
+      "title": null,
+      "description": null
+    }
+  },
+  {
+    "id": "cat-towels",
+    "slug": "حوله",
+    "parentId": "cat-bathroom",
+    "name": {
+      "fa": "حوله",
+      "en": "Towels"
+    },
+    "intro": null,
+    "image": null,
+    "order": 1,
+    "seo": {
+      "title": null,
+      "description": null
+    }
+  }
+]
