@@ -18,7 +18,8 @@ Home-goods storefront for Shiraz, Iran, with an IKEA UAE–sourced catalog. Pers
 | State | Zustand (slices + one root store) |
 | Forms | react-hook-form + zod (shared client/server schemas) |
 | Lists | `@tanstack/react-virtual` for anything that can exceed ~50 items (rows: ~30) |
-| DB (dev) | SQLite + Drizzle behind repository interfaces (installed in Phase 2) |
+| DB (dev) | SQLite via libSQL (`@libsql/client`) + Drizzle, behind repository interfaces |
+| Auth | Own implementation: SMS OTP (IPPanel) + argon2 PIN, signed session cookie + DB session |
 | Font | Vazirmatn via `next/font/google` |
 | Tests | Vitest |
 
@@ -32,6 +33,10 @@ npm run lint       # ESLint
 npm run typecheck  # tsc --noEmit
 npm test           # Vitest (run once)
 npm run test:watch
+npm run db:generate   # SQL migration from src/lib/db/schema.ts into drizzle/ (applied automatically at server start)
+npm run db:migrate    # apply migrations manually
+npm run db:studio     # browse the dev database
+npm run sms:check     # read-only IPPanel check: sender lines + OTP pattern (never prints the key)
 npm run svg:optimize  # re-optimize docs/assets/background-pattern.svg into public/patterns/
 npm run lottie:wasm   # copy the Lottie WASM runtime into public/animations/ (also runs on install/dev/build)
 ```
@@ -47,6 +52,11 @@ src/
   features/<domain>/   feature components, hooks, server actions (auth, catalog, cart, checkout, admin)
   store/               zustand root store + slices
   lib/                 config (public), env (server), format, seo/, data/ (cached reads), repositories/, catalog/, cart/
+  lib/auth/            phone, OTP, PIN rules/hash, rate limiter, signed tokens, session, DAL, service, sms/
+  lib/db/              Drizzle schema, client, migrator
+  features/auth/       server actions + /auth flow components
+drizzle/               generated SQL migrations (commit them)
+data/                  dev SQLite file (git-ignored)
   hooks/               client hooks (useMediaQuery, usePrefersReducedMotion)
   types/               domain types (Product, Category, Variant, Price)
   mocks/               JSON fixtures matching the domain types
@@ -86,6 +96,7 @@ docs/
 ### Styling, RTL, i18n
 - `<html lang="fa" dir="rtl">`. Use logical utilities only (`ms-/me-/ps-/pe-/start-/end-/text-start`), never `left/right`.
 - Directional icons: author with LTR meaning (`ChevronRight` = forward) and add `rtl:-scale-x-100`.
+- Background is `#101114` and the pattern is drawn once, scaled to cover, never tiled (owner overrides of brief §6.4; see decisions.md).
 - All colors come from CSS variable tokens in `src/app/globals.css` (`--background`, `--card`, `--pattern-faint`, `--pattern-lit`, …). The final design is applied by changing tokens.
 - Show numbers/prices with `formatNumber`/`formatToman` from `src/lib/format.ts` (Persian digits). Normalize every numeric input with `toEnglishDigits` before validation.
 - Animate only `transform`/`opacity`; respect `prefers-reduced-motion` (`motion-safe:`/`motion-reduce:` variants).
@@ -108,6 +119,15 @@ docs/
 ### Security
 - Secrets are server-only (never `NEXT_PUBLIC_`). Server env is validated with zod in `src/lib/env.ts`; import it only from server code.
 - No secrets in code or git (`.env*.local` is git-ignored).
+- Never log OTP codes (except the dev `ConsoleSmsProvider`), PINs, the IPPanel key or session tokens.
+
+### Auth
+- Read the user with `getCurrentUser()`; guard pages/actions with `requireUser(returnTo)` / `requireAdmin(returnTo)` from `src/lib/auth/dal.ts`. `proxy.ts` is only an optimistic gate — **every** protected page, action and route handler re-checks on the server.
+- Session reads must sit inside `<Suspense>` (they read cookies). Users only ever see their own data: filter every query by the session user id.
+- Auth error messages stay generic (never reveal whether a number is registered).
+- Shared zod schemas live in `src/lib/auth/schemas.ts`; numeric inputs (phone, OTP, PIN) accept Persian/Arabic digits. Use `DigitCodeInput` for 6-digit fields.
+- Tunable limits (OTP TTL, attempts, rate limits, session length) are in `src/lib/auth/constants.ts`.
+- Redirect targets from the URL go through `safeRedirectPath()`.
 
 ## Environment variables
 
@@ -119,11 +139,11 @@ See `.env.example`. Copy it to `.env.local`.
 | `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` | public | Optional Search Console token |
 | `SMS_PROVIDER` | server | `console` (dev) or `ippanel` |
 | `IPPANEL_API_KEY` | server, secret | Required when `SMS_PROVIDER=ippanel` |
-| `IPPANEL_SENDER_NUMBER` | server | Required when `SMS_PROVIDER=ippanel` (not provided yet) |
-| `IPPANEL_PATTERN_CODE` | server | `efa0jtbqficph9i` — do not change |
-| `SESSION_SECRET` | server, secret | ≥ 32 chars (Phase 2) |
+| `IPPANEL_SENDER_NUMBER` | server | Required when `SMS_PROVIDER=ippanel`; must be one of the account's lines from `npm run sms:check`, e.g. `+985000125475` |
+| `IPPANEL_PATTERN_CODE` | server | `efa0jtbqficph9i` — do not change. Its OTP placeholder is `%user_code%` (`IPPANEL_OTP_PARAM`; owner override of the brief) |
+| `SESSION_SECRET` | server, secret | ≥ 32 chars; signs sessions and keys OTP hashes (required for auth) |
 | `ADMIN_PHONE_NUMBERS` | server | Comma-separated E.164 numbers bootstrapped as admins |
-| `DATABASE_URL` | server | SQLite file path (Phase 2) |
+| `DATABASE_URL` | server | libSQL URL, default `file:./data/dev.db` |
 | `TRANSLATOR_PROVIDER`, `TRANSLATOR_API_KEY` | server | Importer translation (Phase 6) |
 
 ## Definition of done (every phase)

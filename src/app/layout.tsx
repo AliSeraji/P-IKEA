@@ -10,6 +10,7 @@ import { toNavCategories } from "@/components/layout/nav-types";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { TorchBackground } from "@/components/layout/torch-background";
+import { SessionBridge } from "@/features/auth/components/session-bridge";
 import { SITE_CONFIG } from "@/lib/config";
 import { getCategoryTree } from "@/lib/data/categories";
 import { titles } from "@/lib/seo/metadata";
@@ -37,7 +38,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#454749",
+  themeColor: "#101114",
   colorScheme: "dark",
 };
 
@@ -51,10 +52,16 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       className={`dark ${vazirmatn.variable} h-full antialiased`}
       suppressHydrationWarning
     >
-      <body className="flex min-h-full flex-col pb-[calc(var(--bottom-nav-height)+env(safe-area-inset-bottom))] md:pb-0">
+      <body
+        className="flex min-h-full flex-col pb-[calc(var(--bottom-nav-height)+env(safe-area-inset-bottom))] md:pb-0"
+        suppressHydrationWarning
+      >
         <DirectionProvider dir="rtl">
           <TorchBackground />
           <StoreHydrator />
+          <Suspense fallback={null}>
+            <SessionBridge />
+          </Suspense>
           <a
             href="#main"
             className="sr-only z-50 rounded-md bg-primary px-4 py-2 text-primary-foreground focus:not-sr-only focus:fixed focus:start-4 focus:top-4"

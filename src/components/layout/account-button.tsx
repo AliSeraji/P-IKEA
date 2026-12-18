@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ChevronDown, UserRound } from "lucide-react";
+import { ChevronDown, LogOut, UserRound } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -11,6 +11,8 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { useLogout } from "@/features/auth/components/logout-button";
+import { toNationalPhone } from "@/lib/auth/phone";
 import { toPersianDigits } from "@/lib/format";
 import { useAppStore } from "@/store";
 
@@ -24,6 +26,7 @@ const ACCOUNT_LINKS = [
 
 export function AccountButton() {
   const user = useAppStore((state) => state.user);
+  const { logout, pending } = useLogout();
 
   if (!user) {
     return (
@@ -43,7 +46,7 @@ export function AccountButton() {
 
   const displayName =
     [user.firstName, user.lastName].filter(Boolean).join(" ") ||
-    toPersianDigits(user.phone.replace(/^\+98/, "0"));
+    toPersianDigits(toNationalPhone(user.phone));
 
   return (
     <DropdownMenu modal={false}>
@@ -66,6 +69,11 @@ export function AccountButton() {
             <Link href={link.href}>{link.label}</Link>
           </DropdownMenuItem>
         ))}
+        <DropdownMenuSeparator />
+        <DropdownMenuItem disabled={pending} onSelect={logout}>
+          <LogOut aria-hidden className="rtl:-scale-x-100" />
+          خروج
+        </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
   );

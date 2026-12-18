@@ -23,11 +23,28 @@ Status: ✅ done · 🔄 in progress · ⬜ todo
 - ✅ `npm run build`, `npm run lint`, `npm run typecheck`, `npm test` pass; checked in the browser (desktop + mobile, no hydration warnings from app code)
 
 ### Notes for later phases
-- Phase 2: `middleware.ts` is `proxy.ts` in Next 16. Wire `AccountButton` logout + session → `setUser`. Install Drizzle + SQLite.
 - Phase 3: add category/product entries to `sitemap.ts`; replace demo home rows with data-driven rows; search suggestions in the navbar; `ProductCard` with `next/image`.
 - Phase 4: mini-cart line previews; server cart sync + guest merge (`src/lib/cart/lines.ts` has the line helpers).
 
-## Phase 2 — Login & sign-up (SMS OTP + PIN) ⬜
+## Phase 2 — Login & sign-up (SMS OTP + PIN) ✅ (2026-12-18, awaiting review)
+- ✅ SQLite + Drizzle (libSQL): `users`, `otp_challenges`, `sessions`, `rate_limit_events`; migrations in `drizzle/`, applied at startup
+- ✅ Repository interfaces + SQLite implementations (`UserRepository`, `OtpChallengeRepository`, `SessionRepository`, `RateLimitStore`)
+- ✅ `SmsProvider` interface: `IppanelSmsProvider` (pattern SMS, timeout, failure handling, no secrets in logs) + `ConsoleSmsProvider`
+- ✅ Phone normalization to E.164 (Persian/Arabic digits, `09…`, `+98…`, `98…`, `0098…`)
+- ✅ OTP: random 6 digits, HMAC-hashed, 2 min TTL, single use, 5 attempts, resend cooldown 60 s
+- ✅ PIN: argon2id, trivial-PIN rules, lockout after 5 failures (OTP unlocks), forgot-PIN via OTP
+- ✅ Rate limits per number and per IP (send, verify, PIN)
+- ✅ Signed session cookie + DB session, `proxy.ts` optimistic gate for `/account`, `/checkout`, `/admin` + server re-check (`requireUser`/`requireAdmin`)
+- ✅ Admin bootstrap from `ADMIN_PHONE_NUMBERS`
+- ✅ Server actions: send OTP, verify OTP, set/reset PIN, PIN login, logout; `GET /api/auth/session`
+- ✅ `/auth` (phone → OTP → PIN login / PIN creation with optional name), safe `?redirect=`; `/account` protected page with logout
+- ✅ Header account menu shows the user and has logout; session mirrored into the store
+- ✅ Unit tests: phone, OTP, PIN rules, rate limiting, signed tokens, redirect validation, IPPanel provider (88 tests total)
+- ✅ Verified in the browser: sign-up, wrong/right OTP, trivial PIN rejected, PIN login with Persian digits, logout, protected redirect, open-redirect blocked, mobile layout
+
+### Notes for later phases
+- Phase 4: merge the guest cart into the server cart on login (brief §7.2.7 / §9.3). The hook point is `onSignedIn` in `src/features/auth/components/auth-flow.tsx`; `CartRepository` doesn't exist yet, so Phase 2 keeps the guest cart untouched.
+- Phase 5: `/account/security` (change PIN) can reuse `newPinSchema`, `hashPin`, `DigitCodeInput`; the account layout/side menu.
 ## Phase 3 — Catalog ⬜
 ## Phase 4 — Cart & checkout ⬜
 ## Phase 5 — User account ⬜

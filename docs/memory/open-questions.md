@@ -8,12 +8,13 @@
 ## Design
 - [ ] Final visual design (tokens in `src/app/globals.css`).
 - [ ] Torch background token values — please confirm or adjust:
-  - `--background: #454749`
+  - `--background: #101114` (confirmed by the owner)
   - `--pattern-faint: oklch(1 0 0 / 0.07)` (always-visible faint pattern)
   - `--pattern-lit: oklch(1 0 0 / 0.42)` (pattern under the torch)
   - `--torch-glow: oklch(1 0 0 / 0.06)` (soft glow, `mix-blend-mode: screen`)
   - torch radius `170px`
-  - Pattern is tiled at native size (1728×730); see decisions.md.
+  - Pattern is drawn once, scaled to cover the viewport, no tiling (confirmed by the owner); see decisions.md.
+  - The SVG's own fill is `#454749`; should the pattern tone be that gray instead of white at low opacity?
 - [ ] Lottie loader animation (`.lottie` or `.json`). Drop it in `public/animations/` and update `LOADER_ANIMATION_SRC` if the filename differs.
 - [ ] Trust badges for the footer (e.g. eNamad / Samandehi) — need the real badge codes after registration.
 
@@ -26,8 +27,14 @@
 - [ ] Social links (Instagram, Telegram, …).
 
 ## SMS / auth
-- [ ] `IPPANEL_SENDER_NUMBER` (sender line). Until provided, `SMS_PROVIDER=console`.
+- [x] `IPPANEL_SENDER_NUMBER` provided (2026-12-18), set in `.env.local`. Owner runs the first real send by switching `SMS_PROVIDER=ippanel`.
 - [ ] `IPPANEL_API_KEY` — put it in `.env.local` only (never in chat or git).
+- [x] IPPanel response format confirmed from the Edge docs (see decisions.md).
+- [x] Pattern placeholder: `%user_code%` (owner confirmed 2026-12-18) → `params.user_code`.
+- [ ] Pattern text: `efa0jtbqficph9i` is a **shared** IPPanel pattern whose text advertises "ثبت شماره کاپنل / kpanel.ir/ktag", not the store. Consider creating our own OTP pattern with the store name (and later an `@domain #code` line for Android autofill), then update `IPPANEL_PATTERN_CODE` / `IPPANEL_OTP_PARAM`.
+- [ ] Phone numbers to bootstrap as admins (`ADMIN_PHONE_NUMBERS` in `.env.local`).
+- [x] Rate limits — owner chose stricter (2026-12-18): send 1/min + 3/hour per number, 30/hour per IP; PIN lock 30 min after 5 failures (`src/lib/auth/constants.ts`).
+- [ ] Hosting: production must sit behind a reverse proxy that sets `X-Forwarded-For` (used for per-IP rate limits).
 
 ## Backend & data
 - [ ] External backend: when, and its API contract (repositories will be swapped).

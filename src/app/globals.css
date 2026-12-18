@@ -54,7 +54,7 @@
 :root {
   color-scheme: dark;
 
-  --background: #454749;
+  --background: #101114;
   --foreground: oklch(0.985 0 0);
 
   --surface: oklch(0.27 0.003 250);
@@ -97,7 +97,11 @@
   --torch-glow: oklch(1 0 0 / 0.06);
   --torch-radius: 170px;
   --pattern-image: url("/patterns/background-pattern.svg");
-  --pattern-size: 1728px 730px;
+  /* One copy of the 1728×730 pattern scaled to cover the viewport (no tiling), centered. */
+  --pattern-width: max(100vw, 100vh * 1728 / 730);
+  --pattern-height: max(100vh, 100vw * 730 / 1728);
+  --pattern-offset-x: calc((100vw - var(--pattern-width)) / 2);
+  --pattern-offset-y: calc((100vh - var(--pattern-height)) / 2);
 
   --header-utility-height: 2.25rem;
   --bottom-nav-height: 4rem;
@@ -133,18 +137,14 @@
 }
 
 @layer components {
-  .torch-faint,
-  .torch-lit {
-    mask-image: var(--pattern-image);
-    mask-size: var(--pattern-size);
-    mask-repeat: repeat;
-  }
-
   .torch-faint {
     position: absolute;
     inset: 0;
     background-color: var(--pattern-faint);
-    mask-position: 0 0;
+    mask-image: var(--pattern-image);
+    mask-size: var(--pattern-width) var(--pattern-height);
+    mask-repeat: no-repeat;
+    mask-position: var(--pattern-offset-x) var(--pattern-offset-y);
   }
 
   /*
@@ -183,12 +183,14 @@
         transparent 100%
       );
     mask-size:
-      var(--pattern-size),
+      var(--pattern-width) var(--pattern-height),
       100% 100%;
-    mask-repeat: repeat, no-repeat;
+    mask-repeat: no-repeat, no-repeat;
     mask-position:
-      calc(var(--torch-radius) - var(--torch-x, 0px))
-        calc(var(--torch-radius) - var(--torch-y, 0px)),
+      calc(var(--pattern-offset-x) + var(--torch-radius) - var(--torch-x, 0px))
+        calc(
+          var(--pattern-offset-y) + var(--torch-radius) - var(--torch-y, 0px)
+        ),
       0 0;
     mask-composite: intersect;
   }

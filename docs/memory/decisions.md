@@ -60,3 +60,39 @@ Amounts are stored as integer Toman. schema.org `priceCurrency` requires ISO 421
 
 ## 2026-12-13 — Sitemap lists only routes that exist
 Phase 1 sitemap contains only `/`. Category/product entries are added together with their pages in Phase 3, so the sitemap never lists 404s.
+
+## 2026-12-18 — Dev database: SQLite via Drizzle + libSQL
+`@libsql/client` (prebuilt native binaries, async API, works on Node 26 without a compiler) with `drizzle-orm/libsql`. `better-sqlite3` was skipped because it needs native builds per Node version. Schema in `src/lib/db/schema.ts`, migrations in `drizzle/` (`npm run db:generate`), applied automatically at server start from `instrumentation.ts`. All access goes through repository interfaces (`src/lib/repositories/auth-types.ts`), so the future backend replaces implementations only.
+
+## 2026-12-18 — Sessions: signed cookie + DB row
+Cookie `session` = HMAC-SHA256-signed payload `{sid, uid, role, exp}` (30 days), httpOnly, SameSite=Lax, Secure in production (Safari drops Secure cookies on http://localhost). The DB stores only `sha256(sid)`, so logout/revocation works and a leaked DB can't be replayed. `proxy.ts` (Next 16's middleware) verifies only the signature/expiry/role (no DB, per Next guidance); every protected page and action re-checks the DB through `getCurrentUser`/`requireUser`/`requireAdmin` (`src/lib/auth/dal.ts`). No Auth.js: phone-OTP + PIN doesn't fit its providers well and a small signed session is easier to audit. Session reads call `await io()` before checking expiry so the clock read stays out of Cache Components' static shell.
+
+## 2026-12-18 — OTP and PIN storage
+OTP: `crypto.randomInt`, stored as HMAC-SHA256 keyed with `SESSION_SECRET` (a plain hash of a 6-digit code is brute-forceable from a DB leak), 2-minute TTL, single use (atomic `consumed_at` update), max 5 attempts (atomic counter), a new send replaces older codes. PIN: argon2id via `@node-rs/argon2` (prebuilt). PIN login for an unknown number verifies against a dummy hash so timing doesn't reveal registration.
+
+## 2026-12-18 — Rate limits (SQLite sliding window)
+`RateLimiter` over a `RateLimitStore` (`rate_limit_events` table; in-memory store for tests). Rules in `src/lib/auth/constants.ts`: send OTP 1/60 s and 3/h per number, 30/h per IP; verify 10/15 min per number, 60/15 min per IP; PIN 5 failures/30 min per number (the lockout), 30 attempts/15 min per IP. Per-IP limits are generous because Iranian mobile carriers use carrier-grade NAT. A failed SMS send releases the per-number hits (no cooldown) but keeps the per-IP hit. PIN failures are counted per phone number whether or not the account exists, so the lockout doesn't reveal registration; a verified OTP clears the lockout. Client IP comes from `X-Forwarded-For` — production must run behind a proxy that sets it.
+
+## 2026-12-18 — Auth flow between OTP and PIN creation
+After OTP verification, new users (and users without a PIN, or resetting it) get a 10-minute signed `auth_flow` cookie proving the phone was verified; `completePinSetupAction` requires it. Existing users with a PIN are signed in directly after OTP. The phone step also offers "login with PIN" for everyone (generic error if wrong), so a rate-limited or SMS-less user is never stuck. That link opens a sign-in form with its own phone + PIN fields (the typed phone is only a prefill, never validated first), per owner feedback on 2026-12-18; the phone input is the shared `PhoneField`. As the brief requires, the OTP screen offers the PIN fallback only when the account has a PIN; this tells a requester that the number is registered, but only after a rate-limited OTP send.
+
+## 2026-12-18 — Auth UI
+One client `AuthFlow` on `/auth` with steps phone → otp → pin / create_pin; server actions in `src/features/auth/actions.ts` validate with the same zod schemas as the forms (`src/lib/auth/schemas.ts`). `DigitCodeInput` wraps shadcn `InputOTP`: LTR boxes, Persian/Arabic digits accepted and normalized (also on paste), Persian digits displayed, `autocomplete="one-time-code"` for Web OTP autofill, masked mode for PINs. The flow resets in a `useLayoutEffect` cleanup because Cache Components keeps hidden routes mounted. The layout streams a `SessionBridge` (behind `Suspense`) that mirrors the session user into the Zustand store; the store's `signOut()` clears user, user cart and user favorites (guest copies stay).
+
+## 2026-12-18 — IPPanel response handling (unconfirmed)
+docs.ippanel.com returned HTTP 502 while building this phase, so the response format couldn't be confirmed. The provider treats any non-2xx status, network error, 10 s timeout, or a body with `meta.status === false` as a failure and logs status/`meta.message_code`/`meta.message` server-side only (never the code or key). To re-check against the docs or a real send (open-questions.md).
+
+## 2026-12-18 — Console SMS provider
+`SMS_PROVIDER=console` prints the OTP to the server console, as the brief specifies for development. Never use it in a real deployment: codes would end up in server logs.
+
+## 2026-12-18 — Background #101114, pattern drawn once (supersedes the tiling and #454749 entries)
+Owner correction: the page background is `#101114`, and the pattern must not repeat. The SVG is now one copy scaled to **cover** the viewport and centered (`mask-repeat: no-repeat`). Its size and offset are CSS variables computed from the viewport (`--pattern-width/height/offset-x/offset-y` in `globals.css`) so the faint layer and the torch layer, which is a small moving box, use exactly the same geometry and stay aligned. On narrow portrait screens only the middle of the pattern shows, at roughly native scale. Surfaces (`--card`, `--header`, …) are now lighter than the background (elevated dark UI); white text on `#101114` is ≈ 18.7:1.
+
+## 2026-12-18 — IPPanel response format confirmed from the Edge docs
+Source: https://ippanelcom.github.io/Edge-Document/docs/send/pattern/ (owner-provided; docs.ippanel.com was down). It matches the implementation: `POST https://edge.ippanel.com/v1/api/send`, raw key in `Authorization`, E.164 `from_number` and `recipients` (one recipient), `params` keys must match the pattern's placeholders. Success is `{data:{message_outbox_ids:[…]}, meta:{status:true, message_code:"200-1"}}`; errors are `{data:null, meta:{status:false, message_code:"400-x", errors:{…}}}`. The provider now requires `meta.status === true` for success (a 2xx body without it counts as a failure).
+
+## 2026-12-18 — OTP goes in `params.user_code` (owner override of brief §7.1)
+The owner confirmed pattern `efa0jtbqficph9i` uses the placeholder `%user_code%`, not `code` as the brief states. The provider sends `params: { user_code: otp }`; the name is `IPPANEL_OTP_PARAM` in `src/lib/auth/constants.ts`. The pattern code itself is unchanged.
+
+## 2026-12-18 — IPPanel sender line and OTP format
+`npm run sms:check` (read-only: lists the account's lines and the pattern) showed the account's pattern lines are `+985000125475` and `+983000505` (alias "اطلاع‌رسانی و پترن"); the value first entered (`+985000125675`) was a typo, which caused `400-2 "سر شماره ارسالی معتبر نمی باشد"`. `.env.local` now uses `+985000125475`. Pattern `efa0jtbqficph9i` is active, type `otp`, shared, with one variable `user_code` of type **integer**, so OTPs are generated in 100000–999999 (no leading zero that an integer would drop).

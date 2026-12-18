@@ -11,7 +11,7 @@ Persian (fa-IR) and right-to-left UI · Prices in Toman · SMS one-time-code log
 ![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-38BDF8?logo=tailwindcss&logoColor=white)
-![Status](https://img.shields.io/badge/status-Phase_1_of_7-orange)
+![Status](https://img.shields.io/badge/status-Phase_2_of_7-orange)
 
 </div>
 
@@ -35,7 +35,9 @@ Persian (fa-IR) and right-to-left UI · Prices in Toman · SMS one-time-code log
 
 ## Features
 
-**Available now (Phase 1 — foundation)**
+**Available now (Phases 1–2)**
+
+- 🔐 **Login & sign-up:** one `/auth` page for both. Enter a mobile number (Persian or English digits), receive a 6-digit SMS code (IPPanel), and create a 6-digit PIN for later logins. The PIN is the fallback when an SMS doesn't arrive, and "forgot PIN" resets it with a fresh code. Codes are hashed, expire after 2 minutes and allow 5 attempts. Sends, verifications and PIN attempts are rate-limited, and PIN login locks after 5 failures. Sessions are signed httpOnly cookies backed by the database. `/account`, `/checkout` and `/admin` are protected in `proxy.ts` and again on the server.
 
 - 🧭 **App shell:** a sticky header that condenses on scroll, a category mega-menu on desktop and a drawer on mobile, a search box, a cart badge with a mini-cart preview, a bottom navigation bar on mobile, and a footer.
 - 🔦 **Torch-reveal background:** a faint pattern that lights up around the cursor. It uses CSS masks and never triggers React re-renders, and it turns off on touch devices and with reduced motion.
@@ -45,7 +47,7 @@ Persian (fa-IR) and right-to-left UI · Prices in Toman · SMS one-time-code log
 - 🗃️ **State:** one Zustand store split into auth, cart, wishlist and UI slices. The guest cart and favorites are saved in the browser.
 - 🌐 **Persian throughout:** right-to-left layout, Persian digits on display, and inputs that accept both Persian and English digits.
 
-**Planned:** SMS (OTP) and PIN login, the catalog with filters and search, cart and checkout, user account, an admin panel with an IKEA link importer that translates to Persian, and discount codes. See the [roadmap](#roadmap).
+**Planned:** the catalog with filters and search, cart and checkout, user account, an admin panel with an IKEA link importer that translates to Persian, and discount codes. See the [roadmap](#roadmap).
 
 ## Tech stack
 
@@ -58,8 +60,8 @@ Persian (fa-IR) and right-to-left UI · Prices in Toman · SMS one-time-code log
 | State | [Zustand](https://zustand.docs.pmnd.rs) |
 | Forms & validation | react-hook-form + [zod](https://zod.dev) |
 | Long lists | [TanStack Virtual](https://tanstack.com/virtual) |
-| Database (dev) | SQLite + Drizzle behind repository interfaces *(from Phase 2)* |
-| SMS | IPPanel pattern SMS *(from Phase 2)* |
+| Database (dev) | SQLite (libSQL) + Drizzle behind repository interfaces |
+| SMS | IPPanel pattern SMS (console provider for development) |
 | Font | [Vazirmatn](https://github.com/rastikerdar/vazirmatn) via `next/font` |
 | Testing | [Vitest](https://vitest.dev) |
 
@@ -77,7 +79,7 @@ npm run dev
 
 Open <http://localhost:3000>.
 
-For local development the defaults are enough: `SMS_PROVIDER=console` prints one-time codes to the server console, so no SMS account is needed.
+For local development, set `SESSION_SECRET` in `.env.local` (the command is in `.env.example`); the other defaults are enough. `SMS_PROVIDER=console` prints one-time codes to the server console, so no SMS account is needed. The SQLite database is created in `data/` on first start.
 
 ## Scripts
 
@@ -90,6 +92,10 @@ For local development the defaults are enough: `SMS_PROVIDER=console` prints one
 | `npm run typecheck` | Generate route types and run `tsc` |
 | `npm test` | Run the unit tests once (`npm run test:watch` to watch) |
 | `npm run format` | Format with Prettier |
+| `npm run db:generate` | Generate a SQL migration from `src/lib/db/schema.ts` (migrations apply automatically when the server starts) |
+| `npm run db:migrate` | Apply migrations manually |
+| `npm run db:studio` | Browse the development database |
+| `npm run sms:check` | Read-only IPPanel check: lists your sender lines and the OTP pattern (never prints the key) |
 | `npm run svg:optimize` | Re-optimize the background pattern into `public/patterns/` |
 | `npm run lottie:wasm` | Copy the Lottie runtime into `public/animations/` (runs automatically on install, dev and build) |
 
@@ -105,7 +111,7 @@ Copy `.env.example` to `.env.local`. **Never commit `.env.local`**; it is git-ig
 | `IPPANEL_API_KEY` | server, secret | Required when `SMS_PROVIDER=ippanel` |
 | `IPPANEL_SENDER_NUMBER` | server | Required when `SMS_PROVIDER=ippanel` |
 | `IPPANEL_PATTERN_CODE` | server | SMS template code |
-| `SESSION_SECRET` | server, secret | At least 32 random characters, used to sign sessions |
+| `SESSION_SECRET` | server, secret | At least 32 random characters, used to sign sessions and key OTP hashes |
 | `ADMIN_PHONE_NUMBERS` | server | Comma-separated phone numbers that get the admin role |
 | `DATABASE_URL` | server | SQLite file for development |
 | `TRANSLATOR_PROVIDER`, `TRANSLATOR_API_KEY` | server | Translation for the IKEA importer |
@@ -121,9 +127,9 @@ src/
     ui/                shadcn/ui primitives
     common/            shared components (HorizontalList, Loader, JsonLd, CategoryTile)
     layout/            header, footer, navigation, TorchBackground
-  features/            feature modules (auth, catalog, cart, checkout, admin), added per phase
+  features/            feature modules (auth now; catalog, cart, checkout, admin per phase)
   hooks/               client hooks
-  lib/                 config, env, formatting, SEO, data access, repositories, cart helpers
+  lib/                 config, env, formatting, SEO, auth (OTP, PIN, sessions, SMS), db (Drizzle schema), repositories, cart helpers
   mocks/               JSON fixtures that match the domain types
   store/               Zustand root store and slices
   types/               domain types (Product, Category, Variant, Price, …)
@@ -150,8 +156,8 @@ The reasoning behind each choice is in [`docs/memory/decisions.md`](docs/memory/
 | Phase | Scope | Status |
 |---|---|---|
 | 1 | Foundation: setup, conventions, app shell, SEO base | ✅ Done |
-| 2 | Login & sign-up with SMS OTP and a 6-digit PIN | ⬜ Next |
-| 3 | Catalog: home, categories, product lists, product details, search & filters | ⬜ |
+| 2 | Login & sign-up with SMS OTP and a 6-digit PIN | ✅ Done |
+| 3 | Catalog: home, categories, product lists, product details, search & filters | ⬜ Next |
 | 4 | Cart & checkout, keeping the guest cart after login | ⬜ |
 | 5 | User account: profile, orders, addresses, PIN, favorites | ⬜ |
 | 6 | Admin panel and IKEA link importer with Persian translation | ⬜ |

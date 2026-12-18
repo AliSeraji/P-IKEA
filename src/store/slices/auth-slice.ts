@@ -5,6 +5,8 @@ import type { AppState, AppStateMiddlewares } from "../types";
 export type AuthSlice = {
   user: SessionUser | null;
   setUser: (user: SessionUser | null) => void;
+  /** Drops the user and their server-mirrored cart/favorites; the guest copies stay. */
+  signOut: () => void;
 };
 
 export const createAuthSlice: StateCreator<
@@ -15,4 +17,5 @@ export const createAuthSlice: StateCreator<
 > = (set) => ({
   user: null,
   setUser: (user) => set({ user }),
+  signOut: () => set({ user: null, userCart: [], userWishlist: [] }),
 });
