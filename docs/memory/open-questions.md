@@ -51,3 +51,9 @@
 - [ ] Register the domain in Google Search Console, submit `/sitemap.xml`, and send the verification token (`NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`).
 - [ ] Create a Google Business Profile for the Shiraz store.
 - [ ] Analytics: which tool, if any (will be loaded without hurting performance).
+
+## Product card (Figma "light card", 2026-12-21)
+- [ ] Sale price: the design has no slot for `compareAtAmount` (old price). How should a discount look?
+- [ ] Low-stock / out-of-stock badge: not in the design (out of stock only disables the +).
+- [ ] Favorite (heart) button: brief §10.2 wants it on product cards; not in the design.
+- [ ] On phones (256 px card) the switch and + are 38 px tall: passes WCAG AA (24 px) but is under the 44 px guideline. Wider phone cards (`w-72`) would reach ~43 px.

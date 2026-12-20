@@ -23,3 +23,18 @@ export function formatNumber(value: number): string {
 export function formatToman(amount: number): string {
   return `${formatNumber(amount)} تومان`;
 }
+
+const thousandsFormatter = new Intl.NumberFormat("fa-IR", {
+  maximumFractionDigits: 3,
+});
+
+/** Compact price tag parts: 5_650_000 → { value: "۵٬۶۵۰", unit: "هزار تومان" }. */
+export function formatTomanParts(amount: number): {
+  value: string;
+  unit: string;
+} {
+  if (Math.abs(amount) < 1000) {
+    return { value: formatNumber(amount), unit: "تومان" };
+  }
+  return { value: thousandsFormatter.format(amount / 1000), unit: "هزار تومان" };
+}

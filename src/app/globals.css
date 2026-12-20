@@ -41,6 +41,14 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
+  --color-product-frame-from: var(--product-frame-from);
+  --color-product-frame-to: var(--product-frame-to);
+  --color-product-dim: var(--product-dim);
+  --color-glass-border: var(--glass-border);
+  --color-glass-chip: var(--glass-chip);
+  --color-glass-price: var(--glass-price);
+  --color-glass-button-from: var(--glass-button-from);
+  --color-glass-button-to: var(--glass-button-to);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -91,6 +99,16 @@
   --sidebar-accent-foreground: oklch(0.985 0 0);
   --sidebar-border: oklch(1 0 0 / 12%);
   --sidebar-ring: oklch(0.78 0 0);
+
+  /* Product card (Figma "light card"). */
+  --product-frame-from: #1b1b1b;
+  --product-frame-to: #676869;
+  --product-dim: rgb(0 0 0 / 0.82);
+  --glass-border: rgb(161 200 205 / 0.24);
+  --glass-chip: rgb(82 85 87 / 0.38);
+  --glass-price: rgb(90 97 100 / 0.43);
+  --glass-button-from: rgb(192 202 212 / 0.54);
+  --glass-button-to: rgb(232 255 247 / 0.54);
 
   --pattern-faint: oklch(1 0 0 / 0.07);
   --pattern-lit: oklch(1 0 0 / 0.42);

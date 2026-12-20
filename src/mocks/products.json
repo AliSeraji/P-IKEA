@@ -1,0 +1,260 @@
+[
+  {
+    "id": "prod-lamp-tripod-wood",
+    "slug": "چراغ-رومیزی-سه‌پایه-چوبی",
+    "name": {
+      "fa": "چراغ رومیزی سه‌پایه چوبی",
+      "en": "Wooden tripod table lamp"
+    },
+    "productType": {
+      "fa": "چراغ رومیزی",
+      "en": "Table lamp"
+    },
+    "description": {
+      "fa": "چراغ رومیزی سه‌پایه چوبی برای فضای دنج اتاق خواب و نشیمن.",
+      "en": "Wooden tripod table lamp for a cosy bedroom or living room."
+    },
+    "categoryId": "cat-table-lamps",
+    "images": [
+      {
+        "url": "/mocks/products/bedside-lamp.webp",
+        "alt": "چراغ رومیزی سه‌پایه چوبی روی میز کنار تخت",
+        "width": 900,
+        "height": 900,
+        "blurDataUrl": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAADQAQCdASoKAAoAA4BaJZACdADg+1uSAAD31u9C944bW/V+QPVaRqMcUDS+VPnDBfGheWl8f0tTboOsNgwjL87sn/6+LBEG4CHXB6voAAA="
+      }
+    ],
+    "price": {
+      "amount": 5650000,
+      "compareAtAmount": null
+    },
+    "variants": [],
+    "dimensions": [],
+    "materials": [],
+    "availability": "in_stock",
+    "stock": 12,
+    "maxPerOrder": null,
+    "source": null,
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "updatedAt": "2026-12-01T00:00:00.000Z"
+  },
+  {
+    "id": "prod-lamp-bedside-fabric",
+    "slug": "چراغ-خواب-کلاهک-پارچه‌ای",
+    "name": {
+      "fa": "چراغ خواب با کلاهک پارچه‌ای",
+      "en": "Bedside lamp with fabric shade"
+    },
+    "productType": {
+      "fa": "چراغ خواب",
+      "en": "Bedside lamp"
+    },
+    "description": {
+      "fa": "چراغ خواب با کلاهک پارچه‌ای برای فضای دنج اتاق خواب و نشیمن.",
+      "en": "Bedside lamp with fabric shade for a cosy bedroom or living room."
+    },
+    "categoryId": "cat-table-lamps",
+    "images": [
+      {
+        "url": "/mocks/products/bedside-lamp.webp",
+        "alt": "چراغ خواب با کلاهک پارچه‌ای روی میز کنار تخت",
+        "width": 900,
+        "height": 900,
+        "blurDataUrl": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAADQAQCdASoKAAoAA4BaJZACdADg+1uSAAD31u9C944bW/V+QPVaRqMcUDS+VPnDBfGheWl8f0tTboOsNgwjL87sn/6+LBEG4CHXB6voAAA="
+      }
+    ],
+    "price": {
+      "amount": 3890000,
+      "compareAtAmount": null
+    },
+    "variants": [],
+    "dimensions": [],
+    "materials": [],
+    "availability": "in_stock",
+    "stock": 20,
+    "maxPerOrder": null,
+    "source": null,
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "updatedAt": "2026-12-01T00:00:00.000Z"
+  },
+  {
+    "id": "prod-lamp-reading-minimal",
+    "slug": "چراغ-مطالعه-مینیمال",
+    "name": {
+      "fa": "چراغ مطالعه مینیمال",
+      "en": "Minimal reading lamp"
+    },
+    "productType": {
+      "fa": "چراغ مطالعه",
+      "en": "Reading lamp"
+    },
+    "description": {
+      "fa": "چراغ مطالعه مینیمال برای فضای دنج اتاق خواب و نشیمن.",
+      "en": "Minimal reading lamp for a cosy bedroom or living room."
+    },
+    "categoryId": "cat-table-lamps",
+    "images": [
+      {
+        "url": "/mocks/products/bedside-lamp.webp",
+        "alt": "چراغ مطالعه مینیمال روی میز کنار تخت",
+        "width": 900,
+        "height": 900,
+        "blurDataUrl": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAADQAQCdASoKAAoAA4BaJZACdADg+1uSAAD31u9C944bW/V+QPVaRqMcUDS+VPnDBfGheWl8f0tTboOsNgwjL87sn/6+LBEG4CHXB6voAAA="
+      }
+    ],
+    "price": {
+      "amount": 4250000,
+      "compareAtAmount": null
+    },
+    "variants": [],
+    "dimensions": [],
+    "materials": [],
+    "availability": "low_stock",
+    "stock": 2,
+    "maxPerOrder": null,
+    "source": null,
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "updatedAt": "2026-12-01T00:00:00.000Z"
+  },
+  {
+    "id": "prod-lamp-floor-tripod",
+    "slug": "چراغ-ایستاده-سه‌پایه",
+    "name": {
+      "fa": "چراغ ایستاده سه‌پایه",
+      "en": "Tripod floor lamp"
+    },
+    "productType": {
+      "fa": "چراغ ایستاده",
+      "en": "Floor lamp"
+    },
+    "description": {
+      "fa": "چراغ ایستاده سه‌پایه برای فضای دنج اتاق خواب و نشیمن.",
+      "en": "Tripod floor lamp for a cosy bedroom or living room."
+    },
+    "categoryId": "cat-floor-lamps",
+    "images": [
+      {
+        "url": "/mocks/products/bedside-lamp.webp",
+        "alt": "چراغ ایستاده سه‌پایه روی میز کنار تخت",
+        "width": 900,
+        "height": 900,
+        "blurDataUrl": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAADQAQCdASoKAAoAA4BaJZACdADg+1uSAAD31u9C944bW/V+QPVaRqMcUDS+VPnDBfGheWl8f0tTboOsNgwjL87sn/6+LBEG4CHXB6voAAA="
+      }
+    ],
+    "price": {
+      "amount": 12400000,
+      "compareAtAmount": null
+    },
+    "variants": [],
+    "dimensions": [],
+    "materials": [],
+    "availability": "in_stock",
+    "stock": 6,
+    "maxPerOrder": null,
+    "source": null,
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "updatedAt": "2026-12-01T00:00:00.000Z"
+  },
+  {
+    "id": "prod-lamp-table-small",
+    "slug": "چراغ-رومیزی-کوچک",
+    "name": {
+      "fa": "چراغ رومیزی کوچک",
+      "en": "Small table lamp"
+    },
+    "productType": {
+      "fa": "چراغ رومیزی",
+      "en": "Table lamp"
+    },
+    "description": {
+      "fa": "چراغ رومیزی کوچک برای فضای دنج اتاق خواب و نشیمن.",
+      "en": "Small table lamp for a cosy bedroom or living room."
+    },
+    "categoryId": "cat-table-lamps",
+    "images": [
+      {
+        "url": "/mocks/products/bedside-lamp.webp",
+        "alt": "چراغ رومیزی کوچک روی میز کنار تخت",
+        "width": 900,
+        "height": 900,
+        "blurDataUrl": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAADQAQCdASoKAAoAA4BaJZACdADg+1uSAAD31u9C944bW/V+QPVaRqMcUDS+VPnDBfGheWl8f0tTboOsNgwjL87sn/6+LBEG4CHXB6voAAA="
+      }
+    ],
+    "price": {
+      "amount": 2150000,
+      "compareAtAmount": null
+    },
+    "variants": [],
+    "dimensions": [],
+    "materials": [],
+    "availability": "out_of_stock",
+    "stock": 0,
+    "maxPerOrder": null,
+    "source": null,
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "updatedAt": "2026-12-01T00:00:00.000Z"
+  },
+  {
+    "id": "prod-lamp-oak-shade",
+    "slug": "آباژور-پایه-بلوط",
+    "name": {
+      "fa": "آباژور با پایه بلوط",
+      "en": "Oak base lamp"
+    },
+    "productType": {
+      "fa": "آباژور",
+      "en": "Lamp"
+    },
+    "description": {
+      "fa": "آباژور با پایه بلوط برای فضای دنج اتاق خواب و نشیمن.",
+      "en": "Oak base lamp for a cosy bedroom or living room."
+    },
+    "categoryId": "cat-table-lamps",
+    "images": [
+      {
+        "url": "/mocks/products/bedside-lamp.webp",
+        "alt": "آباژور با پایه بلوط روی میز کنار تخت",
+        "width": 900,
+        "height": 900,
+        "blurDataUrl": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAADQAQCdASoKAAoAA4BaJZACdADg+1uSAAD31u9C944bW/V+QPVaRqMcUDS+VPnDBfGheWl8f0tTboOsNgwjL87sn/6+LBEG4CHXB6voAAA="
+      }
+    ],
+    "price": {
+      "amount": 7300000,
+      "compareAtAmount": null
+    },
+    "variants": [],
+    "dimensions": [],
+    "materials": [],
+    "availability": "in_stock",
+    "stock": 9,
+    "maxPerOrder": null,
+    "source": null,
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "updatedAt": "2026-12-01T00:00:00.000Z"
+  }
+]

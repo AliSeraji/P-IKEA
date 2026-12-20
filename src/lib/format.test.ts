@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   formatNumber,
   formatToman,
+  formatTomanParts,
   toEnglishDigits,
   toPersianDigits,
 } from "./format";
@@ -28,5 +29,25 @@ describe("formatNumber / formatToman", () => {
   it("uses Persian digits with grouping", () => {
     expect(formatNumber(1250000)).toBe("۱٬۲۵۰٬۰۰۰");
     expect(formatToman(98000)).toBe("۹۸٬۰۰۰ تومان");
+  });
+});
+
+describe("formatTomanParts", () => {
+  it("shows amounts from 1,000 Toman up in thousands", () => {
+    expect(formatTomanParts(5_650_000)).toEqual({
+      value: formatNumber(5_650),
+      unit: "هزار تومان",
+    });
+  });
+
+  it("keeps non-round amounts exact", () => {
+    expect(formatTomanParts(5_650_500).value).toBe(formatNumber(5_650.5));
+  });
+
+  it("uses plain Toman below 1,000", () => {
+    expect(formatTomanParts(950)).toEqual({
+      value: formatNumber(950),
+      unit: "تومان",
+    });
   });
 });

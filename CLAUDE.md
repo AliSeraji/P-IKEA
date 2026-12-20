@@ -47,7 +47,7 @@ npm run lottie:wasm   # copy the Lottie WASM runtime into public/animations/ (al
 src/
   app/                 routes, layouts, loading/error/not-found, robots.ts, sitemap.ts
   components/ui/       shadcn primitives (generated; edit sparingly)
-  components/common/   shared app components (HorizontalList, Loader, JsonLd, CategoryTile, …)
+  components/common/   shared app components (HorizontalList, Loader, JsonLd, CategoryTile, ProductCard, …)
   components/layout/   Navbar, Footer, TorchBackground, MobileNav, …
   features/<domain>/   feature components, hooks, server actions (auth, catalog, cart, checkout, admin)
   store/               zustand root store + slices
@@ -88,6 +88,8 @@ docs/
 ### Components
 - Shared components that take render functions (e.g. `HorizontalList`) have no `"use client"`, so Server Components can use them; their interactive part is a separate client component receiving rendered nodes.
 - `<Loader variant="page|section|inline" overlay? />` for full-page and blocking waits; skeletons for content areas.
+- Products are shown with `<ProductCard product sizes? />` (Figma "light card"; see decisions.md 2026-12-21). It scales with its width via container units, so set the width on the list item and pass a matching `sizes`. Product links use `productHref()`.
+- Figma designs: file `G6EMaPf6OBPGrR2EUwAl0B`. The connected Figma account allows only ~6 MCP calls a month: one `get_design_context` per component, and download assets right away (links expire after 7 days).
 - Small, composable, reused. Extend an existing component through props before creating a new one.
 - `React.memo` for list items/cards; `useMemo`/`useCallback` only where they prevent real work.
 - No unnecessary comments: only a non-obvious "why".
