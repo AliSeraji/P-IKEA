@@ -1,9 +1,14 @@
 import { CategoryTile } from "@/components/common/category-tile";
 import { HorizontalList } from "@/components/common/horizontal-list";
 import { JsonLd } from "@/components/common/json-ld";
+import {
+  ProductCard,
+  ProductCardSkeleton,
+} from "@/components/common/product-card";
 import { toNavCategories } from "@/components/layout/nav-types";
 import { SITE_CONFIG } from "@/lib/config";
 import { getCategoryTree } from "@/lib/data/categories";
+import { getFeaturedProducts } from "@/lib/data/products";
 import { formatNumber } from "@/lib/format";
 import {
   localBusinessJsonLd,
@@ -19,7 +24,11 @@ export const metadata = buildMetadata({
 });
 
 export default async function HomePage() {
-  const categories = toNavCategories(await getCategoryTree());
+  const [categoryTree, featuredProducts] = await Promise.all([
+    getCategoryTree(),
+    getFeaturedProducts(),
+  ]);
+  const categories = toNavCategories(categoryTree);
 
   return (
     <>
@@ -54,6 +63,16 @@ export default async function HomePage() {
             />
           )}
           itemWidth="w-40 md:w-52"
+        />
+
+        <HorizontalList
+          title="محصولات منتخب"
+          items={featuredProducts}
+          getKey={(product) => product.id}
+          renderItem={(product) => <ProductCard product={product} />}
+          renderSkeleton={() => <ProductCardSkeleton />}
+          itemWidth="w-64 md:w-80"
+          estimatedItemWidth={320}
         />
 
         {categories

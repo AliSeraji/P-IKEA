@@ -45,7 +45,10 @@ Status: ✅ done · 🔄 in progress · ⬜ todo
 ### Notes for later phases
 - Phase 4: merge the guest cart into the server cart on login (brief §7.2.7 / §9.3). The hook point is `onSignedIn` in `src/features/auth/components/auth-flow.tsx`; `CartRepository` doesn't exist yet, so Phase 2 keeps the guest cart untouched.
 - Phase 5: `/account/security` (change PIN) can reuse `newPinSchema`, `hashPin`, `DigitCodeInput`; the account layout/side menu.
-## Phase 3 — Catalog ⬜
+## Phase 3 — Catalog 🔄
+- ✅ `ProductCard` (`src/components/common/product-card/`) from the owner's Figma "light card" (2026-12-21): photo dimmed by default, light switch reveals it (150 ms), glass price chip in thousands of Toman (`formatTomanParts`), IKEA brand chip, add-to-cart (+) into the guest/user cart, disabled when out of stock; sizes scale with the card through container units (`cqw`)
+- ✅ Mock product repository (`src/mocks/products.json`, 6 lamps sharing one photo) + cached `getFeaturedProducts()`; home page "محصولات منتخب" row
+- ⬜ Product pages (`/products/[slug]` — card links 404 until then), category pages, search, sitemap entries
 ## Phase 4 — Cart & checkout ⬜
 ## Phase 5 — User account ⬜
 ## Phase 6 — Admin panel + IKEA importer ⬜

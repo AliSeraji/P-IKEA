@@ -96,3 +96,14 @@ The owner confirmed pattern `efa0jtbqficph9i` uses the placeholder `%user_code%`
 
 ## 2026-12-18 — IPPanel sender line and OTP format
 `npm run sms:check` (read-only: lists the account's lines and the pattern) showed the account's pattern lines are `+985000125475` and `+983000505` (alias "اطلاع‌رسانی و پترن"); the value first entered (`+985000125675`) was a typo, which caused `400-2 "سر شماره ارسالی معتبر نمی باشد"`. `.env.local` now uses `+985000125475`. Pattern `efa0jtbqficph9i` is active, type `otp`, shared, with one variable `user_code` of type **integer**, so OTPs are generated in 100000–999999 (no leading zero that an integer would drop).
+
+## 2026-12-21 — ProductCard from the Figma "light card"
+Source: Figma `HOME-SHOP (Copy)`, node `341:239` (variants light=off / light=on). Owner choices (2026-12-21):
+- **Every card starts dimmed** (82% black overlay); the light switch reveals the photo, 150 ms ease-out, as in the prototype. The switch is a client leaf (`aria-pressed`, `data-light`); the card reads it with CSS `:has()`, so the card itself stays a Server Component.
+- **IKEA logo kept on the brand chip**, by explicit owner decision, despite brief §439 ("no IKEA logo as ours"). It marks the product's brand, not the store; the footer's "not official IKEA" note stays. Revisit if a legal review says otherwise.
+- **Vazirmatn instead of the design's "Daal" font** (no licence/web files).
+- **No visible product name**, as designed: the name is in the link's screen-reader text and the image alt.
+- Layout is kept as drawn (price chip and + on the left, switch on the right in RTL), written with logical utilities (`end-*`, `pe-*`).
+- Proportions follow the 400×460 frame through container units (`@container` + `cqw`); text uses `clamp()` so it stays readable at 256 px (phones). Colors are tokens in `globals.css` (`--glass-*`, `--product-*`).
+- Price chip shows thousands of Toman (`۵٬۶۵۰ / هزار تومان`) via `formatTomanParts`; up to 3 decimals so non-round prices stay exact.
+- The + adds the first variant (or none) with quantity 1; a polite live region announces it. Out-of-stock disables it.
