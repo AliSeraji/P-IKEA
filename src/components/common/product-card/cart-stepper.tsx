@@ -14,13 +14,13 @@ type CartStepperProps = {
   className?: string;
 };
 
-const MOTION = "duration-300 ease-out motion-reduce:transition-none";
+const MOTION = "duration-100 ease-out motion-reduce:transition-none";
 
 // Each side is 52 of the 140 design units wide. From its resting place at the edge, the
 // box's centre is 84.6% of that width away, and its middle line another 34.6% inwards.
 const SIDE = cn(
   "absolute inset-y-0 grid w-[37.14%] touch-manipulation place-items-center transition-[translate,opacity] outline-none disabled:cursor-not-allowed",
-  "before:absolute before:inset-0 before:bg-glass-step before:transition-opacity before:duration-300 before:ease-out",
+  "before:absolute before:inset-0 before:bg-glass-step before:transition-opacity before:duration-100 before:ease-out",
   "before:ring-inset after:absolute after:inset-y-0 after:ring-inset",
   MOTION,
 );
@@ -108,16 +108,16 @@ export function CartStepper({
         onClick={increase}
         className={cn(
           SIDE,
-          "start-0",
+          "inset-s-0",
           isOpen
             ? cn(
-                OPEN_FEEDBACK,
-                "after:start-0 after:-end-[34.6%] disabled:opacity-50",
-              )
+              OPEN_FEEDBACK,
+              "after:start-0 after:-end-[34.6%] disabled:opacity-50",
+            )
             : cn(
-                CLOSED_FEEDBACK,
-                "translate-x-[84.6%] before:opacity-0 after:-inset-x-[84.6%] rtl:-translate-x-[84.6%]",
-              ),
+              CLOSED_FEEDBACK,
+              "translate-x-[84.6%] before:opacity-0 after:-inset-x-[84.6%] rtl:-translate-x-[84.6%]",
+            ),
         )}
       >
         <Glyph path="M12 0v24M0 12h24" />
@@ -134,7 +134,7 @@ export function CartStepper({
         <span
           key={shownQuantity}
           className={cn(
-            "motion-safe:animate-in motion-safe:duration-200 motion-safe:fade-in",
+            "motion-safe:animate-in motion-safe:duration-100 motion-safe:fade-in",
             lastStep === "down"
               ? "motion-safe:slide-in-from-top-3"
               : "motion-safe:slide-in-from-bottom-3",
