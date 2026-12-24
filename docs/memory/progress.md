@@ -57,3 +57,14 @@ Status: ✅ done · 🔄 in progress · ⬜ todo
 ## Phase 5 — User account ⬜
 ## Phase 6 — Admin panel + IKEA importer ⬜
 ## Phase 7 — Discount codes ⬜
+
+## Design pass — Figma home page (2026-12-24, awaiting review)
+- ✅ Header: 60 px glass bar, centered logo, menu / search / cart buttons; category drawer at every size
+- ✅ Background pattern near zero, placed as in Figma, never repeated
+- ✅ `ProductCard` frames per Figma (dark with light, dark without light, light `tone`); light switch only on `hasLight` products
+- ✅ Home: dark "محبوب‌ترین‌ها" row, light section with watermark logo, one row of small cards per category
+- ✅ Checked at 1728, 1280, 375 and 320 px
+- ⬜ Next: owner's further changes, then Phase 3 (filters, product pages, search)
+
+### 2026-12-25 changes
+- ✅ Footer removed, scroll arrows removed, popular row resized to match the other rows (scrolls, whole cards only)

@@ -1,6 +1,6 @@
 <div align="center">
 
-# فروشگاه خانه · Home Store
+# هوم شاپ · Home Shop
 
 **An online home-goods store for Shiraz, Iran, with a catalog sourced from IKEA UAE.**
 Persian (fa-IR) and right-to-left UI · Prices in Toman · SMS one-time-code login

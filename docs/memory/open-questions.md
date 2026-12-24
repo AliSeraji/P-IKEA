@@ -1,24 +1,25 @@
 # Open questions (waiting on the owner)
 
 ## Branding & domain
-- [ ] Final brand name (Persian + Latin). Placeholder: `SITE_CONFIG.name` in `src/lib/config.ts`.
-- [ ] Logo files (SVG preferred) and favicon / app icons.
+- [ ] Confirm the brand name "هوم شاپ" / "Home Shop" (taken from the Figma home page 2026-12-24; `SITE_CONFIG.name` in `src/lib/config.ts`).
+- [ ] Favicon / app icons. (Logo: exported from Figma to `public/brand/logo.svg`.)
 - [ ] Canonical domain (one HTTPS host; redirect `www`/non-`www`). Set `NEXT_PUBLIC_SITE_URL`.
 
 ## Design
 - [ ] Final visual design (tokens in `src/app/globals.css`).
 - [ ] Torch background token values — please confirm or adjust:
   - `--background: #101114` (confirmed by the owner)
-  - `--pattern-faint: oklch(1 0 0 / 0.07)` (always-visible faint pattern)
-  - `--pattern-lit: oklch(1 0 0 / 0.42)` (pattern under the torch)
-  - `--torch-glow: oklch(1 0 0 / 0.06)` (soft glow, `mix-blend-mode: screen`)
+  - `--pattern-faint: oklch(1 0 0 / 0.018)` (always-visible faint pattern)
+  - `--pattern-lit: oklch(1 0 0 / 0.05)` (pattern under the torch)
+  - `--torch-glow: oklch(1 0 0 / 0.015)` (soft glow, `mix-blend-mode: screen`)
   - torch radius `170px`
-  - Pattern is drawn once, scaled to cover the viewport, no tiling (confirmed by the owner); see decisions.md.
+  - Pattern is drawn once, placed as in the Figma home page, no tiling (confirmed by the owner); see decisions.md.
   - The SVG's own fill is `#454749`; should the pattern tone be that gray instead of white at low opacity?
 - [ ] Lottie loader animation (`.lottie` or `.json`). Drop it in `public/animations/` and update `LOADER_ANIMATION_SRC` if the filename differs.
-- [ ] Trust badges for the footer (e.g. eNamad / Samandehi) — need the real badge codes after registration.
+- [ ] The footer was removed (2026-12-25). Where should the "not the official IKEA store" note, contact details and trust badges go before launch?
+- [ ] Trust badges (e.g. eNamad / Samandehi) — need the real badge codes after registration.
 
-## Store info (footer + LocalBusiness JSON-LD)
+## Store info (LocalBusiness JSON-LD)
 - [ ] Store address in Shiraz, postal code.
 - [ ] Phone number(s), email.
 - [ ] Opening hours.

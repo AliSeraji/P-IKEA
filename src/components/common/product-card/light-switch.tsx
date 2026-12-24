@@ -7,25 +7,22 @@ import { cn } from "@/lib/utils";
 const SWITCH_IMAGE =
   "absolute inset-0 size-full transition-opacity duration-150 ease-out motion-reduce:transition-none";
 
-/** Lights the product photo; the card reads `data-light` through CSS `:has()`, so only this leaf re-renders. */
-export function LightSwitch({ className }: { className?: string }) {
-  const [isOn, setIsOn] = useState(false);
+/** Turns the lamp in the photo on and off; the card reads `data-light` through CSS `:has()`, so only this leaf re-renders. */
+export function LightSwitch({ productName }: { productName: string }) {
+  const [isOn, setIsOn] = useState(true);
 
   return (
     <button
       type="button"
       aria-pressed={isOn}
-      aria-label="روشن کردن نور تصویر"
+      aria-label={`روشن بودن نور ${productName}`}
       data-light={isOn ? "on" : "off"}
       onClick={() => setIsOn((value) => !value)}
-      className={cn(
-        "relative grid size-[max(2.75rem,15cqw)] place-items-start justify-center rounded-b-xs border-x-[0.6px] border-b-[0.6px] border-glass-border bg-linear-to-b from-glass-button-from to-glass-button-to pt-[max(0.375rem,2cqw)] backdrop-blur-[2px] outline-none focus-visible:ring-2 focus-visible:ring-ring",
-        className,
-      )}
+      className="relative grid size-(--tab-h) place-items-start justify-center rounded-b-xs border-x-[0.6px] border-b-[0.6px] border-glass-border bg-linear-to-b from-glass-button-from to-glass-button-to pt-[calc(var(--tab-h)*0.133)] backdrop-blur-[2px] outline-none focus-visible:ring-2 focus-visible:ring-ring"
     >
       <span
         aria-hidden
-        className="relative h-[max(1.95rem,10.5cqw)] w-[max(0.93rem,5cqw)]"
+        className="relative h-[calc(var(--tab-h)*0.7)] w-[calc(var(--tab-h)*0.333)]"
       >
         <Image
           src="/product-card/light-switch-off.svg"

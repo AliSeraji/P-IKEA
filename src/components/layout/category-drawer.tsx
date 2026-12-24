@@ -31,7 +31,7 @@ export function CategoryDrawer({ categories }: CategoryDrawerProps) {
           variant="ghost"
           size="icon-lg"
           aria-label="منوی دسته‌بندی‌ها"
-          className="size-11 md:hidden"
+          className="size-11"
         >
           <Menu aria-hidden className="size-5" />
         </Button>

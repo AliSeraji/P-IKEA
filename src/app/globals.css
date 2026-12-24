@@ -12,6 +12,7 @@
   --color-surface: var(--surface);
   --color-surface-foreground: var(--surface-foreground);
   --color-header: var(--header);
+  --color-header-scrolled: var(--header-scrolled);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -44,6 +45,8 @@
   --color-product-frame-from: var(--product-frame-from);
   --color-product-frame-to: var(--product-frame-to);
   --color-product-dim: var(--product-dim);
+  --color-product-frame-border: var(--product-frame-border);
+  --color-product-frame-light: var(--product-frame-light);
   --color-glass-border: var(--glass-border);
   --color-glass-chip: var(--glass-chip);
   --color-glass-price: var(--glass-price);
@@ -68,7 +71,9 @@
 
   --surface: oklch(0.27 0.003 250);
   --surface-foreground: oklch(0.985 0 0);
-  --header: oklch(0.27 0.003 250 / 0.88);
+  /* Figma "Top" bar at rest; denser once content scrolls under it so the white logo stays readable. */
+  --header: rgb(16 17 20 / 0.25);
+  --header-scrolled: rgb(16 17 20 / 0.86);
 
   --card: oklch(0.27 0.003 250);
   --card-foreground: oklch(0.985 0 0);
@@ -101,10 +106,12 @@
   --sidebar-border: oklch(1 0 0 / 12%);
   --sidebar-ring: oklch(0.78 0 0);
 
-  /* Product card (Figma "light card"). */
+  /* Product cards (Figma home page). */
   --product-frame-from: #1b1b1b;
   --product-frame-to: #676869;
   --product-dim: rgb(0 0 0 / 0.82);
+  --product-frame-border: #767778;
+  --product-frame-light: #c8cbd4;
   --glass-border: rgb(161 200 205 / 0.24);
   --glass-chip: rgb(82 85 87 / 0.38);
   --glass-price: rgb(90 97 100 / 0.43);
@@ -112,19 +119,35 @@
   --glass-button-to: rgb(232 255 247 / 0.54);
   --glass-step: rgb(192 202 212 / 0.1);
 
-  --pattern-faint: oklch(1 0 0 / 0.07);
-  --pattern-lit: oklch(1 0 0 / 0.42);
-  --torch-glow: oklch(1 0 0 / 0.06);
+  /* Near zero on purpose (owner request 2026-12-24). */
+  --pattern-faint: oklch(1 0 0 / 0.018);
+  --pattern-lit: oklch(1 0 0 / 0.05);
+  --torch-glow: oklch(1 0 0 / 0.015);
   --torch-radius: 170px;
   --pattern-image: url("/patterns/background-pattern.svg");
-  /* One copy of the 1728×730 pattern scaled to cover the viewport (no tiling), centered. */
-  --pattern-width: max(100vw, 100vh * 1728 / 730);
-  --pattern-height: max(100vh, 100vw * 730 / 1728);
+  /* One copy of the pattern (no tiling), placed as in Figma: 1730×730, centered, 40px from the top. */
+  --pattern-width: max(100vw, 1730px);
+  --pattern-height: calc(var(--pattern-width) * 730 / 1730);
   --pattern-offset-x: calc((100vw - var(--pattern-width)) / 2);
-  --pattern-offset-y: calc((100vh - var(--pattern-height)) / 2);
+  --pattern-offset-y: 40px;
 
-  --header-utility-height: 2.25rem;
   --bottom-nav-height: 4rem;
+}
+
+/* The light part of the Figma home page. The glass controls are flattened to the colour they have
+   on the dark background, so they look the same here instead of fading into the page. */
+.theme-light {
+  color-scheme: light;
+
+  --background: #f0f2f2;
+  --foreground: #1b1b1b;
+  --muted-foreground: #7c8791;
+  --secondary: #dfe3e6;
+  --secondary-foreground: #1b1b1b;
+  --border: rgb(27 27 27 / 0.12);
+  --ring: #5a6164;
+  --glass-button-from: #6f757c;
+  --glass-button-to: #85928f;
 }
 
 @layer base {

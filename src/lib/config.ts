@@ -13,9 +13,9 @@ export const SITE_CONFIG = {
   url: siteUrl,
   locale: "fa_IR",
   language: "fa",
-  // PLACEHOLDER brand name until the owner provides one (open-questions.md).
-  name: "فروشگاه خانه",
-  nameLatin: "Home Store",
+  // From the owner's Figma home page (logo and heading).
+  name: "هوم شاپ",
+  nameLatin: "Home Shop",
   tagline: "خرید محصولات ایکیا در شیراز",
   description:
     "خرید آنلاین محصولات ایکیا در شیراز: مبلمان، لوازم خانگی، آشپزخانه، روشنایی و دکوراسیون با قیمت به تومان و ارسال در شیراز.",
@@ -24,7 +24,7 @@ export const SITE_CONFIG = {
 } as const;
 
 // PLACEHOLDER values until the owner provides store details (open-questions.md).
-// null means "unknown": UI shows a placeholder and JSON-LD omits the field.
+// null means "unknown": JSON-LD omits the field.
 export const STORE_INFO = {
   city: "شیراز",
   region: "فارس",

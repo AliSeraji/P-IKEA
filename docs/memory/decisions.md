@@ -130,3 +130,24 @@ On phones the card is ~160 px wide, where the Figma proportions make the switch 
 
 ## 2026-12-24 — The card's + opens into a quantity stepper (Figma node `286:139`)
 Pressing + adds one, slides the + to the right and a − to the left, and the number rises between them (300 ms ease-out, `translate`/`opacity` only; the Figma node has no prototype timing). − at 1 removes the product and closes the stepper. Open/closed is derived from the cart, so it survives reloads and every card of the same product stays in sync. Replaces the old check-mark feedback. The glyphs are 24 of 400 design units with a 1 px line, as drawn. On phones the price tab and stepper are 88 px wide instead of 72 (`--tab-w` on the card) so each half is a 44 px touch target (a little less at 320 px). The tap area reaches under the number, but press and focus effects stay on the visible − / + square (owner request).
+
+## 2026-12-24 — Home page, header and cards from the Figma "Home" frame (owner request)
+Source: Figma `VB67tiRNQf2j5Rn861ytNR`, frame `5:2` (1728 px wide); small card with action: node `348:433`. Supersedes the parts of the 2026-12-21 card entry that differ.
+- **Header:** 60 px, `#101114` at 25% + 12 px blur, centered logo. The design has only the logo; the menu, search and cart buttons were added at the sides because desktop would otherwise have no way to reach categories or the cart. The utility bar, inline search field and category row are gone; the category drawer now works at every size. Once the page scrolls the bar goes to 86% so the white logo stays readable over the light section.
+- **Pattern near zero (owner):** `--pattern-faint` 1.8% white, `--pattern-lit` 5%, `--torch-glow` 1.5% (were 7 / 42 / 6). Placed as in Figma: one copy, 1730×730, centered, 40 px from the top; never tiled.
+- **Cards, three frames:** dark with light (gradient, `glass-border`, 2 px top corners, 8 px gap, photo `cover`); dark without light (same gradient, `#767778` border, 2 px on all corners, 3 px gap, white photo area, `contain`); light (`#c8cbd4`, 4 px corners, 1 px gap, 3 px photo corners, white, `contain`). `rounded-sm` is 6 px in this project, so the 4 px corners are written out.
+- **Light switch only on `Product.hasLight`** (owner). It starts **on**, as drawn in the frame; other products have no switch and no dimming. The importer (Phase 6) must set `hasLight`.
+- **Light home cards keep the price and −/+** although the frame doesn't draw them there (owner: "the plus and minus buttons will be the same as now"). `.theme-light` flattens the glass colours so the controls look the same on a light page.
+- **Not in the design, removed from home:** intro box and category tiles (tiles remain on `/categories`). The `h1` is the "هوم شاپ" heading plus screen-reader text for SEO.
+- **Not in the design, chosen here:** the phone layout, the footer (unchanged) and the row arrows. Other pages stay dark.
+- **Brand:** the design's logo and heading say "HOME SHOP / هوم شاپ", so `SITE_CONFIG.name` / `nameLatin` use it instead of the placeholder.
+- Mock photos of normal products are now drawings on white (`cutout-*.webp`), like the product photos the design expects.
+
+## 2026-12-25 — Footer and scroll arrows removed; popular row matches the others (owner request)
+- **No footer.** `site-footer.tsx` is deleted (last version in commit `d762898`). It carried the "not the official IKEA store" note, the address/phone placeholders and the trust-badge slots, so those have no place on the site now; see open-questions.md.
+- **No scroll arrows** on rows. Category rows still scroll by swipe, mouse drag, trackpad / Shift+wheel and the keyboard. This supersedes the arrow parts of the 2026-12-24 entry.
+- **Popular row:** same card size as every other row (the large 400 px Figma card is no longer used on the home page). It scrolls like the other rows and shows whole cards only (4, 3 on small tablets, 2 on phones). "Only cards that fully fit" means no half-visible cards, **not** a fixed row: the owner rejected a non-scrolling version. `ProductCard size="small"` gives the dark card the small frame's price, button and chip sizes.
+- **Rows show whole cards only:** widths come from `--row-cols` in `src/app/page.tsx`; below `lg` the gap equals the side inset so no sliver of the next card shows.
+
+## 2026-12-25 — Photo gap is 2 px (owner request)
+On the dark cards the gap between the photo and the border is a fixed 2 px at every size (Figma had 8 px with light, 3 px without, scaled with the card). The light home cards have no gap: their photo touches the 1 px frame, as in Figma.

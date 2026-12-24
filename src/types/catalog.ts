@@ -53,6 +53,8 @@ export type Product = {
   productType: LocalizedText;
   description: LocalizedText;
   categoryId: string;
+  /** Lamps and other items that light up: their card gets an on/off switch. */
+  hasLight: boolean;
   images: ImageAsset[];
   price: Price;
   variants: Variant[];

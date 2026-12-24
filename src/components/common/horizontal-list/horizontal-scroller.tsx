@@ -5,12 +5,10 @@ import {
   type KeyboardEvent,
   type ReactNode,
   useCallback,
-  useRef,
   useState,
 } from "react";
 import { useDirection } from "@/components/ui/direction";
 import { cn } from "@/lib/utils";
-import { ScrollControls } from "./scroll-controls";
 import { useDragScroll } from "./use-drag-scroll";
 
 export type ScrollerItem = {
@@ -24,8 +22,8 @@ type HorizontalScrollerProps = {
   itemClassName: string;
   virtualize: boolean;
   estimatedItemWidth: number;
-  showControls: boolean;
-  header: ReactNode;
+  title: ReactNode;
+  action: ReactNode;
   emptyContent: ReactNode;
 };
 
@@ -39,35 +37,16 @@ export function HorizontalScroller({
   itemClassName,
   virtualize,
   estimatedItemWidth,
-  showControls,
-  header,
+  title,
+  action,
   emptyContent,
 }: HorizontalScrollerProps) {
   const isRtl = useDirection() === "rtl";
-  const viewportRef = useRef<HTMLDivElement>(null);
-  // State (not only a ref): the virtualizer must re-render once the element exists,
-  // because a child's layout effect runs before the parent's ref is attached.
-  const [viewportElement, setViewportElement] = useState<HTMLDivElement | null>(
-    null,
-  );
-  const attachViewport = useCallback((element: HTMLDivElement | null) => {
-    viewportRef.current = element;
-    setViewportElement(element);
-  }, []);
+  // State, not a ref: the virtualizer must re-render once the element exists, because a
+  // child's layout effect runs before the parent's ref is attached.
+  const [viewport, setViewport] = useState<HTMLDivElement | null>(null);
 
-  useDragScroll(viewportElement, !virtualize);
-
-  const scrollByPage = useCallback(
-    (step: 1 | -1) => {
-      const viewport = viewportRef.current;
-      if (!viewport) return;
-      const towardEnd = isRtl ? -1 : 1;
-      viewport.scrollBy({
-        left: step * towardEnd * viewport.clientWidth * 0.9,
-      });
-    },
-    [isRtl],
-  );
+  useDragScroll(viewport, !virtualize);
 
   const onKeyDown = useCallback(
     (event: KeyboardEvent<HTMLElement>) => {
@@ -101,24 +80,22 @@ export function HorizontalScroller({
   );
 
   return (
-    <div className="flex flex-col gap-3">
-      {(header || showControls) && (
-        <div className="flex items-center justify-between gap-4 px-4 md:px-0">
-          {header ?? <span />}
-          {showControls && (
-            <ScrollControls viewport={viewportElement} onStep={scrollByPage} />
-          )}
+    <div className="flex flex-col gap-(--row-header-gap)">
+      {(title || action) && (
+        <div className="flex items-center gap-4 px-[calc(var(--row-inset)+var(--row-title-inset))]">
+          {title}
+          {action && <div className="ms-auto shrink-0">{action}</div>}
         </div>
       )}
       {emptyContent ? (
-        <div className="px-4 md:px-0">{emptyContent}</div>
+        <div className="px-(--row-inset)">{emptyContent}</div>
       ) : (
         <div
-          ref={attachViewport}
+          ref={setViewport}
           className={cn(
             // `relative` contains absolutely positioned descendants (e.g. sr-only text); without it
             // they escape the row's clipping and make the whole page wider than the screen.
-            "relative scrollbar-none scroll-px-4 overflow-x-auto overflow-y-hidden overscroll-x-contain motion-safe:scroll-smooth md:scroll-px-0",
+            "relative scrollbar-none scroll-px-(--row-inset) overflow-x-auto overflow-y-hidden overscroll-x-contain motion-safe:scroll-smooth",
             "data-dragging:cursor-grabbing data-dragging:snap-none data-dragging:scroll-auto data-dragging:select-none",
             // Snapping re-snaps whenever virtualized items unmount, which makes the row jump.
             virtualize ? "[overflow-anchor:none]" : "snap-x snap-mandatory",
@@ -131,14 +108,14 @@ export function HorizontalScroller({
               itemClassName={itemClassName}
               estimatedItemWidth={estimatedItemWidth}
               isRtl={isRtl}
-              scrollElement={viewportElement}
+              scrollElement={viewport}
               onKeyDown={onKeyDown}
             />
           ) : (
             <ul
               aria-label={ariaLabel}
               onKeyDown={onKeyDown}
-              className="flex w-max gap-3 px-4 pb-1 md:px-0"
+              className="flex w-max gap-(--row-gap) px-(--row-inset) pb-1"
             >
               {items.map((item) => (
                 <li
@@ -196,7 +173,7 @@ function VirtualTrack({
     <ul
       aria-label={ariaLabel}
       onKeyDown={onKeyDown}
-      className="mx-4 flex gap-3 pb-1 md:mx-0"
+      className="mx-(--row-inset) flex gap-3 pb-1"
       style={{
         width: virtualizer.getTotalSize(),
         paddingInlineStart: virtualItems[0]?.start ?? 0,

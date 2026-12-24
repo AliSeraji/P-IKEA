@@ -49,7 +49,7 @@ src/
   app/                 routes, layouts, error/not-found, robots.ts, sitemap.ts
   components/ui/       shadcn primitives (generated; edit sparingly)
   components/common/   shared app components (HorizontalList, Loader, JsonLd, CategoryTile, ProductCard, …)
-  components/layout/   Navbar, Footer, TorchBackground, MobileNav, …
+  components/layout/   Navbar, TorchBackground, MobileNav, …
   features/<domain>/   feature components, hooks, server actions (auth, catalog, cart, checkout, admin)
   store/               zustand root store + slices
   lib/                 config (public), env (server), format, seo/, data/ (cached reads), repositories/, catalog/, cart/
@@ -92,8 +92,8 @@ docs/
 - `<Loader variant="page|section|inline" overlay? />` for full-page and blocking waits; skeletons for content areas.
 - Categories are **flat** (owner decision, no subcategories): a category page lists its products directly. Read them with `getCategories()` / `getCategoryBySlug()`; link with `categoryHref()`. Lists of products use `<ProductGrid />` or `HorizontalList`.
 - Any scroll container (`overflow-*-auto`) must be `relative`: absolutely positioned descendants such as `sr-only` text otherwise escape it and make the whole page wider than the phone screen.
-- Products are shown with `<ProductCard product sizes? />` (Figma "light card"; see decisions.md 2026-12-21). It scales with its width via container units, so set the width on the list item and pass a matching `sizes`. Product links use `productHref()`. Its + is `CartStepper` (opens into − number + while the product is in the cart).
-- Figma designs: file `G6EMaPf6OBPGrR2EUwAl0B`. The connected Figma account allows only ~6 MCP calls a month: one `get_design_context` per component, and download assets right away (links expire after 7 days).
+- Products are shown with `<ProductCard product tone? size? sizes? />` (see decisions.md 2026-12-24 for the exact frames; don't change its backgrounds or radii without the owner). `tone="light"` only inside `.theme-light`. The on/off switch and dimming appear only when `product.hasLight`. It scales with its width via container units, so set the width on the list item and pass a matching `sizes`. Product links use `productHref()`. Its + is `CartStepper` (opens into − number + while the product is in the cart).
+- Figma designs: file `VB67tiRNQf2j5Rn861ytNR` (home page, frame `5:2`) and `G6EMaPf6OBPGrR2EUwAl0B` (card and stepper). The connected Figma account allows only ~6 MCP calls a month: one `get_design_context` per component, and download assets right away (links expire after 7 days).
 - Small, composable, reused. Extend an existing component through props before creating a new one.
 - `React.memo` for list items/cards; `useMemo`/`useCallback` only where they prevent real work.
 - No unnecessary comments: only a non-obvious "why".
@@ -102,7 +102,8 @@ docs/
 ### Styling, RTL, i18n
 - `<html lang="fa" dir="rtl">`. Use logical utilities only (`ms-/me-/ps-/pe-/start-/end-/text-start`), never `left/right`.
 - Directional icons: author with LTR meaning (`ChevronRight` = forward) and add `rtl:-scale-x-100`.
-- Background is `#101114` and the pattern is drawn once, scaled to cover, never tiled (owner overrides of brief §6.4; see decisions.md).
+- Background is `#101114`; the pattern is nearly invisible, drawn once and never tiled (owner overrides of brief §6.4; see decisions.md). `.theme-light` switches the tokens for the light part of the home page.
+- `HorizontalList` spacing is set with CSS variables in `className` (`--row-gap`, `--row-inset`, `--row-title-inset`, `--row-header-gap`). Home rows share one card size and show whole cards only; no scroll arrows and no footer (owner rules, 2026-12-25). `rounded-sm` is 6 px here, not 4.
 - All colors come from CSS variable tokens in `src/app/globals.css` (`--background`, `--card`, `--pattern-faint`, `--pattern-lit`, …). The final design is applied by changing tokens.
 - Show numbers/prices with `formatNumber`/`formatToman` from `src/lib/format.ts` (Persian digits). Normalize every numeric input with `toEnglishDigits` before validation.
 - Animate only `transform`/`opacity`; respect `prefers-reduced-motion` (`motion-safe:`/`motion-reduce:` variants).

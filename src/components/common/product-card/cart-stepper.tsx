@@ -39,7 +39,7 @@ function Glyph({ path }: { path: string }) {
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      className="size-[max(1rem,6cqw)]"
+      className="size-[calc(var(--tab-h)*0.4)]"
     >
       <path d={path} vectorEffect="non-scaling-stroke" />
     </svg>
@@ -126,7 +126,7 @@ export function CartStepper({
       <span
         aria-hidden
         className={cn(
-          "pointer-events-none absolute inset-0 grid place-items-center text-[clamp(0.875rem,5cqw,1.25rem)] leading-none transition-[translate,opacity]",
+          "pointer-events-none absolute inset-0 grid place-items-center text-[max(0.875rem,calc(var(--tab-h)*0.333))] leading-none transition-[translate,opacity]",
           MOTION,
           !isOpen && "translate-y-1/2 opacity-0",
         )}

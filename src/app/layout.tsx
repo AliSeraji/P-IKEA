@@ -7,7 +7,6 @@ import {
   MobileBottomNavView,
 } from "@/components/layout/mobile-bottom-nav";
 import { toNavCategories } from "@/components/layout/nav-types";
-import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { TorchBackground } from "@/components/layout/torch-background";
 import { SessionBridge } from "@/features/auth/components/session-bridge";
@@ -76,7 +75,6 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           <main id="main" className="flex-1">
             {children}
           </main>
-          <SiteFooter categories={categories} authEnabled={authEnabled} />
           <Suspense
             fallback={
               <MobileBottomNavView pathname={null} authEnabled={authEnabled} />

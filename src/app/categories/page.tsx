@@ -23,7 +23,7 @@ export default async function CategoriesPage() {
   );
 
   return (
-    <div className="mx-auto flex max-w-7xl flex-col gap-5 px-4 pt-5 md:gap-6 md:px-6 md:pt-8">
+    <div className="mx-auto flex max-w-7xl flex-col gap-5 px-4 pt-5 pb-12 md:gap-6 md:px-6 md:pt-8 md:pb-20">
       <Breadcrumbs
         items={[
           { name: "خانه", path: "/" },

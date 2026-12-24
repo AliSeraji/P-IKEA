@@ -15,6 +15,7 @@ const product: Product = {
   productType: { fa: "قفسه کتاب", en: "Bookcase" },
   description: { fa: "قفسه کتاب سفید", en: "White bookcase" },
   categoryId: "cat-bookcases",
+  hasLight: false,
   images: [
     {
       url: "/images/billy.jpg",

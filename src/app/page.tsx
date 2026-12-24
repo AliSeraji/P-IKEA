@@ -1,4 +1,4 @@
-import { CategoryTile } from "@/components/common/category-tile";
+import Image from "next/image";
 import { HorizontalList } from "@/components/common/horizontal-list";
 import { JsonLd } from "@/components/common/json-ld";
 import { ProductCard } from "@/components/common/product-card";
@@ -12,10 +12,20 @@ import {
   websiteJsonLd,
 } from "@/lib/seo/json-ld";
 import { buildMetadata, titles } from "@/lib/seo/metadata";
+import { cn } from "@/lib/utils";
 
 const PRODUCTS_PER_ROW = 8;
-// Two cards plus a peek of the third on phones, so it is clear that the row scrolls.
-const CARD_WIDTH = "w-[42vw] sm:w-56 lg:w-72";
+
+// Every row on the page uses this, so all cards have one size and a row always shows whole
+// cards. Sizes and spacing follow the 1728 px wide Figma frame (`cqw` = share of the row's
+// width) and stop growing there; phones and tablets aren't in the design. Below `lg` the gap must
+// equal the row's inset, otherwise a sliver of the next card shows at the edge.
+const ROW = {
+  list: "[--row-cols:2] [--row-gap:1rem] [--row-header-gap:1rem] sm:[--row-cols:3] md:[--row-cols:4] lg:mx-auto lg:w-[calc(100%-6rem)] lg:max-w-[83.5rem] lg:[--row-gap:4.19cqw] lg:[--row-header-gap:1.8rem] lg:[--row-inset:0px] lg:[--row-title-inset:1.5rem] xl:w-[77.3%]",
+  item: "w-[calc((100cqw-2*var(--row-inset)-(var(--row-cols)-1)*var(--row-gap))/var(--row-cols))]",
+  imageSizes:
+    "(min-width: 1728px) 292px, (min-width: 1280px) 17vw, (min-width: 1024px) 20vw, (min-width: 768px) 23vw, (min-width: 640px) 31vw, 45vw",
+};
 
 export const metadata = buildMetadata({
   title: titles.home(),
@@ -47,58 +57,64 @@ export default async function HomePage() {
         data={[organizationJsonLd(), websiteJsonLd(), localBusinessJsonLd()]}
       />
 
-      <section className="mx-auto max-w-7xl px-4 pt-4 pb-6 md:px-6 md:pt-16 md:pb-8">
-        <div className="max-w-2xl rounded-2xl bg-surface/80 p-5 backdrop-blur-sm md:p-8">
-          <h1 className="text-xl leading-relaxed font-extrabold md:text-4xl md:leading-snug">
-            خرید محصولات ایکیا در شیراز
-          </h1>
-          <p className="mt-2 text-sm leading-7 text-muted-foreground md:mt-4 md:text-base md:leading-8">
-            مبلمان، لوازم خانگی، آشپزخانه، روشنایی و دکوراسیون ایکیا را آنلاین
-            از فروشگاه ما در شیراز بخرید؛ با قیمت به تومان و مشخصات کامل به زبان
-            فارسی.
-          </p>
-        </div>
-      </section>
-
-      <div className="mx-auto flex max-w-7xl flex-col gap-7 md:gap-10 md:px-6">
-        <section aria-labelledby="home-categories" className="px-4 md:px-0">
-          <h2
-            id="home-categories"
-            className="mb-3 text-lg font-bold md:text-xl"
-          >
-            دسته‌بندی‌ها
-          </h2>
-          <ul className="grid grid-cols-4 gap-2 md:gap-3 lg:grid-cols-8">
-            {navCategories.map((category) => (
-              <li key={category.id}>
-                <CategoryTile {...category} />
-              </li>
-            ))}
-          </ul>
-        </section>
-
+      <section className="pt-[clamp(3rem,12.6vw,13.6rem)] pb-8">
         <HorizontalList
-          title="محصولات منتخب"
+          title={
+            <>
+              <span className="font-black">محبوب</span>‌ترین‌ها
+            </>
+          }
+          ariaLabel="محبوب‌ترین‌ها"
           items={featuredProducts}
           getKey={(product) => product.id}
-          renderItem={(product) => <ProductCard product={product} />}
-          itemWidth={CARD_WIDTH}
-        />
-
-        {categoryRows
-          .filter(({ products }) => products.length > 0)
-          .map((category) => (
-            <HorizontalList
-              key={category.id}
-              className="cv-auto"
-              title={category.name}
-              seeAllHref={category.href}
-              items={category.products}
-              getKey={(product) => product.id}
-              renderItem={(product) => <ProductCard product={product} />}
-              itemWidth={CARD_WIDTH}
+          renderItem={(product) => (
+            <ProductCard
+              product={product}
+              size="small"
+              sizes={ROW.imageSizes}
             />
-          ))}
+          )}
+          itemWidth={ROW.item}
+          className={ROW.list}
+        />
+      </section>
+
+      <div className="theme-light bg-background pt-[clamp(2.5rem,4.86vw,5.25rem)] pb-16 text-foreground md:pb-24">
+        <div className="relative mx-auto aspect-[1216/152] w-[88vw] max-w-[76rem] md:w-[70.4vw]">
+          <Image
+            src="/brand/logo-watermark.svg"
+            alt=""
+            fill
+            className="object-contain"
+          />
+          <h1 className="absolute inset-0 grid place-items-center text-[clamp(2.25rem,5.55vw,6rem)] leading-none font-extralight whitespace-nowrap">
+            {SITE_CONFIG.name}
+            <span className="sr-only"> — {SITE_CONFIG.tagline}</span>
+          </h1>
+        </div>
+
+        <div className="mt-[clamp(3rem,8.4vw,9rem)] flex flex-col gap-12 lg:gap-20">
+          {categoryRows
+            .filter(({ products }) => products.length > 0)
+            .map((category) => (
+              <HorizontalList
+                key={category.id}
+                className={cn("cv-auto", ROW.list)}
+                title={category.name}
+                seeAllHref={category.href}
+                items={category.products}
+                getKey={(product) => product.id}
+                renderItem={(product) => (
+                  <ProductCard
+                    product={product}
+                    tone="light"
+                    sizes={ROW.imageSizes}
+                  />
+                )}
+                itemWidth={ROW.item}
+              />
+            ))}
+        </div>
       </div>
     </>
   );
