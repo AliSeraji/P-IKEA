@@ -16,3 +16,13 @@ export async function getFeaturedProducts() {
   });
   return items;
 }
+
+export async function getCategoryProducts(
+  categoryId: string,
+  { page, pageSize }: { page: number; pageSize: number },
+) {
+  "use cache";
+  cacheLife("hours");
+  cacheTag(PRODUCTS_CACHE_TAG);
+  return productRepository.list({ categoryIds: [categoryId], page, pageSize });
+}

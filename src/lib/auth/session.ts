@@ -3,7 +3,7 @@ import { createHash, randomBytes } from "node:crypto";
 import { io } from "next/cache";
 import { cookies } from "next/headers";
 import { env } from "@/lib/env";
-import { sessionRepository, userRepository } from "@/lib/repositories";
+import { sessionRepository, userRepository } from "@/lib/repositories/auth";
 import type { UserRecord } from "@/lib/repositories/auth-types";
 import type { SessionUser } from "@/types/user";
 import {

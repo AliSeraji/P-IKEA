@@ -84,7 +84,7 @@ export function HorizontalList<T>({
         }
         header={
           title || seeAllHref ? (
-            <div className="flex min-w-0 items-center gap-3">
+            <div className="flex min-w-0 flex-1 items-center gap-3">
               {title && (
                 <Title className="truncate text-lg font-bold md:text-xl">
                   {title}
@@ -93,7 +93,7 @@ export function HorizontalList<T>({
               {seeAllHref && (
                 <Link
                   href={seeAllHref}
-                  className="inline-flex shrink-0 items-center gap-1 text-sm text-muted-foreground transition-colors hover:text-foreground"
+                  className="ms-auto inline-flex min-h-11 shrink-0 items-center gap-1 text-sm text-muted-foreground transition-colors hover:text-foreground md:ms-0"
                 >
                   {seeAllLabel}
                   <ChevronRight

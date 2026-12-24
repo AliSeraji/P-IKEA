@@ -34,6 +34,7 @@
 - [ ] Pattern text: `efa0jtbqficph9i` is a **shared** IPPanel pattern whose text advertises "ثبت شماره کاپنل / kpanel.ir/ktag", not the store. Consider creating our own OTP pattern with the store name (and later an `@domain #code` line for Android autofill), then update `IPPANEL_PATTERN_CODE` / `IPPANEL_OTP_PARAM`.
 - [ ] Phone numbers to bootstrap as admins (`ADMIN_PHONE_NUMBERS` in `.env.local`).
 - [x] Rate limits — owner chose stricter (2026-12-18): send 1/min + 3/hour per number, 30/hour per IP; PIN lock 30 min after 5 failures (`src/lib/auth/constants.ts`).
+- [ ] Hosted database for when login is switched back on: Vercel can't keep the SQLite file (e.g. Turso, which speaks libSQL).
 - [ ] Hosting: production must sit behind a reverse proxy that sets `X-Forwarded-For` (used for per-IP rate limits).
 
 ## Backend & data
@@ -56,4 +57,4 @@
 - [ ] Sale price: the design has no slot for `compareAtAmount` (old price). How should a discount look?
 - [ ] Low-stock / out-of-stock badge: not in the design (out of stock only disables the +).
 - [ ] Favorite (heart) button: brief §10.2 wants it on product cards; not in the design.
-- [ ] On phones (256 px card) the switch and + are 38 px tall: passes WCAG AA (24 px) but is under the 44 px guideline. Wider phone cards (`w-72`) would reach ~43 px.
+- [x] Phone tap targets: solved with a 44 px minimum height (2026-12-24, see decisions.md).

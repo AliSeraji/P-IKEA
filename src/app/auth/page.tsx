@@ -1,9 +1,12 @@
 import { Suspense } from "react";
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Loader } from "@/components/common/loader";
+import { Button } from "@/components/ui/button";
 import { AuthFlow } from "@/features/auth/components/auth-flow";
 import { getCurrentUser } from "@/lib/auth/dal";
 import { safeRedirectPath } from "@/lib/auth/redirect";
+import { env } from "@/lib/env";
 import { buildMetadata, titles } from "@/lib/seo/metadata";
 
 export const metadata = buildMetadata({
@@ -26,13 +29,32 @@ async function AuthGate({
   return <AuthFlow redirectTo={redirectTo} />;
 }
 
+function AuthDisabledNotice() {
+  return (
+    <div className="flex flex-col items-center gap-4 text-center">
+      <h1 className="text-xl font-bold">ورود موقتاً غیرفعال است</h1>
+      <p className="leading-7 text-muted-foreground">
+        فعلاً می‌توانید بدون حساب کاربری محصولات را ببینید و به سبد خرید اضافه
+        کنید.
+      </p>
+      <Button asChild size="lg" className="h-11">
+        <Link href="/categories">مشاهده محصولات</Link>
+      </Button>
+    </div>
+  );
+}
+
 export default function AuthPage({ searchParams }: PageProps<"/auth">) {
   return (
     <section className="mx-auto w-full max-w-md px-4 py-10 md:py-16">
       <div className="rounded-2xl border border-border bg-card p-6 shadow-lg sm:p-8">
-        <Suspense fallback={<Loader variant="section" />}>
-          <AuthGate searchParams={searchParams} />
-        </Suspense>
+        {env.AUTH_ENABLED ? (
+          <Suspense fallback={<Loader variant="section" />}>
+            <AuthGate searchParams={searchParams} />
+          </Suspense>
+        ) : (
+          <AuthDisabledNotice />
+        )}
       </div>
     </section>
   );

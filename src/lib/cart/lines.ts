@@ -28,6 +28,13 @@ export function setLineQuantity(
   );
 }
 
+export function getLineQuantity(
+  lines: CartLine[],
+  target: Omit<CartLine, "quantity">,
+): number {
+  return lines.find((item) => isSameLine(item, target))?.quantity ?? 0;
+}
+
 export function countItems(lines: CartLine[]): number {
   return lines.reduce((total, line) => total + line.quantity, 0);
 }

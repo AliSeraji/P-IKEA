@@ -35,13 +35,13 @@ Persian (fa-IR) and right-to-left UI · Prices in Toman · SMS one-time-code log
 
 ## Features
 
-**Available now (Phases 1–2)**
+**Available now (Phases 1–2, Phase 3 in progress)**
 
-- 🔐 **Login & sign-up:** one `/auth` page for both. Enter a mobile number (Persian or English digits), receive a 6-digit SMS code (IPPanel), and create a 6-digit PIN for later logins. The PIN is the fallback when an SMS doesn't arrive, and "forgot PIN" resets it with a fresh code. Codes are hashed, expire after 2 minutes and allow 5 attempts. Sends, verifications and PIN attempts are rate-limited, and PIN login locks after 5 failures. Sessions are signed httpOnly cookies backed by the database. `/account`, `/checkout` and `/admin` are protected in `proxy.ts` and again on the server.
-
-- 🧭 **App shell:** a sticky header that condenses on scroll, a category mega-menu on desktop and a drawer on mobile, a search box, a cart badge with a mini-cart preview, a bottom navigation bar on mobile, and a footer.
+- 🔐 **Login & sign-up (switched off for now with `AUTH_ENABLED`, so the site can be tested without SMS or a database):** one `/auth` page for both. Enter a mobile number (Persian or English digits), receive a 6-digit SMS code (IPPanel), and create a 6-digit PIN for later logins. The PIN is the fallback when an SMS doesn't arrive, and "forgot PIN" resets it with a fresh code. Codes are hashed, expire after 2 minutes and allow 5 attempts. Sends, verifications and PIN attempts are rate-limited, and PIN login locks after 5 failures. Sessions are signed httpOnly cookies backed by the database. `/account`, `/checkout` and `/admin` are protected in `proxy.ts` and again on the server.
+- 🛋️ **Catalog (sample data):** a page for all categories and a product grid for each one. Categories are flat, with no subcategories.
+- 🧭 **App shell:** a sticky header that condenses on scroll, a category row on desktop and a drawer on mobile, a search box, a cart badge with a mini-cart preview, a bottom navigation bar on mobile, and a footer.
 - 🔦 **Torch-reveal background:** a faint pattern that lights up around the cursor. It uses CSS masks and never triggers React re-renders, and it turns off on touch devices and with reduced motion.
-- ↔️ **`HorizontalList`:** generic, swipeable rows that work in server-rendered pages. Arrows scroll the right way in RTL, items are keyboard accessible, and rows longer than 30 items are virtualized.
+- ↔️ **`HorizontalList`:** generic rows that work in server-rendered pages. Swipe on touch, drag or use the arrows with a mouse. Arrows scroll the right way in RTL, items are keyboard accessible, and rows longer than 30 items are virtualized.
 - ⏳ **Loader:** a Lottie animation that loads on demand, with a CSS spinner of the same size until it's ready. The animation file and its runtime are served from this site.
 - 🔎 **SEO base:** a page metadata helper, structured data (Organization, WebSite with search, LocalBusiness, BreadcrumbList, Product), `robots.txt`, a sitemap, and a custom 404 page.
 - 🗃️ **State:** one Zustand store split into auth, cart, wishlist and UI slices. The guest cart and favorites are saved in the browser.
@@ -79,7 +79,9 @@ npm run dev
 
 Open <http://localhost:3000>.
 
-For local development, set `SESSION_SECRET` in `.env.local` (the command is in `.env.example`); the other defaults are enough. `SMS_PROVIDER=console` prints one-time codes to the server console, so no SMS account is needed. The SQLite database is created in `data/` on first start.
+The defaults are enough to run the site, because login is off. To work on login, set `AUTH_ENABLED=true` and `SESSION_SECRET` in `.env.local` (the command is in `.env.example`) and restart. `SMS_PROVIDER=console` prints one-time codes to the server console, so no SMS account is needed. The SQLite database is then created in `data/` on first start.
+
+**Vercel:** import the repository and deploy; no environment variables are needed while login is off. Set `NEXT_PUBLIC_SITE_URL` once there is a final domain. Turning login on there also needs a hosted libSQL database, because Vercel's file system is read-only.
 
 ## Scripts
 
@@ -107,11 +109,12 @@ Copy `.env.example` to `.env.local`. **Never commit `.env.local`**; it is git-ig
 |---|---|---|
 | `NEXT_PUBLIC_SITE_URL` | public | Canonical site URL, used for metadata, the sitemap and structured data |
 | `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` | public | Optional Google Search Console token |
+| `AUTH_ENABLED` | server | `true` turns login and sign-up on (default `false`). Rebuild after changing it |
 | `SMS_PROVIDER` | server | `console` (development) or `ippanel` |
 | `IPPANEL_API_KEY` | server, secret | Required when `SMS_PROVIDER=ippanel` |
 | `IPPANEL_SENDER_NUMBER` | server | Required when `SMS_PROVIDER=ippanel` |
 | `IPPANEL_PATTERN_CODE` | server | SMS template code |
-| `SESSION_SECRET` | server, secret | At least 32 random characters, used to sign sessions and key OTP hashes |
+| `SESSION_SECRET` | server, secret | Required when `AUTH_ENABLED=true`. At least 32 random characters, used to sign sessions and key OTP hashes |
 | `ADMIN_PHONE_NUMBERS` | server | Comma-separated phone numbers that get the admin role |
 | `DATABASE_URL` | server | SQLite file for development |
 | `TRANSLATOR_PROVIDER`, `TRANSLATOR_API_KEY` | server | Translation for the IKEA importer |

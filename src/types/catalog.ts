@@ -70,14 +70,9 @@ export type Product = {
 export type Category = {
   id: string;
   slug: string;
-  parentId: string | null;
   name: LocalizedText;
   intro: string | null;
   image: ImageAsset | null;
   order: number;
   seo: SeoFields;
-};
-
-export type CategoryNode = Category & {
-  children: CategoryNode[];
 };

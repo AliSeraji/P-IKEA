@@ -5,25 +5,29 @@ import { toPersianDigits } from "@/lib/format";
 import type { NavCategory } from "./nav-types";
 
 const CUSTOMER_LINKS = [
-  { href: "/account/orders", label: "پیگیری سفارش" },
-  { href: "/cart", label: "سبد خرید" },
-  { href: "/account", label: "حساب کاربری" },
-  { href: "/categories", label: "همه دسته‌بندی‌ها" },
+  { href: "/account/orders", label: "پیگیری سفارش", needsAccount: true },
+  { href: "/cart", label: "سبد خرید", needsAccount: false },
+  { href: "/account", label: "حساب کاربری", needsAccount: true },
+  { href: "/categories", label: "همه دسته‌بندی‌ها", needsAccount: false },
 ] as const;
 
 type SiteFooterProps = {
   categories: NavCategory[];
+  authEnabled: boolean;
 };
 
-export function SiteFooter({ categories }: SiteFooterProps) {
+export function SiteFooter({ categories, authEnabled }: SiteFooterProps) {
+  const customerLinks = CUSTOMER_LINKS.filter(
+    (link) => authEnabled || !link.needsAccount,
+  );
   const address = [
     STORE_INFO.city,
     STORE_INFO.streetAddress ?? "آدرس فروشگاه (به‌زودی)",
   ].join("، ");
 
   return (
-    <footer className="mt-16 border-t bg-surface text-surface-foreground">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:grid-cols-2 md:px-6 lg:grid-cols-4">
+    <footer className="mt-10 border-t bg-surface text-surface-foreground md:mt-16">
+      <div className="mx-auto grid max-w-7xl gap-8 px-4 py-8 sm:grid-cols-2 md:gap-10 md:px-6 md:py-12 lg:grid-cols-4">
         <section className="flex flex-col gap-3">
           <h2 className="text-lg font-bold">{SITE_CONFIG.name}</h2>
           <p className="text-sm leading-7 text-muted-foreground">
@@ -38,12 +42,12 @@ export function SiteFooter({ categories }: SiteFooterProps) {
           <h2 id="footer-categories" className="font-bold">
             دسته‌بندی‌ها
           </h2>
-          <ul className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
+          <ul className="grid grid-cols-2 gap-x-4 text-sm">
             {categories.map((category) => (
               <li key={category.id}>
                 <Link
                   href={category.href}
-                  className="text-muted-foreground hover:text-foreground"
+                  className="block py-2 text-muted-foreground hover:text-foreground md:py-1"
                 >
                   خرید {category.name}
                 </Link>
@@ -56,12 +60,12 @@ export function SiteFooter({ categories }: SiteFooterProps) {
           <h2 id="footer-customers" className="font-bold">
             خدمات مشتریان
           </h2>
-          <ul className="flex flex-col gap-2 text-sm">
-            {CUSTOMER_LINKS.map((link) => (
+          <ul className="flex flex-col text-sm">
+            {customerLinks.map((link) => (
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className="text-muted-foreground hover:text-foreground"
+                  className="block py-2 text-muted-foreground hover:text-foreground md:py-1"
                 >
                   {link.label}
                 </Link>

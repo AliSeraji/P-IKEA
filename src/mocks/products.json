@@ -14,7 +14,7 @@
       "fa": "چراغ رومیزی سه‌پایه چوبی برای فضای دنج اتاق خواب و نشیمن.",
       "en": "Wooden tripod table lamp for a cosy bedroom or living room."
     },
-    "categoryId": "cat-table-lamps",
+    "categoryId": "cat-lighting",
     "images": [
       {
         "url": "/mocks/products/bedside-lamp.webp",
@@ -26,6 +26,307 @@
     ],
     "price": {
       "amount": 5650000,
+      "compareAtAmount": null
+    },
+    "variants": [],
+    "dimensions": [],
+    "materials": [],
+    "availability": "in_stock",
+    "stock": 12,
+    "maxPerOrder": null,
+    "source": null,
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "updatedAt": "2026-12-01T00:00:00.000Z"
+  },
+  {
+    "id": "prod-furniture-01",
+    "slug": "کاناپه-سه‌نفره-خاکستری",
+    "name": {
+      "fa": "کاناپه سه‌نفره خاکستری",
+      "en": "Grey three-seat sofa"
+    },
+    "productType": {
+      "fa": "کاناپه سه‌نفره خاکستری",
+      "en": "Grey three-seat sofa"
+    },
+    "description": {
+      "fa": "کاناپه سه‌نفره خاکستری؛ محصول نمونه برای آزمایش فروشگاه.",
+      "en": "Grey three-seat sofa; sample product for testing the store."
+    },
+    "categoryId": "cat-furniture",
+    "images": [
+      {
+        "url": "/mocks/products/placeholder-sofa.webp",
+        "alt": "کاناپه سه‌نفره خاکستری",
+        "width": 900,
+        "height": 900,
+        "blurDataUrl": "data:image/webp;base64,UklGRjoAAABXRUJQVlA4IC4AAABwAQCdASoIAAgAA4BaJZQCdAFAAAD+6sB/deOp/C3SK+xBadVqPfwxQUkhYoAA"
+      }
+    ],
+    "price": {
+      "amount": 48500000,
+      "compareAtAmount": null
+    },
+    "variants": [],
+    "dimensions": [],
+    "materials": [],
+    "availability": "in_stock",
+    "stock": 12,
+    "maxPerOrder": null,
+    "source": null,
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "updatedAt": "2026-12-01T00:00:00.000Z"
+  },
+  {
+    "id": "prod-bedroom-01",
+    "slug": "تخت-خواب-دونفره-چوبی",
+    "name": {
+      "fa": "تخت خواب دونفره چوبی",
+      "en": "Wooden double bed"
+    },
+    "productType": {
+      "fa": "تخت خواب دونفره چوبی",
+      "en": "Wooden double bed"
+    },
+    "description": {
+      "fa": "تخت خواب دونفره چوبی؛ محصول نمونه برای آزمایش فروشگاه.",
+      "en": "Wooden double bed; sample product for testing the store."
+    },
+    "categoryId": "cat-bedroom",
+    "images": [
+      {
+        "url": "/mocks/products/placeholder-bed-double.webp",
+        "alt": "تخت خواب دونفره چوبی",
+        "width": 900,
+        "height": 900,
+        "blurDataUrl": "data:image/webp;base64,UklGRjgAAABXRUJQVlA4ICwAAABQAQCdASoIAAgAA4BaJQBOgCgAAP7qT79HWMv7m9Ir7EFpseryMNYqXAAAAA=="
+      }
+    ],
+    "price": {
+      "amount": 41200000,
+      "compareAtAmount": null
+    },
+    "variants": [],
+    "dimensions": [],
+    "materials": [],
+    "availability": "in_stock",
+    "stock": 12,
+    "maxPerOrder": null,
+    "source": null,
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "updatedAt": "2026-12-01T00:00:00.000Z"
+  },
+  {
+    "id": "prod-kitchen-01",
+    "slug": "قابلمه-استیل-با-درب",
+    "name": {
+      "fa": "قابلمه استیل با درب",
+      "en": "Stainless steel pot with lid"
+    },
+    "productType": {
+      "fa": "قابلمه استیل با درب",
+      "en": "Stainless steel pot with lid"
+    },
+    "description": {
+      "fa": "قابلمه استیل با درب؛ محصول نمونه برای آزمایش فروشگاه.",
+      "en": "Stainless steel pot with lid; sample product for testing the store."
+    },
+    "categoryId": "cat-kitchen",
+    "images": [
+      {
+        "url": "/mocks/products/placeholder-cooking-pot.webp",
+        "alt": "قابلمه استیل با درب",
+        "width": 900,
+        "height": 900,
+        "blurDataUrl": "data:image/webp;base64,UklGRjAAAABXRUJQVlA4ICQAAACQAQCdASoIAAgAA4BaJZwAAppZzEAA/uDLToeJtYGnLMcAAAA="
+      }
+    ],
+    "price": {
+      "amount": 3850000,
+      "compareAtAmount": null
+    },
+    "variants": [],
+    "dimensions": [],
+    "materials": [],
+    "availability": "in_stock",
+    "stock": 12,
+    "maxPerOrder": null,
+    "source": null,
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "updatedAt": "2026-12-01T00:00:00.000Z"
+  },
+  {
+    "id": "prod-storage-01",
+    "slug": "قفسه-کتاب-پنج‌طبقه",
+    "name": {
+      "fa": "قفسه کتاب پنج‌طبقه",
+      "en": "Five-shelf bookcase"
+    },
+    "productType": {
+      "fa": "قفسه کتاب پنج‌طبقه",
+      "en": "Five-shelf bookcase"
+    },
+    "description": {
+      "fa": "قفسه کتاب پنج‌طبقه؛ محصول نمونه برای آزمایش فروشگاه.",
+      "en": "Five-shelf bookcase; sample product for testing the store."
+    },
+    "categoryId": "cat-storage",
+    "images": [
+      {
+        "url": "/mocks/products/placeholder-library.webp",
+        "alt": "قفسه کتاب پنج‌طبقه",
+        "width": 900,
+        "height": 900,
+        "blurDataUrl": "data:image/webp;base64,UklGRjIAAABXRUJQVlA4ICYAAACwAQCdASoIAAgAA4BaJZQCdAEOZ0BAAP7n+naM4pJWoUQWRR7AAA=="
+      }
+    ],
+    "price": {
+      "amount": 12600000,
+      "compareAtAmount": null
+    },
+    "variants": [],
+    "dimensions": [],
+    "materials": [],
+    "availability": "in_stock",
+    "stock": 12,
+    "maxPerOrder": null,
+    "source": null,
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "updatedAt": "2026-12-01T00:00:00.000Z"
+  },
+  {
+    "id": "prod-decoration-01",
+    "slug": "آینه-گرد-دیواری",
+    "name": {
+      "fa": "آینه گرد دیواری",
+      "en": "Round wall mirror"
+    },
+    "productType": {
+      "fa": "آینه گرد دیواری",
+      "en": "Round wall mirror"
+    },
+    "description": {
+      "fa": "آینه گرد دیواری؛ محصول نمونه برای آزمایش فروشگاه.",
+      "en": "Round wall mirror; sample product for testing the store."
+    },
+    "categoryId": "cat-decoration",
+    "images": [
+      {
+        "url": "/mocks/products/placeholder-circle.webp",
+        "alt": "آینه گرد دیواری",
+        "width": 900,
+        "height": 900,
+        "blurDataUrl": "data:image/webp;base64,UklGRi4AAABXRUJQVlA4ICIAAACwAQCdASoIAAgAA4BaJZQCdAEOurkAAP7nYWarjB28AAAA"
+      }
+    ],
+    "price": {
+      "amount": 5400000,
+      "compareAtAmount": null
+    },
+    "variants": [],
+    "dimensions": [],
+    "materials": [],
+    "availability": "in_stock",
+    "stock": 12,
+    "maxPerOrder": null,
+    "source": null,
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "updatedAt": "2026-12-01T00:00:00.000Z"
+  },
+  {
+    "id": "prod-textiles-01",
+    "slug": "فرش-پرز-کوتاه",
+    "name": {
+      "fa": "فرش پرز کوتاه",
+      "en": "Low-pile rug"
+    },
+    "productType": {
+      "fa": "فرش پرز کوتاه",
+      "en": "Low-pile rug"
+    },
+    "description": {
+      "fa": "فرش پرز کوتاه؛ محصول نمونه برای آزمایش فروشگاه.",
+      "en": "Low-pile rug; sample product for testing the store."
+    },
+    "categoryId": "cat-textiles",
+    "images": [
+      {
+        "url": "/mocks/products/placeholder-grid-3x3.webp",
+        "alt": "فرش پرز کوتاه",
+        "width": 900,
+        "height": 900,
+        "blurDataUrl": "data:image/webp;base64,UklGRjAAAABXRUJQVlA4ICQAAACQAQCdASoIAAgAA4BaJZwAAuV+LoAA/uDLOl2VZVHmAmhQAAA="
+      }
+    ],
+    "price": {
+      "amount": 13800000,
+      "compareAtAmount": null
+    },
+    "variants": [],
+    "dimensions": [],
+    "materials": [],
+    "availability": "in_stock",
+    "stock": 12,
+    "maxPerOrder": null,
+    "source": null,
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "updatedAt": "2026-12-01T00:00:00.000Z"
+  },
+  {
+    "id": "prod-bathroom-01",
+    "slug": "حوله-حمام-بزرگ",
+    "name": {
+      "fa": "حوله حمام بزرگ",
+      "en": "Large bath towel"
+    },
+    "productType": {
+      "fa": "حوله حمام بزرگ",
+      "en": "Large bath towel"
+    },
+    "description": {
+      "fa": "حوله حمام بزرگ؛ محصول نمونه برای آزمایش فروشگاه.",
+      "en": "Large bath towel; sample product for testing the store."
+    },
+    "categoryId": "cat-bathroom",
+    "images": [
+      {
+        "url": "/mocks/products/placeholder-waves-horizontal.webp",
+        "alt": "حوله حمام بزرگ",
+        "width": 900,
+        "height": 900,
+        "blurDataUrl": "data:image/webp;base64,UklGRjQAAABXRUJQVlA4ICgAAACwAQCdASoIAAgAA4BaJQBOgCHcb2UcAP7n+nGguBySC8yfq5B2AAAA"
+      }
+    ],
+    "price": {
+      "amount": 1240000,
       "compareAtAmount": null
     },
     "variants": [],
@@ -57,7 +358,7 @@
       "fa": "چراغ خواب با کلاهک پارچه‌ای برای فضای دنج اتاق خواب و نشیمن.",
       "en": "Bedside lamp with fabric shade for a cosy bedroom or living room."
     },
-    "categoryId": "cat-table-lamps",
+    "categoryId": "cat-lighting",
     "images": [
       {
         "url": "/mocks/products/bedside-lamp.webp",
@@ -86,6 +387,307 @@
     "updatedAt": "2026-12-01T00:00:00.000Z"
   },
   {
+    "id": "prod-furniture-02",
+    "slug": "مبل-راحتی-تک‌نفره",
+    "name": {
+      "fa": "مبل راحتی تک‌نفره",
+      "en": "Lounge armchair"
+    },
+    "productType": {
+      "fa": "مبل راحتی تک‌نفره",
+      "en": "Lounge armchair"
+    },
+    "description": {
+      "fa": "مبل راحتی تک‌نفره؛ محصول نمونه برای آزمایش فروشگاه.",
+      "en": "Lounge armchair; sample product for testing the store."
+    },
+    "categoryId": "cat-furniture",
+    "images": [
+      {
+        "url": "/mocks/products/placeholder-armchair.webp",
+        "alt": "مبل راحتی تک‌نفره",
+        "width": 900,
+        "height": 900,
+        "blurDataUrl": "data:image/webp;base64,UklGRjQAAABXRUJQVlA4ICgAAACwAQCdASoIAAgAA4BaJZQAApy+1/IAAP7gy06HibUazqqHG10swAAA"
+      }
+    ],
+    "price": {
+      "amount": 18900000,
+      "compareAtAmount": null
+    },
+    "variants": [],
+    "dimensions": [],
+    "materials": [],
+    "availability": "in_stock",
+    "stock": 12,
+    "maxPerOrder": null,
+    "source": null,
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "createdAt": "2026-12-02T00:00:00.000Z",
+    "updatedAt": "2026-12-02T00:00:00.000Z"
+  },
+  {
+    "id": "prod-bedroom-02",
+    "slug": "تخت-خواب-یک‌نفره-سفید",
+    "name": {
+      "fa": "تخت خواب یک‌نفره سفید",
+      "en": "White single bed"
+    },
+    "productType": {
+      "fa": "تخت خواب یک‌نفره سفید",
+      "en": "White single bed"
+    },
+    "description": {
+      "fa": "تخت خواب یک‌نفره سفید؛ محصول نمونه برای آزمایش فروشگاه.",
+      "en": "White single bed; sample product for testing the store."
+    },
+    "categoryId": "cat-bedroom",
+    "images": [
+      {
+        "url": "/mocks/products/placeholder-bed-single.webp",
+        "alt": "تخت خواب یک‌نفره سفید",
+        "width": 900,
+        "height": 900,
+        "blurDataUrl": "data:image/webp;base64,UklGRjIAAABXRUJQVlA4ICYAAACQAQCdASoIAAgAA4BaJZQAAuV+LoAA/uDLR+8J6YTXZ0/jeLgAAA=="
+      }
+    ],
+    "price": {
+      "amount": 23600000,
+      "compareAtAmount": null
+    },
+    "variants": [],
+    "dimensions": [],
+    "materials": [],
+    "availability": "in_stock",
+    "stock": 12,
+    "maxPerOrder": null,
+    "source": null,
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "createdAt": "2026-12-02T00:00:00.000Z",
+    "updatedAt": "2026-12-02T00:00:00.000Z"
+  },
+  {
+    "id": "prod-kitchen-02",
+    "slug": "سرویس-قاشق-و-چنگال-۲۴-پارچه",
+    "name": {
+      "fa": "سرویس قاشق و چنگال ۲۴ پارچه",
+      "en": "24-piece cutlery set"
+    },
+    "productType": {
+      "fa": "سرویس قاشق و چنگال ۲۴ پارچه",
+      "en": "24-piece cutlery set"
+    },
+    "description": {
+      "fa": "سرویس قاشق و چنگال ۲۴ پارچه؛ محصول نمونه برای آزمایش فروشگاه.",
+      "en": "24-piece cutlery set; sample product for testing the store."
+    },
+    "categoryId": "cat-kitchen",
+    "images": [
+      {
+        "url": "/mocks/products/placeholder-utensils.webp",
+        "alt": "سرویس قاشق و چنگال ۲۴ پارچه",
+        "width": 900,
+        "height": 900,
+        "blurDataUrl": "data:image/webp;base64,UklGRjYAAABXRUJQVlA4ICoAAABwAQCdASoIAAgAA4BaJZQCdAFAAAD+6sB/deOp/C3SK+xBacxgqbUFAAA="
+      }
+    ],
+    "price": {
+      "amount": 4200000,
+      "compareAtAmount": null
+    },
+    "variants": [],
+    "dimensions": [],
+    "materials": [],
+    "availability": "in_stock",
+    "stock": 12,
+    "maxPerOrder": null,
+    "source": null,
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "createdAt": "2026-12-02T00:00:00.000Z",
+    "updatedAt": "2026-12-02T00:00:00.000Z"
+  },
+  {
+    "id": "prod-storage-02",
+    "slug": "جعبه-درب‌دار-پارچه‌ای",
+    "name": {
+      "fa": "جعبه درب‌دار پارچه‌ای",
+      "en": "Fabric box with lid"
+    },
+    "productType": {
+      "fa": "جعبه درب‌دار پارچه‌ای",
+      "en": "Fabric box with lid"
+    },
+    "description": {
+      "fa": "جعبه درب‌دار پارچه‌ای؛ محصول نمونه برای آزمایش فروشگاه.",
+      "en": "Fabric box with lid; sample product for testing the store."
+    },
+    "categoryId": "cat-storage",
+    "images": [
+      {
+        "url": "/mocks/products/placeholder-archive.webp",
+        "alt": "جعبه درب‌دار پارچه‌ای",
+        "width": 900,
+        "height": 900,
+        "blurDataUrl": "data:image/webp;base64,UklGRjIAAABXRUJQVlA4ICYAAACwAQCdASoIAAgAA4BaJZQCdAEOZzdAAP7gy0fu117dhrIo9gAAAA=="
+      }
+    ],
+    "price": {
+      "amount": 890000,
+      "compareAtAmount": null
+    },
+    "variants": [],
+    "dimensions": [],
+    "materials": [],
+    "availability": "in_stock",
+    "stock": 12,
+    "maxPerOrder": null,
+    "source": null,
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "createdAt": "2026-12-02T00:00:00.000Z",
+    "updatedAt": "2026-12-02T00:00:00.000Z"
+  },
+  {
+    "id": "prod-decoration-02",
+    "slug": "گلدان-سرامیکی-سفید",
+    "name": {
+      "fa": "گلدان سرامیکی سفید",
+      "en": "White ceramic vase"
+    },
+    "productType": {
+      "fa": "گلدان سرامیکی سفید",
+      "en": "White ceramic vase"
+    },
+    "description": {
+      "fa": "گلدان سرامیکی سفید؛ محصول نمونه برای آزمایش فروشگاه.",
+      "en": "White ceramic vase; sample product for testing the store."
+    },
+    "categoryId": "cat-decoration",
+    "images": [
+      {
+        "url": "/mocks/products/placeholder-flower.webp",
+        "alt": "گلدان سرامیکی سفید",
+        "width": 900,
+        "height": 900,
+        "blurDataUrl": "data:image/webp;base64,UklGRjAAAABXRUJQVlA4ICQAAACQAQCdASoIAAgAA4BaJZwAAuV+LoAA/uDLOl2o5qjrxGKAAAA="
+      }
+    ],
+    "price": {
+      "amount": 1650000,
+      "compareAtAmount": null
+    },
+    "variants": [],
+    "dimensions": [],
+    "materials": [],
+    "availability": "in_stock",
+    "stock": 12,
+    "maxPerOrder": null,
+    "source": null,
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "createdAt": "2026-12-02T00:00:00.000Z",
+    "updatedAt": "2026-12-02T00:00:00.000Z"
+  },
+  {
+    "id": "prod-textiles-02",
+    "slug": "پرده-ضخیم-دو-لنگه",
+    "name": {
+      "fa": "پرده ضخیم دو لنگه",
+      "en": "Pair of blackout curtains"
+    },
+    "productType": {
+      "fa": "پرده ضخیم دو لنگه",
+      "en": "Pair of blackout curtains"
+    },
+    "description": {
+      "fa": "پرده ضخیم دو لنگه؛ محصول نمونه برای آزمایش فروشگاه.",
+      "en": "Pair of blackout curtains; sample product for testing the store."
+    },
+    "categoryId": "cat-textiles",
+    "images": [
+      {
+        "url": "/mocks/products/placeholder-blinds.webp",
+        "alt": "پرده ضخیم دو لنگه",
+        "width": 900,
+        "height": 900,
+        "blurDataUrl": "data:image/webp;base64,UklGRjIAAABXRUJQVlA4ICYAAADQAQCdASoIAAgAA4BaJZQCdAEO7fHLAAD+4MtH7tdW5c0RsQ2AAA=="
+      }
+    ],
+    "price": {
+      "amount": 6700000,
+      "compareAtAmount": null
+    },
+    "variants": [],
+    "dimensions": [],
+    "materials": [],
+    "availability": "in_stock",
+    "stock": 12,
+    "maxPerOrder": null,
+    "source": null,
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "createdAt": "2026-12-02T00:00:00.000Z",
+    "updatedAt": "2026-12-02T00:00:00.000Z"
+  },
+  {
+    "id": "prod-bathroom-02",
+    "slug": "کابینت-روشویی",
+    "name": {
+      "fa": "کابینت روشویی",
+      "en": "Washbasin cabinet"
+    },
+    "productType": {
+      "fa": "کابینت روشویی",
+      "en": "Washbasin cabinet"
+    },
+    "description": {
+      "fa": "کابینت روشویی؛ محصول نمونه برای آزمایش فروشگاه.",
+      "en": "Washbasin cabinet; sample product for testing the store."
+    },
+    "categoryId": "cat-bathroom",
+    "images": [
+      {
+        "url": "/mocks/products/placeholder-door-closed.webp",
+        "alt": "کابینت روشویی",
+        "width": 900,
+        "height": 900,
+        "blurDataUrl": "data:image/webp;base64,UklGRjAAAABXRUJQVlA4ICQAAACwAQCdASoIAAgAA4BaJQBOgCHXYJAAAP7nXlk3OT9XIOwAAAA="
+      }
+    ],
+    "price": {
+      "amount": 21500000,
+      "compareAtAmount": null
+    },
+    "variants": [],
+    "dimensions": [],
+    "materials": [],
+    "availability": "in_stock",
+    "stock": 12,
+    "maxPerOrder": null,
+    "source": null,
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "createdAt": "2026-12-02T00:00:00.000Z",
+    "updatedAt": "2026-12-02T00:00:00.000Z"
+  },
+  {
     "id": "prod-lamp-reading-minimal",
     "slug": "چراغ-مطالعه-مینیمال",
     "name": {
@@ -100,7 +702,7 @@
       "fa": "چراغ مطالعه مینیمال برای فضای دنج اتاق خواب و نشیمن.",
       "en": "Minimal reading lamp for a cosy bedroom or living room."
     },
-    "categoryId": "cat-table-lamps",
+    "categoryId": "cat-lighting",
     "images": [
       {
         "url": "/mocks/products/bedside-lamp.webp",
@@ -129,6 +731,307 @@
     "updatedAt": "2026-12-01T00:00:00.000Z"
   },
   {
+    "id": "prod-furniture-03",
+    "slug": "میز-جلو-مبلی-چوبی",
+    "name": {
+      "fa": "میز جلو مبلی چوبی",
+      "en": "Wooden coffee table"
+    },
+    "productType": {
+      "fa": "میز جلو مبلی چوبی",
+      "en": "Wooden coffee table"
+    },
+    "description": {
+      "fa": "میز جلو مبلی چوبی؛ محصول نمونه برای آزمایش فروشگاه.",
+      "en": "Wooden coffee table; sample product for testing the store."
+    },
+    "categoryId": "cat-furniture",
+    "images": [
+      {
+        "url": "/mocks/products/placeholder-table.webp",
+        "alt": "میز جلو مبلی چوبی",
+        "width": 900,
+        "height": 900,
+        "blurDataUrl": "data:image/webp;base64,UklGRjQAAABXRUJQVlA4ICgAAACQAQCdASoIAAgAA4BaJQBOgCHK6gAA/uDLR+7XkxX5DD3B8ZDUcAAA"
+      }
+    ],
+    "price": {
+      "amount": 7400000,
+      "compareAtAmount": null
+    },
+    "variants": [],
+    "dimensions": [],
+    "materials": [],
+    "availability": "in_stock",
+    "stock": 12,
+    "maxPerOrder": null,
+    "source": null,
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "createdAt": "2026-12-03T00:00:00.000Z",
+    "updatedAt": "2026-12-03T00:00:00.000Z"
+  },
+  {
+    "id": "prod-bedroom-03",
+    "slug": "کمد-لباس-سه‌در",
+    "name": {
+      "fa": "کمد لباس سه‌در",
+      "en": "Three-door wardrobe"
+    },
+    "productType": {
+      "fa": "کمد لباس سه‌در",
+      "en": "Three-door wardrobe"
+    },
+    "description": {
+      "fa": "کمد لباس سه‌در؛ محصول نمونه برای آزمایش فروشگاه.",
+      "en": "Three-door wardrobe; sample product for testing the store."
+    },
+    "categoryId": "cat-bedroom",
+    "images": [
+      {
+        "url": "/mocks/products/placeholder-door-closed.webp",
+        "alt": "کمد لباس سه‌در",
+        "width": 900,
+        "height": 900,
+        "blurDataUrl": "data:image/webp;base64,UklGRjAAAABXRUJQVlA4ICQAAACwAQCdASoIAAgAA4BaJQBOgCHXYJAAAP7nXlk3OT9XIOwAAAA="
+      }
+    ],
+    "price": {
+      "amount": 38900000,
+      "compareAtAmount": null
+    },
+    "variants": [],
+    "dimensions": [],
+    "materials": [],
+    "availability": "in_stock",
+    "stock": 12,
+    "maxPerOrder": null,
+    "source": null,
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "createdAt": "2026-12-03T00:00:00.000Z",
+    "updatedAt": "2026-12-03T00:00:00.000Z"
+  },
+  {
+    "id": "prod-kitchen-03",
+    "slug": "ماگ-سرامیکی",
+    "name": {
+      "fa": "ماگ سرامیکی",
+      "en": "Ceramic mug"
+    },
+    "productType": {
+      "fa": "ماگ سرامیکی",
+      "en": "Ceramic mug"
+    },
+    "description": {
+      "fa": "ماگ سرامیکی؛ محصول نمونه برای آزمایش فروشگاه.",
+      "en": "Ceramic mug; sample product for testing the store."
+    },
+    "categoryId": "cat-kitchen",
+    "images": [
+      {
+        "url": "/mocks/products/placeholder-coffee.webp",
+        "alt": "ماگ سرامیکی",
+        "width": 900,
+        "height": 900,
+        "blurDataUrl": "data:image/webp;base64,UklGRjQAAABXRUJQVlA4ICgAAADQAQCdASoIAAgAA4BaJZQAAu0cv83bAAD+4MtH80XARhDjv2ulmAAA"
+      }
+    ],
+    "price": {
+      "amount": 320000,
+      "compareAtAmount": null
+    },
+    "variants": [],
+    "dimensions": [],
+    "materials": [],
+    "availability": "in_stock",
+    "stock": 12,
+    "maxPerOrder": null,
+    "source": null,
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "createdAt": "2026-12-03T00:00:00.000Z",
+    "updatedAt": "2026-12-03T00:00:00.000Z"
+  },
+  {
+    "id": "prod-storage-03",
+    "slug": "سبد-حصیری-دسته‌دار",
+    "name": {
+      "fa": "سبد حصیری دسته‌دار",
+      "en": "Woven basket with handles"
+    },
+    "productType": {
+      "fa": "سبد حصیری دسته‌دار",
+      "en": "Woven basket with handles"
+    },
+    "description": {
+      "fa": "سبد حصیری دسته‌دار؛ محصول نمونه برای آزمایش فروشگاه.",
+      "en": "Woven basket with handles; sample product for testing the store."
+    },
+    "categoryId": "cat-storage",
+    "images": [
+      {
+        "url": "/mocks/products/placeholder-shopping-basket.webp",
+        "alt": "سبد حصیری دسته‌دار",
+        "width": 900,
+        "height": 900,
+        "blurDataUrl": "data:image/webp;base64,UklGRjoAAABXRUJQVlA4IC4AAABQAQCdASoIAAgAA4BaJZQABDOAAP7oup+M+eJ/w30jzIJJZ5t7R8XEoS10swAA"
+      }
+    ],
+    "price": {
+      "amount": 1250000,
+      "compareAtAmount": null
+    },
+    "variants": [],
+    "dimensions": [],
+    "materials": [],
+    "availability": "in_stock",
+    "stock": 12,
+    "maxPerOrder": null,
+    "source": null,
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "createdAt": "2026-12-03T00:00:00.000Z",
+    "updatedAt": "2026-12-03T00:00:00.000Z"
+  },
+  {
+    "id": "prod-decoration-03",
+    "slug": "قاب-عکس-چوبی",
+    "name": {
+      "fa": "قاب عکس چوبی",
+      "en": "Wooden photo frame"
+    },
+    "productType": {
+      "fa": "قاب عکس چوبی",
+      "en": "Wooden photo frame"
+    },
+    "description": {
+      "fa": "قاب عکس چوبی؛ محصول نمونه برای آزمایش فروشگاه.",
+      "en": "Wooden photo frame; sample product for testing the store."
+    },
+    "categoryId": "cat-decoration",
+    "images": [
+      {
+        "url": "/mocks/products/placeholder-frame.webp",
+        "alt": "قاب عکس چوبی",
+        "width": 900,
+        "height": 900,
+        "blurDataUrl": "data:image/webp;base64,UklGRjIAAABXRUJQVlA4ICYAAADQAQCdASoIAAgAA4BaJZQCdAEfbdbcAAD+5+v/seE0rqM+4VAAAA=="
+      }
+    ],
+    "price": {
+      "amount": 720000,
+      "compareAtAmount": null
+    },
+    "variants": [],
+    "dimensions": [],
+    "materials": [],
+    "availability": "in_stock",
+    "stock": 12,
+    "maxPerOrder": null,
+    "source": null,
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "createdAt": "2026-12-03T00:00:00.000Z",
+    "updatedAt": "2026-12-03T00:00:00.000Z"
+  },
+  {
+    "id": "prod-textiles-03",
+    "slug": "روتختی-دونفره",
+    "name": {
+      "fa": "روتختی دونفره",
+      "en": "Double bedspread"
+    },
+    "productType": {
+      "fa": "روتختی دونفره",
+      "en": "Double bedspread"
+    },
+    "description": {
+      "fa": "روتختی دونفره؛ محصول نمونه برای آزمایش فروشگاه.",
+      "en": "Double bedspread; sample product for testing the store."
+    },
+    "categoryId": "cat-textiles",
+    "images": [
+      {
+        "url": "/mocks/products/placeholder-bed-double.webp",
+        "alt": "روتختی دونفره",
+        "width": 900,
+        "height": 900,
+        "blurDataUrl": "data:image/webp;base64,UklGRjgAAABXRUJQVlA4ICwAAABQAQCdASoIAAgAA4BaJQBOgCgAAP7qT79HWMv7m9Ir7EFpseryMNYqXAAAAA=="
+      }
+    ],
+    "price": {
+      "amount": 5900000,
+      "compareAtAmount": null
+    },
+    "variants": [],
+    "dimensions": [],
+    "materials": [],
+    "availability": "in_stock",
+    "stock": 12,
+    "maxPerOrder": null,
+    "source": null,
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "createdAt": "2026-12-03T00:00:00.000Z",
+    "updatedAt": "2026-12-03T00:00:00.000Z"
+  },
+  {
+    "id": "prod-bathroom-03",
+    "slug": "حوله-دستی",
+    "name": {
+      "fa": "حوله دستی",
+      "en": "Hand towel"
+    },
+    "productType": {
+      "fa": "حوله دستی",
+      "en": "Hand towel"
+    },
+    "description": {
+      "fa": "حوله دستی؛ محصول نمونه برای آزمایش فروشگاه.",
+      "en": "Hand towel; sample product for testing the store."
+    },
+    "categoryId": "cat-bathroom",
+    "images": [
+      {
+        "url": "/mocks/products/placeholder-layers.webp",
+        "alt": "حوله دستی",
+        "width": 900,
+        "height": 900,
+        "blurDataUrl": "data:image/webp;base64,UklGRjAAAABXRUJQVlA4ICQAAACQAQCdASoIAAgAA4BaJZwAAplfWwAA/uDLToeJtzKOXXa4cAA="
+      }
+    ],
+    "price": {
+      "amount": 380000,
+      "compareAtAmount": null
+    },
+    "variants": [],
+    "dimensions": [],
+    "materials": [],
+    "availability": "in_stock",
+    "stock": 12,
+    "maxPerOrder": null,
+    "source": null,
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "createdAt": "2026-12-03T00:00:00.000Z",
+    "updatedAt": "2026-12-03T00:00:00.000Z"
+  },
+  {
     "id": "prod-lamp-floor-tripod",
     "slug": "چراغ-ایستاده-سه‌پایه",
     "name": {
@@ -143,7 +1046,7 @@
       "fa": "چراغ ایستاده سه‌پایه برای فضای دنج اتاق خواب و نشیمن.",
       "en": "Tripod floor lamp for a cosy bedroom or living room."
     },
-    "categoryId": "cat-floor-lamps",
+    "categoryId": "cat-lighting",
     "images": [
       {
         "url": "/mocks/products/bedside-lamp.webp",
@@ -172,6 +1075,307 @@
     "updatedAt": "2026-12-01T00:00:00.000Z"
   },
   {
+    "id": "prod-furniture-04",
+    "slug": "کاناپه-دونفره-کرم",
+    "name": {
+      "fa": "کاناپه دونفره کرم",
+      "en": "Beige two-seat sofa"
+    },
+    "productType": {
+      "fa": "کاناپه دونفره کرم",
+      "en": "Beige two-seat sofa"
+    },
+    "description": {
+      "fa": "کاناپه دونفره کرم؛ محصول نمونه برای آزمایش فروشگاه.",
+      "en": "Beige two-seat sofa; sample product for testing the store."
+    },
+    "categoryId": "cat-furniture",
+    "images": [
+      {
+        "url": "/mocks/products/placeholder-sofa.webp",
+        "alt": "کاناپه دونفره کرم",
+        "width": 900,
+        "height": 900,
+        "blurDataUrl": "data:image/webp;base64,UklGRjoAAABXRUJQVlA4IC4AAABwAQCdASoIAAgAA4BaJZQCdAFAAAD+6sB/deOp/C3SK+xBadVqPfwxQUkhYoAA"
+      }
+    ],
+    "price": {
+      "amount": 36200000,
+      "compareAtAmount": null
+    },
+    "variants": [],
+    "dimensions": [],
+    "materials": [],
+    "availability": "in_stock",
+    "stock": 12,
+    "maxPerOrder": null,
+    "source": null,
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "createdAt": "2026-12-04T00:00:00.000Z",
+    "updatedAt": "2026-12-04T00:00:00.000Z"
+  },
+  {
+    "id": "prod-bedroom-04",
+    "slug": "تشک-فنری-متوسط",
+    "name": {
+      "fa": "تشک فنری متوسط",
+      "en": "Medium spring mattress"
+    },
+    "productType": {
+      "fa": "تشک فنری متوسط",
+      "en": "Medium spring mattress"
+    },
+    "description": {
+      "fa": "تشک فنری متوسط؛ محصول نمونه برای آزمایش فروشگاه.",
+      "en": "Medium spring mattress; sample product for testing the store."
+    },
+    "categoryId": "cat-bedroom",
+    "images": [
+      {
+        "url": "/mocks/products/placeholder-layers.webp",
+        "alt": "تشک فنری متوسط",
+        "width": 900,
+        "height": 900,
+        "blurDataUrl": "data:image/webp;base64,UklGRjAAAABXRUJQVlA4ICQAAACQAQCdASoIAAgAA4BaJZwAAplfWwAA/uDLToeJtzKOXXa4cAA="
+      }
+    ],
+    "price": {
+      "amount": 27400000,
+      "compareAtAmount": null
+    },
+    "variants": [],
+    "dimensions": [],
+    "materials": [],
+    "availability": "in_stock",
+    "stock": 12,
+    "maxPerOrder": null,
+    "source": null,
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "createdAt": "2026-12-04T00:00:00.000Z",
+    "updatedAt": "2026-12-04T00:00:00.000Z"
+  },
+  {
+    "id": "prod-kitchen-04",
+    "slug": "کاسه-سوپ‌خوری",
+    "name": {
+      "fa": "کاسه سوپ‌خوری",
+      "en": "Soup bowl"
+    },
+    "productType": {
+      "fa": "کاسه سوپ‌خوری",
+      "en": "Soup bowl"
+    },
+    "description": {
+      "fa": "کاسه سوپ‌خوری؛ محصول نمونه برای آزمایش فروشگاه.",
+      "en": "Soup bowl; sample product for testing the store."
+    },
+    "categoryId": "cat-kitchen",
+    "images": [
+      {
+        "url": "/mocks/products/placeholder-soup.webp",
+        "alt": "کاسه سوپ‌خوری",
+        "width": 900,
+        "height": 900,
+        "blurDataUrl": "data:image/webp;base64,UklGRjQAAABXRUJQVlA4ICgAAACQAQCdASoIAAgAA4BaJQBOgB5u8KAA/uf6eZCv46XJ4mBk/VyDsAAA"
+      }
+    ],
+    "price": {
+      "amount": 410000,
+      "compareAtAmount": null
+    },
+    "variants": [],
+    "dimensions": [],
+    "materials": [],
+    "availability": "in_stock",
+    "stock": 12,
+    "maxPerOrder": null,
+    "source": null,
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "createdAt": "2026-12-04T00:00:00.000Z",
+    "updatedAt": "2026-12-04T00:00:00.000Z"
+  },
+  {
+    "id": "prod-storage-04",
+    "slug": "شلف-دیواری-چوبی",
+    "name": {
+      "fa": "شلف دیواری چوبی",
+      "en": "Wooden wall shelf"
+    },
+    "productType": {
+      "fa": "شلف دیواری چوبی",
+      "en": "Wooden wall shelf"
+    },
+    "description": {
+      "fa": "شلف دیواری چوبی؛ محصول نمونه برای آزمایش فروشگاه.",
+      "en": "Wooden wall shelf; sample product for testing the store."
+    },
+    "categoryId": "cat-storage",
+    "images": [
+      {
+        "url": "/mocks/products/placeholder-shelving-unit.webp",
+        "alt": "شلف دیواری چوبی",
+        "width": 900,
+        "height": 900,
+        "blurDataUrl": "data:image/webp;base64,UklGRjQAAABXRUJQVlA4ICgAAACQAQCdASoIAAgAA4BaJQBOgB5jfAAA/uDLToeJwYk8hh7g+MhqOAAA"
+      }
+    ],
+    "price": {
+      "amount": 2100000,
+      "compareAtAmount": null
+    },
+    "variants": [],
+    "dimensions": [],
+    "materials": [],
+    "availability": "in_stock",
+    "stock": 12,
+    "maxPerOrder": null,
+    "source": null,
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "createdAt": "2026-12-04T00:00:00.000Z",
+    "updatedAt": "2026-12-04T00:00:00.000Z"
+  },
+  {
+    "id": "prod-decoration-04",
+    "slug": "گلدان-گیاه-با-زیرگلدانی",
+    "name": {
+      "fa": "گلدان گیاه با زیرگلدانی",
+      "en": "Plant pot with saucer"
+    },
+    "productType": {
+      "fa": "گلدان گیاه با زیرگلدانی",
+      "en": "Plant pot with saucer"
+    },
+    "description": {
+      "fa": "گلدان گیاه با زیرگلدانی؛ محصول نمونه برای آزمایش فروشگاه.",
+      "en": "Plant pot with saucer; sample product for testing the store."
+    },
+    "categoryId": "cat-decoration",
+    "images": [
+      {
+        "url": "/mocks/products/placeholder-sprout.webp",
+        "alt": "گلدان گیاه با زیرگلدانی",
+        "width": 900,
+        "height": 900,
+        "blurDataUrl": "data:image/webp;base64,UklGRjIAAABXRUJQVlA4ICYAAACQAQCdASoIAAgAA4BaJZQAAppZzEAA/ueldXbKWzbIQMFrpZgAAA=="
+      }
+    ],
+    "price": {
+      "amount": 940000,
+      "compareAtAmount": null
+    },
+    "variants": [],
+    "dimensions": [],
+    "materials": [],
+    "availability": "in_stock",
+    "stock": 12,
+    "maxPerOrder": null,
+    "source": null,
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "createdAt": "2026-12-04T00:00:00.000Z",
+    "updatedAt": "2026-12-04T00:00:00.000Z"
+  },
+  {
+    "id": "prod-textiles-04",
+    "slug": "ملحفه-کشدار-پنبه‌ای",
+    "name": {
+      "fa": "ملحفه کشدار پنبه‌ای",
+      "en": "Cotton fitted sheet"
+    },
+    "productType": {
+      "fa": "ملحفه کشدار پنبه‌ای",
+      "en": "Cotton fitted sheet"
+    },
+    "description": {
+      "fa": "ملحفه کشدار پنبه‌ای؛ محصول نمونه برای آزمایش فروشگاه.",
+      "en": "Cotton fitted sheet; sample product for testing the store."
+    },
+    "categoryId": "cat-textiles",
+    "images": [
+      {
+        "url": "/mocks/products/placeholder-layers.webp",
+        "alt": "ملحفه کشدار پنبه‌ای",
+        "width": 900,
+        "height": 900,
+        "blurDataUrl": "data:image/webp;base64,UklGRjAAAABXRUJQVlA4ICQAAACQAQCdASoIAAgAA4BaJZwAAplfWwAA/uDLToeJtzKOXXa4cAA="
+      }
+    ],
+    "price": {
+      "amount": 2150000,
+      "compareAtAmount": null
+    },
+    "variants": [],
+    "dimensions": [],
+    "materials": [],
+    "availability": "in_stock",
+    "stock": 12,
+    "maxPerOrder": null,
+    "source": null,
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "createdAt": "2026-12-04T00:00:00.000Z",
+    "updatedAt": "2026-12-04T00:00:00.000Z"
+  },
+  {
+    "id": "prod-bathroom-04",
+    "slug": "سردوش-ثابت",
+    "name": {
+      "fa": "سردوش ثابت",
+      "en": "Fixed shower head"
+    },
+    "productType": {
+      "fa": "سردوش ثابت",
+      "en": "Fixed shower head"
+    },
+    "description": {
+      "fa": "سردوش ثابت؛ محصول نمونه برای آزمایش فروشگاه.",
+      "en": "Fixed shower head; sample product for testing the store."
+    },
+    "categoryId": "cat-bathroom",
+    "images": [
+      {
+        "url": "/mocks/products/placeholder-shower-head.webp",
+        "alt": "سردوش ثابت",
+        "width": 900,
+        "height": 900,
+        "blurDataUrl": "data:image/webp;base64,UklGRi4AAABXRUJQVlA4ICIAAACQAQCdASoIAAgAA4BaJZwAAppfSzAA/uDLTqmcJ5bAHAAA"
+      }
+    ],
+    "price": {
+      "amount": 4300000,
+      "compareAtAmount": null
+    },
+    "variants": [],
+    "dimensions": [],
+    "materials": [],
+    "availability": "in_stock",
+    "stock": 12,
+    "maxPerOrder": null,
+    "source": null,
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "createdAt": "2026-12-04T00:00:00.000Z",
+    "updatedAt": "2026-12-04T00:00:00.000Z"
+  },
+  {
     "id": "prod-lamp-table-small",
     "slug": "چراغ-رومیزی-کوچک",
     "name": {
@@ -186,7 +1390,7 @@
       "fa": "چراغ رومیزی کوچک برای فضای دنج اتاق خواب و نشیمن.",
       "en": "Small table lamp for a cosy bedroom or living room."
     },
-    "categoryId": "cat-table-lamps",
+    "categoryId": "cat-lighting",
     "images": [
       {
         "url": "/mocks/products/bedside-lamp.webp",
@@ -215,6 +1419,307 @@
     "updatedAt": "2026-12-01T00:00:00.000Z"
   },
   {
+    "id": "prod-furniture-05",
+    "slug": "میز-ناهارخوری-چهارنفره",
+    "name": {
+      "fa": "میز ناهارخوری چهارنفره",
+      "en": "Four-seat dining table"
+    },
+    "productType": {
+      "fa": "میز ناهارخوری چهارنفره",
+      "en": "Four-seat dining table"
+    },
+    "description": {
+      "fa": "میز ناهارخوری چهارنفره؛ محصول نمونه برای آزمایش فروشگاه.",
+      "en": "Four-seat dining table; sample product for testing the store."
+    },
+    "categoryId": "cat-furniture",
+    "images": [
+      {
+        "url": "/mocks/products/placeholder-table-2.webp",
+        "alt": "میز ناهارخوری چهارنفره",
+        "width": 900,
+        "height": 900,
+        "blurDataUrl": "data:image/webp;base64,UklGRjAAAABXRUJQVlA4ICQAAACQAQCdASoIAAgAA4BaJZwAAplfWwAA/uDLToeJtzIys06KAAA="
+      }
+    ],
+    "price": {
+      "amount": 22700000,
+      "compareAtAmount": null
+    },
+    "variants": [],
+    "dimensions": [],
+    "materials": [],
+    "availability": "low_stock",
+    "stock": 2,
+    "maxPerOrder": null,
+    "source": null,
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "createdAt": "2026-12-05T00:00:00.000Z",
+    "updatedAt": "2026-12-05T00:00:00.000Z"
+  },
+  {
+    "id": "prod-bedroom-05",
+    "slug": "پاتختی-دوکشو",
+    "name": {
+      "fa": "پاتختی دوکشو",
+      "en": "Two-drawer bedside table"
+    },
+    "productType": {
+      "fa": "پاتختی دوکشو",
+      "en": "Two-drawer bedside table"
+    },
+    "description": {
+      "fa": "پاتختی دوکشو؛ محصول نمونه برای آزمایش فروشگاه.",
+      "en": "Two-drawer bedside table; sample product for testing the store."
+    },
+    "categoryId": "cat-bedroom",
+    "images": [
+      {
+        "url": "/mocks/products/placeholder-archive.webp",
+        "alt": "پاتختی دوکشو",
+        "width": 900,
+        "height": 900,
+        "blurDataUrl": "data:image/webp;base64,UklGRjIAAABXRUJQVlA4ICYAAACwAQCdASoIAAgAA4BaJZQCdAEOZzdAAP7gy0fu117dhrIo9gAAAA=="
+      }
+    ],
+    "price": {
+      "amount": 6300000,
+      "compareAtAmount": null
+    },
+    "variants": [],
+    "dimensions": [],
+    "materials": [],
+    "availability": "low_stock",
+    "stock": 2,
+    "maxPerOrder": null,
+    "source": null,
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "createdAt": "2026-12-05T00:00:00.000Z",
+    "updatedAt": "2026-12-05T00:00:00.000Z"
+  },
+  {
+    "id": "prod-kitchen-05",
+    "slug": "ست-لیوان-شیشه‌ای-شش‌تایی",
+    "name": {
+      "fa": "ست لیوان شیشه‌ای شش‌تایی",
+      "en": "Set of six glasses"
+    },
+    "productType": {
+      "fa": "ست لیوان شیشه‌ای شش‌تایی",
+      "en": "Set of six glasses"
+    },
+    "description": {
+      "fa": "ست لیوان شیشه‌ای شش‌تایی؛ محصول نمونه برای آزمایش فروشگاه.",
+      "en": "Set of six glasses; sample product for testing the store."
+    },
+    "categoryId": "cat-kitchen",
+    "images": [
+      {
+        "url": "/mocks/products/placeholder-cup-soda.webp",
+        "alt": "ست لیوان شیشه‌ای شش‌تایی",
+        "width": 900,
+        "height": 900,
+        "blurDataUrl": "data:image/webp;base64,UklGRjQAAABXRUJQVlA4ICgAAACwAQCdASoIAAgAA4BaJZwAAuc1lSUAAP7f8MYXkRdJOzRMcSBxDgAA"
+      }
+    ],
+    "price": {
+      "amount": 980000,
+      "compareAtAmount": null
+    },
+    "variants": [],
+    "dimensions": [],
+    "materials": [],
+    "availability": "low_stock",
+    "stock": 2,
+    "maxPerOrder": null,
+    "source": null,
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "createdAt": "2026-12-05T00:00:00.000Z",
+    "updatedAt": "2026-12-05T00:00:00.000Z"
+  },
+  {
+    "id": "prod-storage-05",
+    "slug": "قفسه-مکعبی-چهارخانه",
+    "name": {
+      "fa": "قفسه مکعبی چهارخانه",
+      "en": "Four-cube shelving unit"
+    },
+    "productType": {
+      "fa": "قفسه مکعبی چهارخانه",
+      "en": "Four-cube shelving unit"
+    },
+    "description": {
+      "fa": "قفسه مکعبی چهارخانه؛ محصول نمونه برای آزمایش فروشگاه.",
+      "en": "Four-cube shelving unit; sample product for testing the store."
+    },
+    "categoryId": "cat-storage",
+    "images": [
+      {
+        "url": "/mocks/products/placeholder-grid-3x3.webp",
+        "alt": "قفسه مکعبی چهارخانه",
+        "width": 900,
+        "height": 900,
+        "blurDataUrl": "data:image/webp;base64,UklGRjAAAABXRUJQVlA4ICQAAACQAQCdASoIAAgAA4BaJZwAAuV+LoAA/uDLOl2VZVHmAmhQAAA="
+      }
+    ],
+    "price": {
+      "amount": 8900000,
+      "compareAtAmount": null
+    },
+    "variants": [],
+    "dimensions": [],
+    "materials": [],
+    "availability": "low_stock",
+    "stock": 2,
+    "maxPerOrder": null,
+    "source": null,
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "createdAt": "2026-12-05T00:00:00.000Z",
+    "updatedAt": "2026-12-05T00:00:00.000Z"
+  },
+  {
+    "id": "prod-decoration-05",
+    "slug": "ساعت-دیواری-ساده",
+    "name": {
+      "fa": "ساعت دیواری ساده",
+      "en": "Plain wall clock"
+    },
+    "productType": {
+      "fa": "ساعت دیواری ساده",
+      "en": "Plain wall clock"
+    },
+    "description": {
+      "fa": "ساعت دیواری ساده؛ محصول نمونه برای آزمایش فروشگاه.",
+      "en": "Plain wall clock; sample product for testing the store."
+    },
+    "categoryId": "cat-decoration",
+    "images": [
+      {
+        "url": "/mocks/products/placeholder-clock.webp",
+        "alt": "ساعت دیواری ساده",
+        "width": 900,
+        "height": 900,
+        "blurDataUrl": "data:image/webp;base64,UklGRjQAAABXRUJQVlA4ICgAAACQAQCdASoIAAgAA4BaJQBOgCHHbQAA/uf6caC4GoQFso4jDWKlwAAA"
+      }
+    ],
+    "price": {
+      "amount": 1980000,
+      "compareAtAmount": null
+    },
+    "variants": [],
+    "dimensions": [],
+    "materials": [],
+    "availability": "low_stock",
+    "stock": 2,
+    "maxPerOrder": null,
+    "source": null,
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "createdAt": "2026-12-05T00:00:00.000Z",
+    "updatedAt": "2026-12-05T00:00:00.000Z"
+  },
+  {
+    "id": "prod-textiles-05",
+    "slug": "کوسن-مبل-طرح‌دار",
+    "name": {
+      "fa": "کوسن مبل طرح‌دار",
+      "en": "Patterned cushion"
+    },
+    "productType": {
+      "fa": "کوسن مبل طرح‌دار",
+      "en": "Patterned cushion"
+    },
+    "description": {
+      "fa": "کوسن مبل طرح‌دار؛ محصول نمونه برای آزمایش فروشگاه.",
+      "en": "Patterned cushion; sample product for testing the store."
+    },
+    "categoryId": "cat-textiles",
+    "images": [
+      {
+        "url": "/mocks/products/placeholder-square.webp",
+        "alt": "کوسن مبل طرح‌دار",
+        "width": 900,
+        "height": 900,
+        "blurDataUrl": "data:image/webp;base64,UklGRjYAAABXRUJQVlA4ICoAAABQAQCdASoIAAgAA4BaJZQABDOAAP7oup+M+eJ/w3pD21Xf9TfPxvFwAAA="
+      }
+    ],
+    "price": {
+      "amount": 780000,
+      "compareAtAmount": null
+    },
+    "variants": [],
+    "dimensions": [],
+    "materials": [],
+    "availability": "low_stock",
+    "stock": 2,
+    "maxPerOrder": null,
+    "source": null,
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "createdAt": "2026-12-05T00:00:00.000Z",
+    "updatedAt": "2026-12-05T00:00:00.000Z"
+  },
+  {
+    "id": "prod-bathroom-05",
+    "slug": "پادری-حمام",
+    "name": {
+      "fa": "پادری حمام",
+      "en": "Bath mat"
+    },
+    "productType": {
+      "fa": "پادری حمام",
+      "en": "Bath mat"
+    },
+    "description": {
+      "fa": "پادری حمام؛ محصول نمونه برای آزمایش فروشگاه.",
+      "en": "Bath mat; sample product for testing the store."
+    },
+    "categoryId": "cat-bathroom",
+    "images": [
+      {
+        "url": "/mocks/products/placeholder-rectangle-horizontal.webp",
+        "alt": "پادری حمام",
+        "width": 900,
+        "height": 900,
+        "blurDataUrl": "data:image/webp;base64,UklGRjQAAABXRUJQVlA4ICgAAABwAQCdASoIAAgAA4BaJZQCdAFAAAD+6sB/deOp/C14vNQHpE+yRAAA"
+      }
+    ],
+    "price": {
+      "amount": 890000,
+      "compareAtAmount": null
+    },
+    "variants": [],
+    "dimensions": [],
+    "materials": [],
+    "availability": "low_stock",
+    "stock": 2,
+    "maxPerOrder": null,
+    "source": null,
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "createdAt": "2026-12-05T00:00:00.000Z",
+    "updatedAt": "2026-12-05T00:00:00.000Z"
+  },
+  {
     "id": "prod-lamp-oak-shade",
     "slug": "آباژور-پایه-بلوط",
     "name": {
@@ -229,7 +1734,7 @@
       "fa": "آباژور با پایه بلوط برای فضای دنج اتاق خواب و نشیمن.",
       "en": "Oak base lamp for a cosy bedroom or living room."
     },
-    "categoryId": "cat-table-lamps",
+    "categoryId": "cat-lighting",
     "images": [
       {
         "url": "/mocks/products/bedside-lamp.webp",
@@ -256,5 +1761,2370 @@
     },
     "createdAt": "2026-12-01T00:00:00.000Z",
     "updatedAt": "2026-12-01T00:00:00.000Z"
+  },
+  {
+    "id": "prod-furniture-06",
+    "slug": "صندلی-چوبی-ناهارخوری",
+    "name": {
+      "fa": "صندلی چوبی ناهارخوری",
+      "en": "Wooden dining chair"
+    },
+    "productType": {
+      "fa": "صندلی چوبی ناهارخوری",
+      "en": "Wooden dining chair"
+    },
+    "description": {
+      "fa": "صندلی چوبی ناهارخوری؛ محصول نمونه برای آزمایش فروشگاه.",
+      "en": "Wooden dining chair; sample product for testing the store."
+    },
+    "categoryId": "cat-furniture",
+    "images": [
+      {
+        "url": "/mocks/products/placeholder-armchair.webp",
+        "alt": "صندلی چوبی ناهارخوری",
+        "width": 900,
+        "height": 900,
+        "blurDataUrl": "data:image/webp;base64,UklGRjQAAABXRUJQVlA4ICgAAACwAQCdASoIAAgAA4BaJZQAApy+1/IAAP7gy06HibUazqqHG10swAAA"
+      }
+    ],
+    "price": {
+      "amount": 4650000,
+      "compareAtAmount": null
+    },
+    "variants": [],
+    "dimensions": [],
+    "materials": [],
+    "availability": "in_stock",
+    "stock": 12,
+    "maxPerOrder": null,
+    "source": null,
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "createdAt": "2026-12-06T00:00:00.000Z",
+    "updatedAt": "2026-12-06T00:00:00.000Z"
+  },
+  {
+    "id": "prod-bedroom-06",
+    "slug": "دراور-شش‌کشو",
+    "name": {
+      "fa": "دراور شش‌کشو",
+      "en": "Six-drawer chest"
+    },
+    "productType": {
+      "fa": "دراور شش‌کشو",
+      "en": "Six-drawer chest"
+    },
+    "description": {
+      "fa": "دراور شش‌کشو؛ محصول نمونه برای آزمایش فروشگاه.",
+      "en": "Six-drawer chest; sample product for testing the store."
+    },
+    "categoryId": "cat-bedroom",
+    "images": [
+      {
+        "url": "/mocks/products/placeholder-rows-3.webp",
+        "alt": "دراور شش‌کشو",
+        "width": 900,
+        "height": 900,
+        "blurDataUrl": "data:image/webp;base64,UklGRjgAAABXRUJQVlA4ICwAAABQAQCdASoIAAgAA4BaJZQABDOAAP7oup+M+eJ/w30ivsQWnVEwbcNrpZgAAA=="
+      }
+    ],
+    "price": {
+      "amount": 17800000,
+      "compareAtAmount": null
+    },
+    "variants": [],
+    "dimensions": [],
+    "materials": [],
+    "availability": "in_stock",
+    "stock": 12,
+    "maxPerOrder": null,
+    "source": null,
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "createdAt": "2026-12-06T00:00:00.000Z",
+    "updatedAt": "2026-12-06T00:00:00.000Z"
+  },
+  {
+    "id": "prod-kitchen-06",
+    "slug": "ماهی‌تابه-نچسب",
+    "name": {
+      "fa": "ماهی‌تابه نچسب",
+      "en": "Non-stick frying pan"
+    },
+    "productType": {
+      "fa": "ماهی‌تابه نچسب",
+      "en": "Non-stick frying pan"
+    },
+    "description": {
+      "fa": "ماهی‌تابه نچسب؛ محصول نمونه برای آزمایش فروشگاه.",
+      "en": "Non-stick frying pan; sample product for testing the store."
+    },
+    "categoryId": "cat-kitchen",
+    "images": [
+      {
+        "url": "/mocks/products/placeholder-chef-hat.webp",
+        "alt": "ماهی‌تابه نچسب",
+        "width": 900,
+        "height": 900,
+        "blurDataUrl": "data:image/webp;base64,UklGRjoAAABXRUJQVlA4IC4AAABwAQCdASoIAAgAA4BaJZQCdAFAAAD+6sB/dfnif8N9IeYfwGWVqvTv0jKhVAAA"
+      }
+    ],
+    "price": {
+      "amount": 2650000,
+      "compareAtAmount": null
+    },
+    "variants": [],
+    "dimensions": [],
+    "materials": [],
+    "availability": "in_stock",
+    "stock": 12,
+    "maxPerOrder": null,
+    "source": null,
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "createdAt": "2026-12-06T00:00:00.000Z",
+    "updatedAt": "2026-12-06T00:00:00.000Z"
+  },
+  {
+    "id": "prod-storage-06",
+    "slug": "جعبه-پلاستیکی-شفاف",
+    "name": {
+      "fa": "جعبه پلاستیکی شفاف",
+      "en": "Clear storage box"
+    },
+    "productType": {
+      "fa": "جعبه پلاستیکی شفاف",
+      "en": "Clear storage box"
+    },
+    "description": {
+      "fa": "جعبه پلاستیکی شفاف؛ محصول نمونه برای آزمایش فروشگاه.",
+      "en": "Clear storage box; sample product for testing the store."
+    },
+    "categoryId": "cat-storage",
+    "images": [
+      {
+        "url": "/mocks/products/placeholder-box.webp",
+        "alt": "جعبه پلاستیکی شفاف",
+        "width": 900,
+        "height": 900,
+        "blurDataUrl": "data:image/webp;base64,UklGRjYAAABXRUJQVlA4ICoAAABQAQCdASoIAAgAA4BaJZwABDOAAP7oGX9x9tOfw30ivsQWnVrCrVkOAAA="
+      }
+    ],
+    "price": {
+      "amount": 640000,
+      "compareAtAmount": null
+    },
+    "variants": [],
+    "dimensions": [],
+    "materials": [],
+    "availability": "in_stock",
+    "stock": 12,
+    "maxPerOrder": null,
+    "source": null,
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "createdAt": "2026-12-06T00:00:00.000Z",
+    "updatedAt": "2026-12-06T00:00:00.000Z"
+  },
+  {
+    "id": "prod-decoration-06",
+    "slug": "تابلو-نقاشی-انتزاعی",
+    "name": {
+      "fa": "تابلو نقاشی انتزاعی",
+      "en": "Abstract wall art"
+    },
+    "productType": {
+      "fa": "تابلو نقاشی انتزاعی",
+      "en": "Abstract wall art"
+    },
+    "description": {
+      "fa": "تابلو نقاشی انتزاعی؛ محصول نمونه برای آزمایش فروشگاه.",
+      "en": "Abstract wall art; sample product for testing the store."
+    },
+    "categoryId": "cat-decoration",
+    "images": [
+      {
+        "url": "/mocks/products/placeholder-image.webp",
+        "alt": "تابلو نقاشی انتزاعی",
+        "width": 900,
+        "height": 900,
+        "blurDataUrl": "data:image/webp;base64,UklGRjAAAABXRUJQVlA4ICQAAACQAQCdASoIAAgAA4BaJZwAApn4DYAA/uDLToeJtzIA1okKAAA="
+      }
+    ],
+    "price": {
+      "amount": 3600000,
+      "compareAtAmount": null
+    },
+    "variants": [],
+    "dimensions": [],
+    "materials": [],
+    "availability": "in_stock",
+    "stock": 12,
+    "maxPerOrder": null,
+    "source": null,
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "createdAt": "2026-12-06T00:00:00.000Z",
+    "updatedAt": "2026-12-06T00:00:00.000Z"
+  },
+  {
+    "id": "prod-textiles-06",
+    "slug": "پتوی-سبک-نشیمن",
+    "name": {
+      "fa": "پتوی سبک نشیمن",
+      "en": "Light throw"
+    },
+    "productType": {
+      "fa": "پتوی سبک نشیمن",
+      "en": "Light throw"
+    },
+    "description": {
+      "fa": "پتوی سبک نشیمن؛ محصول نمونه برای آزمایش فروشگاه.",
+      "en": "Light throw; sample product for testing the store."
+    },
+    "categoryId": "cat-textiles",
+    "images": [
+      {
+        "url": "/mocks/products/placeholder-waves-horizontal.webp",
+        "alt": "پتوی سبک نشیمن",
+        "width": 900,
+        "height": 900,
+        "blurDataUrl": "data:image/webp;base64,UklGRjQAAABXRUJQVlA4ICgAAACwAQCdASoIAAgAA4BaJQBOgCHcb2UcAP7n+nGguBySC8yfq5B2AAAA"
+      }
+    ],
+    "price": {
+      "amount": 1850000,
+      "compareAtAmount": null
+    },
+    "variants": [],
+    "dimensions": [],
+    "materials": [],
+    "availability": "in_stock",
+    "stock": 12,
+    "maxPerOrder": null,
+    "source": null,
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "createdAt": "2026-12-06T00:00:00.000Z",
+    "updatedAt": "2026-12-06T00:00:00.000Z"
+  },
+  {
+    "id": "prod-bathroom-06",
+    "slug": "جامایع-صابون",
+    "name": {
+      "fa": "جامایع صابون",
+      "en": "Soap dispenser"
+    },
+    "productType": {
+      "fa": "جامایع صابون",
+      "en": "Soap dispenser"
+    },
+    "description": {
+      "fa": "جامایع صابون؛ محصول نمونه برای آزمایش فروشگاه.",
+      "en": "Soap dispenser; sample product for testing the store."
+    },
+    "categoryId": "cat-bathroom",
+    "images": [
+      {
+        "url": "/mocks/products/placeholder-droplets.webp",
+        "alt": "جامایع صابون",
+        "width": 900,
+        "height": 900,
+        "blurDataUrl": "data:image/webp;base64,UklGRjQAAABXRUJQVlA4ICgAAACwAQCdASoIAAgAA4BaJZQCdAEOV1AAAP7n+nGguByG7MnQ44EtAAAA"
+      }
+    ],
+    "price": {
+      "amount": 420000,
+      "compareAtAmount": null
+    },
+    "variants": [],
+    "dimensions": [],
+    "materials": [],
+    "availability": "in_stock",
+    "stock": 12,
+    "maxPerOrder": null,
+    "source": null,
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "createdAt": "2026-12-06T00:00:00.000Z",
+    "updatedAt": "2026-12-06T00:00:00.000Z"
+  },
+  {
+    "id": "prod-lighting-07",
+    "slug": "چراغ-سقفی-آویز",
+    "name": {
+      "fa": "چراغ سقفی آویز",
+      "en": "Pendant ceiling lamp"
+    },
+    "productType": {
+      "fa": "چراغ سقفی آویز",
+      "en": "Pendant ceiling lamp"
+    },
+    "description": {
+      "fa": "چراغ سقفی آویز؛ محصول نمونه برای آزمایش فروشگاه.",
+      "en": "Pendant ceiling lamp; sample product for testing the store."
+    },
+    "categoryId": "cat-lighting",
+    "images": [
+      {
+        "url": "/mocks/products/placeholder-lamp-ceiling.webp",
+        "alt": "چراغ سقفی آویز",
+        "width": 900,
+        "height": 900,
+        "blurDataUrl": "data:image/webp;base64,UklGRjIAAABXRUJQVlA4ICYAAACwAQCdASoIAAgAA4BaJZQAAxZgOce0AP7npXD3YCDE7qE8bxcAAA=="
+      }
+    ],
+    "price": {
+      "amount": 6900000,
+      "compareAtAmount": null
+    },
+    "variants": [],
+    "dimensions": [],
+    "materials": [],
+    "availability": "in_stock",
+    "stock": 12,
+    "maxPerOrder": null,
+    "source": null,
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "createdAt": "2026-12-07T00:00:00.000Z",
+    "updatedAt": "2026-12-07T00:00:00.000Z"
+  },
+  {
+    "id": "prod-furniture-07",
+    "slug": "میز-کنار-مبلی-گرد",
+    "name": {
+      "fa": "میز کنار مبلی گرد",
+      "en": "Round side table"
+    },
+    "productType": {
+      "fa": "میز کنار مبلی گرد",
+      "en": "Round side table"
+    },
+    "description": {
+      "fa": "میز کنار مبلی گرد؛ محصول نمونه برای آزمایش فروشگاه.",
+      "en": "Round side table; sample product for testing the store."
+    },
+    "categoryId": "cat-furniture",
+    "images": [
+      {
+        "url": "/mocks/products/placeholder-circle.webp",
+        "alt": "میز کنار مبلی گرد",
+        "width": 900,
+        "height": 900,
+        "blurDataUrl": "data:image/webp;base64,UklGRi4AAABXRUJQVlA4ICIAAACwAQCdASoIAAgAA4BaJZQCdAEOurkAAP7nYWarjB28AAAA"
+      }
+    ],
+    "price": {
+      "amount": 3250000,
+      "compareAtAmount": null
+    },
+    "variants": [],
+    "dimensions": [],
+    "materials": [],
+    "availability": "in_stock",
+    "stock": 12,
+    "maxPerOrder": null,
+    "source": null,
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "createdAt": "2026-12-07T00:00:00.000Z",
+    "updatedAt": "2026-12-07T00:00:00.000Z"
+  },
+  {
+    "id": "prod-bedroom-07",
+    "slug": "تخت-نوزاد-چوبی",
+    "name": {
+      "fa": "تخت نوزاد چوبی",
+      "en": "Wooden cot"
+    },
+    "productType": {
+      "fa": "تخت نوزاد چوبی",
+      "en": "Wooden cot"
+    },
+    "description": {
+      "fa": "تخت نوزاد چوبی؛ محصول نمونه برای آزمایش فروشگاه.",
+      "en": "Wooden cot; sample product for testing the store."
+    },
+    "categoryId": "cat-bedroom",
+    "images": [
+      {
+        "url": "/mocks/products/placeholder-baby.webp",
+        "alt": "تخت نوزاد چوبی",
+        "width": 900,
+        "height": 900,
+        "blurDataUrl": "data:image/webp;base64,UklGRjIAAABXRUJQVlA4ICYAAACwAQCdASoIAAgAA4BaJQBOgCHSbLAAAP7nXlCJWRi5P1cg7AAAAA=="
+      }
+    ],
+    "price": {
+      "amount": 15200000,
+      "compareAtAmount": null
+    },
+    "variants": [],
+    "dimensions": [],
+    "materials": [],
+    "availability": "in_stock",
+    "stock": 12,
+    "maxPerOrder": null,
+    "source": null,
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "createdAt": "2026-12-07T00:00:00.000Z",
+    "updatedAt": "2026-12-07T00:00:00.000Z"
+  },
+  {
+    "id": "prod-kitchen-07",
+    "slug": "بشقاب-غذاخوری-سفید",
+    "name": {
+      "fa": "بشقاب غذاخوری سفید",
+      "en": "White dinner plate"
+    },
+    "productType": {
+      "fa": "بشقاب غذاخوری سفید",
+      "en": "White dinner plate"
+    },
+    "description": {
+      "fa": "بشقاب غذاخوری سفید؛ محصول نمونه برای آزمایش فروشگاه.",
+      "en": "White dinner plate; sample product for testing the store."
+    },
+    "categoryId": "cat-kitchen",
+    "images": [
+      {
+        "url": "/mocks/products/placeholder-circle.webp",
+        "alt": "بشقاب غذاخوری سفید",
+        "width": 900,
+        "height": 900,
+        "blurDataUrl": "data:image/webp;base64,UklGRi4AAABXRUJQVlA4ICIAAACwAQCdASoIAAgAA4BaJZQCdAEOurkAAP7nYWarjB28AAAA"
+      }
+    ],
+    "price": {
+      "amount": 390000,
+      "compareAtAmount": null
+    },
+    "variants": [],
+    "dimensions": [],
+    "materials": [],
+    "availability": "in_stock",
+    "stock": 12,
+    "maxPerOrder": null,
+    "source": null,
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "createdAt": "2026-12-07T00:00:00.000Z",
+    "updatedAt": "2026-12-07T00:00:00.000Z"
+  },
+  {
+    "id": "prod-storage-07",
+    "slug": "ست-سه-جعبه-نظم‌دهنده",
+    "name": {
+      "fa": "ست سه جعبه نظم‌دهنده",
+      "en": "Set of three organisers"
+    },
+    "productType": {
+      "fa": "ست سه جعبه نظم‌دهنده",
+      "en": "Set of three organisers"
+    },
+    "description": {
+      "fa": "ست سه جعبه نظم‌دهنده؛ محصول نمونه برای آزمایش فروشگاه.",
+      "en": "Set of three organisers; sample product for testing the store."
+    },
+    "categoryId": "cat-storage",
+    "images": [
+      {
+        "url": "/mocks/products/placeholder-boxes.webp",
+        "alt": "ست سه جعبه نظم‌دهنده",
+        "width": 900,
+        "height": 900,
+        "blurDataUrl": "data:image/webp;base64,UklGRjQAAABXRUJQVlA4ICgAAACwAQCdASoIAAgAA4BaJZQCdADz4PwAAP7gy5FhVS/PTa6U32MEigwA"
+      }
+    ],
+    "price": {
+      "amount": 1480000,
+      "compareAtAmount": null
+    },
+    "variants": [],
+    "dimensions": [],
+    "materials": [],
+    "availability": "in_stock",
+    "stock": 12,
+    "maxPerOrder": null,
+    "source": null,
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "createdAt": "2026-12-07T00:00:00.000Z",
+    "updatedAt": "2026-12-07T00:00:00.000Z"
+  },
+  {
+    "id": "prod-decoration-07",
+    "slug": "گل-مصنوعی-شاخه‌ای",
+    "name": {
+      "fa": "گل مصنوعی شاخه‌ای",
+      "en": "Artificial flower stem"
+    },
+    "productType": {
+      "fa": "گل مصنوعی شاخه‌ای",
+      "en": "Artificial flower stem"
+    },
+    "description": {
+      "fa": "گل مصنوعی شاخه‌ای؛ محصول نمونه برای آزمایش فروشگاه.",
+      "en": "Artificial flower stem; sample product for testing the store."
+    },
+    "categoryId": "cat-decoration",
+    "images": [
+      {
+        "url": "/mocks/products/placeholder-flower-2.webp",
+        "alt": "گل مصنوعی شاخه‌ای",
+        "width": 900,
+        "height": 900,
+        "blurDataUrl": "data:image/webp;base64,UklGRjwAAABXRUJQVlA4IDAAAABwAQCdASoIAAgAA4BaJZQCdAFAAAD+6sB/deOp/C3SLNtoRDvuXQAq9879IyoVQAA="
+      }
+    ],
+    "price": {
+      "amount": 480000,
+      "compareAtAmount": null
+    },
+    "variants": [],
+    "dimensions": [],
+    "materials": [],
+    "availability": "in_stock",
+    "stock": 12,
+    "maxPerOrder": null,
+    "source": null,
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "createdAt": "2026-12-07T00:00:00.000Z",
+    "updatedAt": "2026-12-07T00:00:00.000Z"
+  },
+  {
+    "id": "prod-textiles-07",
+    "slug": "گلیم-دستباف",
+    "name": {
+      "fa": "گلیم دستباف",
+      "en": "Handwoven kilim"
+    },
+    "productType": {
+      "fa": "گلیم دستباف",
+      "en": "Handwoven kilim"
+    },
+    "description": {
+      "fa": "گلیم دستباف؛ محصول نمونه برای آزمایش فروشگاه.",
+      "en": "Handwoven kilim; sample product for testing the store."
+    },
+    "categoryId": "cat-textiles",
+    "images": [
+      {
+        "url": "/mocks/products/placeholder-rows-3.webp",
+        "alt": "گلیم دستباف",
+        "width": 900,
+        "height": 900,
+        "blurDataUrl": "data:image/webp;base64,UklGRjgAAABXRUJQVlA4ICwAAABQAQCdASoIAAgAA4BaJZQABDOAAP7oup+M+eJ/w30ivsQWnVEwbcNrpZgAAA=="
+      }
+    ],
+    "price": {
+      "amount": 11200000,
+      "compareAtAmount": null
+    },
+    "variants": [],
+    "dimensions": [],
+    "materials": [],
+    "availability": "in_stock",
+    "stock": 12,
+    "maxPerOrder": null,
+    "source": null,
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "createdAt": "2026-12-07T00:00:00.000Z",
+    "updatedAt": "2026-12-07T00:00:00.000Z"
+  },
+  {
+    "id": "prod-bathroom-07",
+    "slug": "سطل-پدالی-کوچک",
+    "name": {
+      "fa": "سطل پدالی کوچک",
+      "en": "Small pedal bin"
+    },
+    "productType": {
+      "fa": "سطل پدالی کوچک",
+      "en": "Small pedal bin"
+    },
+    "description": {
+      "fa": "سطل پدالی کوچک؛ محصول نمونه برای آزمایش فروشگاه.",
+      "en": "Small pedal bin; sample product for testing the store."
+    },
+    "categoryId": "cat-bathroom",
+    "images": [
+      {
+        "url": "/mocks/products/placeholder-trash.webp",
+        "alt": "سطل پدالی کوچک",
+        "width": 900,
+        "height": 900,
+        "blurDataUrl": "data:image/webp;base64,UklGRjoAAABXRUJQVlA4IC4AAABQAQCdASoIAAgAA4BaJZQABDOAAP7oup+M+eJ/w30iwAcZyLFjrGDAfjeLgAAA"
+      }
+    ],
+    "price": {
+      "amount": 1560000,
+      "compareAtAmount": null
+    },
+    "variants": [],
+    "dimensions": [],
+    "materials": [],
+    "availability": "in_stock",
+    "stock": 12,
+    "maxPerOrder": null,
+    "source": null,
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "createdAt": "2026-12-07T00:00:00.000Z",
+    "updatedAt": "2026-12-07T00:00:00.000Z"
+  },
+  {
+    "id": "prod-lighting-08",
+    "slug": "چراغ-دیواری-مطالعه",
+    "name": {
+      "fa": "چراغ دیواری مطالعه",
+      "en": "Wall reading lamp"
+    },
+    "productType": {
+      "fa": "چراغ دیواری مطالعه",
+      "en": "Wall reading lamp"
+    },
+    "description": {
+      "fa": "چراغ دیواری مطالعه؛ محصول نمونه برای آزمایش فروشگاه.",
+      "en": "Wall reading lamp; sample product for testing the store."
+    },
+    "categoryId": "cat-lighting",
+    "images": [
+      {
+        "url": "/mocks/products/placeholder-lamp-wall-up.webp",
+        "alt": "چراغ دیواری مطالعه",
+        "width": 900,
+        "height": 900,
+        "blurDataUrl": "data:image/webp;base64,UklGRjQAAABXRUJQVlA4ICgAAACQAQCdASoIAAgAA4BaJQBOgCHK6gAA/ufr69VTfsGcM9pEOllIAAAA"
+      }
+    ],
+    "price": {
+      "amount": 2850000,
+      "compareAtAmount": null
+    },
+    "variants": [],
+    "dimensions": [],
+    "materials": [],
+    "availability": "in_stock",
+    "stock": 12,
+    "maxPerOrder": null,
+    "source": null,
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "createdAt": "2026-12-08T00:00:00.000Z",
+    "updatedAt": "2026-12-08T00:00:00.000Z"
+  },
+  {
+    "id": "prod-furniture-08",
+    "slug": "میز-تلویزیون-کم‌ارتفاع",
+    "name": {
+      "fa": "میز تلویزیون کم‌ارتفاع",
+      "en": "Low TV bench"
+    },
+    "productType": {
+      "fa": "میز تلویزیون کم‌ارتفاع",
+      "en": "Low TV bench"
+    },
+    "description": {
+      "fa": "میز تلویزیون کم‌ارتفاع؛ محصول نمونه برای آزمایش فروشگاه.",
+      "en": "Low TV bench; sample product for testing the store."
+    },
+    "categoryId": "cat-furniture",
+    "images": [
+      {
+        "url": "/mocks/products/placeholder-monitor.webp",
+        "alt": "میز تلویزیون کم‌ارتفاع",
+        "width": 900,
+        "height": 900,
+        "blurDataUrl": "data:image/webp;base64,UklGRjYAAABXRUJQVlA4ICoAAABQAQCdASoIAAgAA4BaJZQABDOAAP7oup+M+eJ/w3pD21XidYJEM/G8XAA="
+      }
+    ],
+    "price": {
+      "amount": 14800000,
+      "compareAtAmount": null
+    },
+    "variants": [],
+    "dimensions": [],
+    "materials": [],
+    "availability": "in_stock",
+    "stock": 12,
+    "maxPerOrder": null,
+    "source": null,
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "createdAt": "2026-12-08T00:00:00.000Z",
+    "updatedAt": "2026-12-08T00:00:00.000Z"
+  },
+  {
+    "id": "prod-bedroom-08",
+    "slug": "تشک-فومی-سفت",
+    "name": {
+      "fa": "تشک فومی سفت",
+      "en": "Firm foam mattress"
+    },
+    "productType": {
+      "fa": "تشک فومی سفت",
+      "en": "Firm foam mattress"
+    },
+    "description": {
+      "fa": "تشک فومی سفت؛ محصول نمونه برای آزمایش فروشگاه.",
+      "en": "Firm foam mattress; sample product for testing the store."
+    },
+    "categoryId": "cat-bedroom",
+    "images": [
+      {
+        "url": "/mocks/products/placeholder-square-stack.webp",
+        "alt": "تشک فومی سفت",
+        "width": 900,
+        "height": 900,
+        "blurDataUrl": "data:image/webp;base64,UklGRi4AAABXRUJQVlA4ICIAAACQAQCdASoIAAgAA4BaJZwAAppZzEAA/uDLTqmcLJw/gxQA"
+      }
+    ],
+    "price": {
+      "amount": 21900000,
+      "compareAtAmount": null
+    },
+    "variants": [],
+    "dimensions": [],
+    "materials": [],
+    "availability": "in_stock",
+    "stock": 12,
+    "maxPerOrder": null,
+    "source": null,
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "createdAt": "2026-12-08T00:00:00.000Z",
+    "updatedAt": "2026-12-08T00:00:00.000Z"
+  },
+  {
+    "id": "prod-kitchen-08",
+    "slug": "جام-پایه‌دار",
+    "name": {
+      "fa": "جام پایه‌دار",
+      "en": "Stemmed glass"
+    },
+    "productType": {
+      "fa": "جام پایه‌دار",
+      "en": "Stemmed glass"
+    },
+    "description": {
+      "fa": "جام پایه‌دار؛ محصول نمونه برای آزمایش فروشگاه.",
+      "en": "Stemmed glass; sample product for testing the store."
+    },
+    "categoryId": "cat-kitchen",
+    "images": [
+      {
+        "url": "/mocks/products/placeholder-wine.webp",
+        "alt": "جام پایه‌دار",
+        "width": 900,
+        "height": 900,
+        "blurDataUrl": "data:image/webp;base64,UklGRjIAAABXRUJQVlA4ICYAAACQAQCdASoIAAgAA4BaJZQAAppZzEAA/uDLkWFVL84mwW+m8bxcAA=="
+      }
+    ],
+    "price": {
+      "amount": 540000,
+      "compareAtAmount": null
+    },
+    "variants": [],
+    "dimensions": [],
+    "materials": [],
+    "availability": "in_stock",
+    "stock": 12,
+    "maxPerOrder": null,
+    "source": null,
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "createdAt": "2026-12-08T00:00:00.000Z",
+    "updatedAt": "2026-12-08T00:00:00.000Z"
+  },
+  {
+    "id": "prod-storage-08",
+    "slug": "قفسه-فلزی-انباری",
+    "name": {
+      "fa": "قفسه فلزی انباری",
+      "en": "Metal utility shelving"
+    },
+    "productType": {
+      "fa": "قفسه فلزی انباری",
+      "en": "Metal utility shelving"
+    },
+    "description": {
+      "fa": "قفسه فلزی انباری؛ محصول نمونه برای آزمایش فروشگاه.",
+      "en": "Metal utility shelving; sample product for testing the store."
+    },
+    "categoryId": "cat-storage",
+    "images": [
+      {
+        "url": "/mocks/products/placeholder-rows-3.webp",
+        "alt": "قفسه فلزی انباری",
+        "width": 900,
+        "height": 900,
+        "blurDataUrl": "data:image/webp;base64,UklGRjgAAABXRUJQVlA4ICwAAABQAQCdASoIAAgAA4BaJZQABDOAAP7oup+M+eJ/w30ivsQWnVEwbcNrpZgAAA=="
+      }
+    ],
+    "price": {
+      "amount": 7600000,
+      "compareAtAmount": null
+    },
+    "variants": [],
+    "dimensions": [],
+    "materials": [],
+    "availability": "in_stock",
+    "stock": 12,
+    "maxPerOrder": null,
+    "source": null,
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "createdAt": "2026-12-08T00:00:00.000Z",
+    "updatedAt": "2026-12-08T00:00:00.000Z"
+  },
+  {
+    "id": "prod-decoration-08",
+    "slug": "شمع-معطر",
+    "name": {
+      "fa": "شمع معطر",
+      "en": "Scented candle"
+    },
+    "productType": {
+      "fa": "شمع معطر",
+      "en": "Scented candle"
+    },
+    "description": {
+      "fa": "شمع معطر؛ محصول نمونه برای آزمایش فروشگاه.",
+      "en": "Scented candle; sample product for testing the store."
+    },
+    "categoryId": "cat-decoration",
+    "images": [
+      {
+        "url": "/mocks/products/placeholder-flame.webp",
+        "alt": "شمع معطر",
+        "width": 900,
+        "height": 900,
+        "blurDataUrl": "data:image/webp;base64,UklGRjAAAABXRUJQVlA4ICQAAACQAQCdASoIAAgAA4BaJZQAAuV/CMAA/uejtOHJg2bYB43i4AA="
+      }
+    ],
+    "price": {
+      "amount": 390000,
+      "compareAtAmount": null
+    },
+    "variants": [],
+    "dimensions": [],
+    "materials": [],
+    "availability": "in_stock",
+    "stock": 12,
+    "maxPerOrder": null,
+    "source": null,
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "createdAt": "2026-12-08T00:00:00.000Z",
+    "updatedAt": "2026-12-08T00:00:00.000Z"
+  },
+  {
+    "id": "prod-textiles-08",
+    "slug": "پرده-توری-سفید",
+    "name": {
+      "fa": "پرده توری سفید",
+      "en": "White sheer curtain"
+    },
+    "productType": {
+      "fa": "پرده توری سفید",
+      "en": "White sheer curtain"
+    },
+    "description": {
+      "fa": "پرده توری سفید؛ محصول نمونه برای آزمایش فروشگاه.",
+      "en": "White sheer curtain; sample product for testing the store."
+    },
+    "categoryId": "cat-textiles",
+    "images": [
+      {
+        "url": "/mocks/products/placeholder-blinds.webp",
+        "alt": "پرده توری سفید",
+        "width": 900,
+        "height": 900,
+        "blurDataUrl": "data:image/webp;base64,UklGRjIAAABXRUJQVlA4ICYAAADQAQCdASoIAAgAA4BaJZQCdAEO7fHLAAD+4MtH7tdW5c0RsQ2AAA=="
+      }
+    ],
+    "price": {
+      "amount": 2900000,
+      "compareAtAmount": null
+    },
+    "variants": [],
+    "dimensions": [],
+    "materials": [],
+    "availability": "in_stock",
+    "stock": 12,
+    "maxPerOrder": null,
+    "source": null,
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "createdAt": "2026-12-08T00:00:00.000Z",
+    "updatedAt": "2026-12-08T00:00:00.000Z"
+  },
+  {
+    "id": "prod-bathroom-08",
+    "slug": "قفسه-دیواری-حمام",
+    "name": {
+      "fa": "قفسه دیواری حمام",
+      "en": "Bathroom wall shelf"
+    },
+    "productType": {
+      "fa": "قفسه دیواری حمام",
+      "en": "Bathroom wall shelf"
+    },
+    "description": {
+      "fa": "قفسه دیواری حمام؛ محصول نمونه برای آزمایش فروشگاه.",
+      "en": "Bathroom wall shelf; sample product for testing the store."
+    },
+    "categoryId": "cat-bathroom",
+    "images": [
+      {
+        "url": "/mocks/products/placeholder-rows-3.webp",
+        "alt": "قفسه دیواری حمام",
+        "width": 900,
+        "height": 900,
+        "blurDataUrl": "data:image/webp;base64,UklGRjgAAABXRUJQVlA4ICwAAABQAQCdASoIAAgAA4BaJZQABDOAAP7oup+M+eJ/w30ivsQWnVEwbcNrpZgAAA=="
+      }
+    ],
+    "price": {
+      "amount": 2750000,
+      "compareAtAmount": null
+    },
+    "variants": [],
+    "dimensions": [],
+    "materials": [],
+    "availability": "in_stock",
+    "stock": 12,
+    "maxPerOrder": null,
+    "source": null,
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "createdAt": "2026-12-08T00:00:00.000Z",
+    "updatedAt": "2026-12-08T00:00:00.000Z"
+  },
+  {
+    "id": "prod-lighting-09",
+    "slug": "چراغ-ایستاده-کمانی",
+    "name": {
+      "fa": "چراغ ایستاده کمانی",
+      "en": "Arched floor lamp"
+    },
+    "productType": {
+      "fa": "چراغ ایستاده کمانی",
+      "en": "Arched floor lamp"
+    },
+    "description": {
+      "fa": "چراغ ایستاده کمانی؛ محصول نمونه برای آزمایش فروشگاه.",
+      "en": "Arched floor lamp; sample product for testing the store."
+    },
+    "categoryId": "cat-lighting",
+    "images": [
+      {
+        "url": "/mocks/products/placeholder-lamp-floor.webp",
+        "alt": "چراغ ایستاده کمانی",
+        "width": 900,
+        "height": 900,
+        "blurDataUrl": "data:image/webp;base64,UklGRjAAAABXRUJQVlA4ICQAAACwAQCdASoIAAgAA4BaJZwAAuXgf2wAAP7gy44dNJJIO5izHAA="
+      }
+    ],
+    "price": {
+      "amount": 14300000,
+      "compareAtAmount": null
+    },
+    "variants": [],
+    "dimensions": [],
+    "materials": [],
+    "availability": "in_stock",
+    "stock": 12,
+    "maxPerOrder": null,
+    "source": null,
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "createdAt": "2026-12-09T00:00:00.000Z",
+    "updatedAt": "2026-12-09T00:00:00.000Z"
+  },
+  {
+    "id": "prod-furniture-09",
+    "slug": "کاناپه-تخت‌خواب‌شو",
+    "name": {
+      "fa": "کاناپه تخت‌خواب‌شو",
+      "en": "Sofa bed"
+    },
+    "productType": {
+      "fa": "کاناپه تخت‌خواب‌شو",
+      "en": "Sofa bed"
+    },
+    "description": {
+      "fa": "کاناپه تخت‌خواب‌شو؛ محصول نمونه برای آزمایش فروشگاه.",
+      "en": "Sofa bed; sample product for testing the store."
+    },
+    "categoryId": "cat-furniture",
+    "images": [
+      {
+        "url": "/mocks/products/placeholder-bed-double.webp",
+        "alt": "کاناپه تخت‌خواب‌شو",
+        "width": 900,
+        "height": 900,
+        "blurDataUrl": "data:image/webp;base64,UklGRjgAAABXRUJQVlA4ICwAAABQAQCdASoIAAgAA4BaJQBOgCgAAP7qT79HWMv7m9Ir7EFpseryMNYqXAAAAA=="
+      }
+    ],
+    "price": {
+      "amount": 52300000,
+      "compareAtAmount": null
+    },
+    "variants": [],
+    "dimensions": [],
+    "materials": [],
+    "availability": "in_stock",
+    "stock": 12,
+    "maxPerOrder": null,
+    "source": null,
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "createdAt": "2026-12-09T00:00:00.000Z",
+    "updatedAt": "2026-12-09T00:00:00.000Z"
+  },
+  {
+    "id": "prod-bedroom-09",
+    "slug": "آینه-قدی-اتاق-خواب",
+    "name": {
+      "fa": "آینه قدی اتاق خواب",
+      "en": "Bedroom standing mirror"
+    },
+    "productType": {
+      "fa": "آینه قدی اتاق خواب",
+      "en": "Bedroom standing mirror"
+    },
+    "description": {
+      "fa": "آینه قدی اتاق خواب؛ محصول نمونه برای آزمایش فروشگاه.",
+      "en": "Bedroom standing mirror; sample product for testing the store."
+    },
+    "categoryId": "cat-bedroom",
+    "images": [
+      {
+        "url": "/mocks/products/placeholder-rectangle-horizontal.webp",
+        "alt": "آینه قدی اتاق خواب",
+        "width": 900,
+        "height": 900,
+        "blurDataUrl": "data:image/webp;base64,UklGRjQAAABXRUJQVlA4ICgAAABwAQCdASoIAAgAA4BaJZQCdAFAAAD+6sB/deOp/C14vNQHpE+yRAAA"
+      }
+    ],
+    "price": {
+      "amount": 8700000,
+      "compareAtAmount": null
+    },
+    "variants": [],
+    "dimensions": [],
+    "materials": [],
+    "availability": "in_stock",
+    "stock": 12,
+    "maxPerOrder": null,
+    "source": null,
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "createdAt": "2026-12-09T00:00:00.000Z",
+    "updatedAt": "2026-12-09T00:00:00.000Z"
+  },
+  {
+    "id": "prod-kitchen-09",
+    "slug": "بطری-شیشه‌ای-درب‌دار",
+    "name": {
+      "fa": "بطری شیشه‌ای درب‌دار",
+      "en": "Glass bottle with stopper"
+    },
+    "productType": {
+      "fa": "بطری شیشه‌ای درب‌دار",
+      "en": "Glass bottle with stopper"
+    },
+    "description": {
+      "fa": "بطری شیشه‌ای درب‌دار؛ محصول نمونه برای آزمایش فروشگاه.",
+      "en": "Glass bottle with stopper; sample product for testing the store."
+    },
+    "categoryId": "cat-kitchen",
+    "images": [
+      {
+        "url": "/mocks/products/placeholder-milk.webp",
+        "alt": "بطری شیشه‌ای درب‌دار",
+        "width": 900,
+        "height": 900,
+        "blurDataUrl": "data:image/webp;base64,UklGRjgAAABXRUJQVlA4ICwAAACwAQCdASoIAAgAA4BaJQBOgCHeNBwAAP7n7EeF1kqqlu4mSCKIw1ipcAAAAA=="
+      }
+    ],
+    "price": {
+      "amount": 620000,
+      "compareAtAmount": null
+    },
+    "variants": [],
+    "dimensions": [],
+    "materials": [],
+    "availability": "in_stock",
+    "stock": 12,
+    "maxPerOrder": null,
+    "source": null,
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "createdAt": "2026-12-09T00:00:00.000Z",
+    "updatedAt": "2026-12-09T00:00:00.000Z"
+  },
+  {
+    "id": "prod-storage-09",
+    "slug": "جاکفشی-دوطبقه",
+    "name": {
+      "fa": "جاکفشی دوطبقه",
+      "en": "Two-tier shoe rack"
+    },
+    "productType": {
+      "fa": "جاکفشی دوطبقه",
+      "en": "Two-tier shoe rack"
+    },
+    "description": {
+      "fa": "جاکفشی دوطبقه؛ محصول نمونه برای آزمایش فروشگاه.",
+      "en": "Two-tier shoe rack; sample product for testing the store."
+    },
+    "categoryId": "cat-storage",
+    "images": [
+      {
+        "url": "/mocks/products/placeholder-layers.webp",
+        "alt": "جاکفشی دوطبقه",
+        "width": 900,
+        "height": 900,
+        "blurDataUrl": "data:image/webp;base64,UklGRjAAAABXRUJQVlA4ICQAAACQAQCdASoIAAgAA4BaJZwAAplfWwAA/uDLToeJtzKOXXa4cAA="
+      }
+    ],
+    "price": {
+      "amount": 3400000,
+      "compareAtAmount": null
+    },
+    "variants": [],
+    "dimensions": [],
+    "materials": [],
+    "availability": "in_stock",
+    "stock": 12,
+    "maxPerOrder": null,
+    "source": null,
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "createdAt": "2026-12-09T00:00:00.000Z",
+    "updatedAt": "2026-12-09T00:00:00.000Z"
+  },
+  {
+    "id": "prod-decoration-09",
+    "slug": "آینه-مستطیلی-فلزی",
+    "name": {
+      "fa": "آینه مستطیلی فلزی",
+      "en": "Rectangular metal mirror"
+    },
+    "productType": {
+      "fa": "آینه مستطیلی فلزی",
+      "en": "Rectangular metal mirror"
+    },
+    "description": {
+      "fa": "آینه مستطیلی فلزی؛ محصول نمونه برای آزمایش فروشگاه.",
+      "en": "Rectangular metal mirror; sample product for testing the store."
+    },
+    "categoryId": "cat-decoration",
+    "images": [
+      {
+        "url": "/mocks/products/placeholder-rectangle-horizontal.webp",
+        "alt": "آینه مستطیلی فلزی",
+        "width": 900,
+        "height": 900,
+        "blurDataUrl": "data:image/webp;base64,UklGRjQAAABXRUJQVlA4ICgAAABwAQCdASoIAAgAA4BaJZQCdAFAAAD+6sB/deOp/C14vNQHpE+yRAAA"
+      }
+    ],
+    "price": {
+      "amount": 7100000,
+      "compareAtAmount": null
+    },
+    "variants": [],
+    "dimensions": [],
+    "materials": [],
+    "availability": "in_stock",
+    "stock": 12,
+    "maxPerOrder": null,
+    "source": null,
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "createdAt": "2026-12-09T00:00:00.000Z",
+    "updatedAt": "2026-12-09T00:00:00.000Z"
+  },
+  {
+    "id": "prod-textiles-09",
+    "slug": "روبالشی-دوتایی",
+    "name": {
+      "fa": "روبالشی دوتایی",
+      "en": "Pair of pillowcases"
+    },
+    "productType": {
+      "fa": "روبالشی دوتایی",
+      "en": "Pair of pillowcases"
+    },
+    "description": {
+      "fa": "روبالشی دوتایی؛ محصول نمونه برای آزمایش فروشگاه.",
+      "en": "Pair of pillowcases; sample product for testing the store."
+    },
+    "categoryId": "cat-textiles",
+    "images": [
+      {
+        "url": "/mocks/products/placeholder-square-stack.webp",
+        "alt": "روبالشی دوتایی",
+        "width": 900,
+        "height": 900,
+        "blurDataUrl": "data:image/webp;base64,UklGRi4AAABXRUJQVlA4ICIAAACQAQCdASoIAAgAA4BaJZwAAppZzEAA/uDLTqmcLJw/gxQA"
+      }
+    ],
+    "price": {
+      "amount": 690000,
+      "compareAtAmount": null
+    },
+    "variants": [],
+    "dimensions": [],
+    "materials": [],
+    "availability": "in_stock",
+    "stock": 12,
+    "maxPerOrder": null,
+    "source": null,
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "createdAt": "2026-12-09T00:00:00.000Z",
+    "updatedAt": "2026-12-09T00:00:00.000Z"
+  },
+  {
+    "id": "prod-bathroom-09",
+    "slug": "سبد-لباس‌چرک",
+    "name": {
+      "fa": "سبد لباس‌چرک",
+      "en": "Laundry basket"
+    },
+    "productType": {
+      "fa": "سبد لباس‌چرک",
+      "en": "Laundry basket"
+    },
+    "description": {
+      "fa": "سبد لباس‌چرک؛ محصول نمونه برای آزمایش فروشگاه.",
+      "en": "Laundry basket; sample product for testing the store."
+    },
+    "categoryId": "cat-bathroom",
+    "images": [
+      {
+        "url": "/mocks/products/placeholder-shopping-basket.webp",
+        "alt": "سبد لباس‌چرک",
+        "width": 900,
+        "height": 900,
+        "blurDataUrl": "data:image/webp;base64,UklGRjoAAABXRUJQVlA4IC4AAABQAQCdASoIAAgAA4BaJZQABDOAAP7oup+M+eJ/w30jzIJJZ5t7R8XEoS10swAA"
+      }
+    ],
+    "price": {
+      "amount": 2300000,
+      "compareAtAmount": null
+    },
+    "variants": [],
+    "dimensions": [],
+    "materials": [],
+    "availability": "in_stock",
+    "stock": 12,
+    "maxPerOrder": null,
+    "source": null,
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "createdAt": "2026-12-09T00:00:00.000Z",
+    "updatedAt": "2026-12-09T00:00:00.000Z"
+  },
+  {
+    "id": "prod-lighting-10",
+    "slug": "لامپ-LED-آفتابی",
+    "name": {
+      "fa": "لامپ LED آفتابی",
+      "en": "Warm white LED bulb"
+    },
+    "productType": {
+      "fa": "لامپ LED آفتابی",
+      "en": "Warm white LED bulb"
+    },
+    "description": {
+      "fa": "لامپ LED آفتابی؛ محصول نمونه برای آزمایش فروشگاه.",
+      "en": "Warm white LED bulb; sample product for testing the store."
+    },
+    "categoryId": "cat-lighting",
+    "images": [
+      {
+        "url": "/mocks/products/placeholder-lightbulb.webp",
+        "alt": "لامپ LED آفتابی",
+        "width": 900,
+        "height": 900,
+        "blurDataUrl": "data:image/webp;base64,UklGRjAAAABXRUJQVlA4ICQAAADwAQCdASoIAAgAA4BaJZQCdAEfbRMSjgAA/ufr/7HED2nSIAA="
+      }
+    ],
+    "price": {
+      "amount": 280000,
+      "compareAtAmount": null
+    },
+    "variants": [],
+    "dimensions": [],
+    "materials": [],
+    "availability": "in_stock",
+    "stock": 12,
+    "maxPerOrder": null,
+    "source": null,
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z"
+  },
+  {
+    "id": "prod-furniture-10",
+    "slug": "پاف-نشیمن-پارچه‌ای",
+    "name": {
+      "fa": "پاف نشیمن پارچه‌ای",
+      "en": "Fabric pouffe"
+    },
+    "productType": {
+      "fa": "پاف نشیمن پارچه‌ای",
+      "en": "Fabric pouffe"
+    },
+    "description": {
+      "fa": "پاف نشیمن پارچه‌ای؛ محصول نمونه برای آزمایش فروشگاه.",
+      "en": "Fabric pouffe; sample product for testing the store."
+    },
+    "categoryId": "cat-furniture",
+    "images": [
+      {
+        "url": "/mocks/products/placeholder-box.webp",
+        "alt": "پاف نشیمن پارچه‌ای",
+        "width": 900,
+        "height": 900,
+        "blurDataUrl": "data:image/webp;base64,UklGRjYAAABXRUJQVlA4ICoAAABQAQCdASoIAAgAA4BaJZwABDOAAP7oGX9x9tOfw30ivsQWnVrCrVkOAAA="
+      }
+    ],
+    "price": {
+      "amount": 5100000,
+      "compareAtAmount": null
+    },
+    "variants": [],
+    "dimensions": [],
+    "materials": [],
+    "availability": "in_stock",
+    "stock": 12,
+    "maxPerOrder": null,
+    "source": null,
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z"
+  },
+  {
+    "id": "prod-bedroom-10",
+    "slug": "جالباسی-ایستاده",
+    "name": {
+      "fa": "جالباسی ایستاده",
+      "en": "Clothes stand"
+    },
+    "productType": {
+      "fa": "جالباسی ایستاده",
+      "en": "Clothes stand"
+    },
+    "description": {
+      "fa": "جالباسی ایستاده؛ محصول نمونه برای آزمایش فروشگاه.",
+      "en": "Clothes stand; sample product for testing the store."
+    },
+    "categoryId": "cat-bedroom",
+    "images": [
+      {
+        "url": "/mocks/products/placeholder-shirt.webp",
+        "alt": "جالباسی ایستاده",
+        "width": 900,
+        "height": 900,
+        "blurDataUrl": "data:image/webp;base64,UklGRjQAAABXRUJQVlA4ICgAAACwAQCdASoIAAgAA4BaJZQCdAEOV1AAAP7n+nGguBy0n8Q49p0iAAAA"
+      }
+    ],
+    "price": {
+      "amount": 3900000,
+      "compareAtAmount": null
+    },
+    "variants": [],
+    "dimensions": [],
+    "materials": [],
+    "availability": "in_stock",
+    "stock": 12,
+    "maxPerOrder": null,
+    "source": null,
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z"
+  },
+  {
+    "id": "prod-kitchen-10",
+    "slug": "ظرف-نگهدارنده-مواد-غذایی",
+    "name": {
+      "fa": "ظرف نگهدارنده مواد غذایی",
+      "en": "Food storage container"
+    },
+    "productType": {
+      "fa": "ظرف نگهدارنده مواد غذایی",
+      "en": "Food storage container"
+    },
+    "description": {
+      "fa": "ظرف نگهدارنده مواد غذایی؛ محصول نمونه برای آزمایش فروشگاه.",
+      "en": "Food storage container; sample product for testing the store."
+    },
+    "categoryId": "cat-kitchen",
+    "images": [
+      {
+        "url": "/mocks/products/placeholder-package.webp",
+        "alt": "ظرف نگهدارنده مواد غذایی",
+        "width": 900,
+        "height": 900,
+        "blurDataUrl": "data:image/webp;base64,UklGRjAAAABXRUJQVlA4ICQAAACwAQCdASoIAAgAA4BaJZwAAucuI53oAP7gyzpdqQjkk6w4AAA="
+      }
+    ],
+    "price": {
+      "amount": 450000,
+      "compareAtAmount": null
+    },
+    "variants": [],
+    "dimensions": [],
+    "materials": [],
+    "availability": "in_stock",
+    "stock": 12,
+    "maxPerOrder": null,
+    "source": null,
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z"
+  },
+  {
+    "id": "prod-storage-10",
+    "slug": "جعبه-زیرتختی",
+    "name": {
+      "fa": "جعبه زیرتختی",
+      "en": "Underbed storage box"
+    },
+    "productType": {
+      "fa": "جعبه زیرتختی",
+      "en": "Underbed storage box"
+    },
+    "description": {
+      "fa": "جعبه زیرتختی؛ محصول نمونه برای آزمایش فروشگاه.",
+      "en": "Underbed storage box; sample product for testing the store."
+    },
+    "categoryId": "cat-storage",
+    "images": [
+      {
+        "url": "/mocks/products/placeholder-package.webp",
+        "alt": "جعبه زیرتختی",
+        "width": 900,
+        "height": 900,
+        "blurDataUrl": "data:image/webp;base64,UklGRjAAAABXRUJQVlA4ICQAAACwAQCdASoIAAgAA4BaJZwAAucuI53oAP7gyzpdqQjkk6w4AAA="
+      }
+    ],
+    "price": {
+      "amount": 1150000,
+      "compareAtAmount": null
+    },
+    "variants": [],
+    "dimensions": [],
+    "materials": [],
+    "availability": "in_stock",
+    "stock": 12,
+    "maxPerOrder": null,
+    "source": null,
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z"
+  },
+  {
+    "id": "prod-decoration-10",
+    "slug": "قاب-عکس-چندتایی",
+    "name": {
+      "fa": "قاب عکس چندتایی",
+      "en": "Multi-photo frame"
+    },
+    "productType": {
+      "fa": "قاب عکس چندتایی",
+      "en": "Multi-photo frame"
+    },
+    "description": {
+      "fa": "قاب عکس چندتایی؛ محصول نمونه برای آزمایش فروشگاه.",
+      "en": "Multi-photo frame; sample product for testing the store."
+    },
+    "categoryId": "cat-decoration",
+    "images": [
+      {
+        "url": "/mocks/products/placeholder-grid-3x3.webp",
+        "alt": "قاب عکس چندتایی",
+        "width": 900,
+        "height": 900,
+        "blurDataUrl": "data:image/webp;base64,UklGRjAAAABXRUJQVlA4ICQAAACQAQCdASoIAAgAA4BaJZwAAuV+LoAA/uDLOl2VZVHmAmhQAAA="
+      }
+    ],
+    "price": {
+      "amount": 1890000,
+      "compareAtAmount": null
+    },
+    "variants": [],
+    "dimensions": [],
+    "materials": [],
+    "availability": "in_stock",
+    "stock": 12,
+    "maxPerOrder": null,
+    "source": null,
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z"
+  },
+  {
+    "id": "prod-textiles-10",
+    "slug": "فرش-گرد",
+    "name": {
+      "fa": "فرش گرد",
+      "en": "Round rug"
+    },
+    "productType": {
+      "fa": "فرش گرد",
+      "en": "Round rug"
+    },
+    "description": {
+      "fa": "فرش گرد؛ محصول نمونه برای آزمایش فروشگاه.",
+      "en": "Round rug; sample product for testing the store."
+    },
+    "categoryId": "cat-textiles",
+    "images": [
+      {
+        "url": "/mocks/products/placeholder-circle.webp",
+        "alt": "فرش گرد",
+        "width": 900,
+        "height": 900,
+        "blurDataUrl": "data:image/webp;base64,UklGRi4AAABXRUJQVlA4ICIAAACwAQCdASoIAAgAA4BaJZQCdAEOurkAAP7nYWarjB28AAAA"
+      }
+    ],
+    "price": {
+      "amount": 8300000,
+      "compareAtAmount": null
+    },
+    "variants": [],
+    "dimensions": [],
+    "materials": [],
+    "availability": "in_stock",
+    "stock": 12,
+    "maxPerOrder": null,
+    "source": null,
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z"
+  },
+  {
+    "id": "prod-bathroom-10",
+    "slug": "آینه-حمام-با-قفسه",
+    "name": {
+      "fa": "آینه حمام با قفسه",
+      "en": "Bathroom mirror with shelf"
+    },
+    "productType": {
+      "fa": "آینه حمام با قفسه",
+      "en": "Bathroom mirror with shelf"
+    },
+    "description": {
+      "fa": "آینه حمام با قفسه؛ محصول نمونه برای آزمایش فروشگاه.",
+      "en": "Bathroom mirror with shelf; sample product for testing the store."
+    },
+    "categoryId": "cat-bathroom",
+    "images": [
+      {
+        "url": "/mocks/products/placeholder-square.webp",
+        "alt": "آینه حمام با قفسه",
+        "width": 900,
+        "height": 900,
+        "blurDataUrl": "data:image/webp;base64,UklGRjYAAABXRUJQVlA4ICoAAABQAQCdASoIAAgAA4BaJZQABDOAAP7oup+M+eJ/w3pD21Xf9TfPxvFwAAA="
+      }
+    ],
+    "price": {
+      "amount": 5650000,
+      "compareAtAmount": null
+    },
+    "variants": [],
+    "dimensions": [],
+    "materials": [],
+    "availability": "in_stock",
+    "stock": 12,
+    "maxPerOrder": null,
+    "source": null,
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "createdAt": "2026-12-10T00:00:00.000Z",
+    "updatedAt": "2026-12-10T00:00:00.000Z"
+  },
+  {
+    "id": "prod-lighting-11",
+    "slug": "چراغ-مطالعه-تاشو",
+    "name": {
+      "fa": "چراغ مطالعه تاشو",
+      "en": "Folding desk lamp"
+    },
+    "productType": {
+      "fa": "چراغ مطالعه تاشو",
+      "en": "Folding desk lamp"
+    },
+    "description": {
+      "fa": "چراغ مطالعه تاشو؛ محصول نمونه برای آزمایش فروشگاه.",
+      "en": "Folding desk lamp; sample product for testing the store."
+    },
+    "categoryId": "cat-lighting",
+    "images": [
+      {
+        "url": "/mocks/products/placeholder-lamp-desk.webp",
+        "alt": "چراغ مطالعه تاشو",
+        "width": 900,
+        "height": 900,
+        "blurDataUrl": "data:image/webp;base64,UklGRjIAAABXRUJQVlA4ICYAAACQAQCdASoIAAgAA4BaJZQAAplfWwAA/uDLX4HR14knxLEv43i4AA=="
+      }
+    ],
+    "price": {
+      "amount": 3150000,
+      "compareAtAmount": null
+    },
+    "variants": [],
+    "dimensions": [],
+    "materials": [],
+    "availability": "out_of_stock",
+    "stock": 0,
+    "maxPerOrder": null,
+    "source": null,
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "prod-furniture-11",
+    "slug": "میز-تحریر-سفید",
+    "name": {
+      "fa": "میز تحریر سفید",
+      "en": "White desk"
+    },
+    "productType": {
+      "fa": "میز تحریر سفید",
+      "en": "White desk"
+    },
+    "description": {
+      "fa": "میز تحریر سفید؛ محصول نمونه برای آزمایش فروشگاه.",
+      "en": "White desk; sample product for testing the store."
+    },
+    "categoryId": "cat-furniture",
+    "images": [
+      {
+        "url": "/mocks/products/placeholder-rectangle-horizontal.webp",
+        "alt": "میز تحریر سفید",
+        "width": 900,
+        "height": 900,
+        "blurDataUrl": "data:image/webp;base64,UklGRjQAAABXRUJQVlA4ICgAAABwAQCdASoIAAgAA4BaJZQCdAFAAAD+6sB/deOp/C14vNQHpE+yRAAA"
+      }
+    ],
+    "price": {
+      "amount": 9850000,
+      "compareAtAmount": null
+    },
+    "variants": [],
+    "dimensions": [],
+    "materials": [],
+    "availability": "out_of_stock",
+    "stock": 0,
+    "maxPerOrder": null,
+    "source": null,
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "prod-bedroom-11",
+    "slug": "بالش-طبی",
+    "name": {
+      "fa": "بالش طبی",
+      "en": "Ergonomic pillow"
+    },
+    "productType": {
+      "fa": "بالش طبی",
+      "en": "Ergonomic pillow"
+    },
+    "description": {
+      "fa": "بالش طبی؛ محصول نمونه برای آزمایش فروشگاه.",
+      "en": "Ergonomic pillow; sample product for testing the store."
+    },
+    "categoryId": "cat-bedroom",
+    "images": [
+      {
+        "url": "/mocks/products/placeholder-cloud.webp",
+        "alt": "بالش طبی",
+        "width": 900,
+        "height": 900,
+        "blurDataUrl": "data:image/webp;base64,UklGRi4AAABXRUJQVlA4ICIAAACQAQCdASoIAAgAA4BaJZQAAuabBdQA/uejtOGgGn/G8XAA"
+      }
+    ],
+    "price": {
+      "amount": 1450000,
+      "compareAtAmount": null
+    },
+    "variants": [],
+    "dimensions": [],
+    "materials": [],
+    "availability": "out_of_stock",
+    "stock": 0,
+    "maxPerOrder": null,
+    "source": null,
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "prod-kitchen-11",
+    "slug": "جاادویه‌ای-چوبی",
+    "name": {
+      "fa": "جاادویه‌ای چوبی",
+      "en": "Wooden spice rack"
+    },
+    "productType": {
+      "fa": "جاادویه‌ای چوبی",
+      "en": "Wooden spice rack"
+    },
+    "description": {
+      "fa": "جاادویه‌ای چوبی؛ محصول نمونه برای آزمایش فروشگاه.",
+      "en": "Wooden spice rack; sample product for testing the store."
+    },
+    "categoryId": "cat-kitchen",
+    "images": [
+      {
+        "url": "/mocks/products/placeholder-rows-3.webp",
+        "alt": "جاادویه‌ای چوبی",
+        "width": 900,
+        "height": 900,
+        "blurDataUrl": "data:image/webp;base64,UklGRjgAAABXRUJQVlA4ICwAAABQAQCdASoIAAgAA4BaJZQABDOAAP7oup+M+eJ/w30ivsQWnVEwbcNrpZgAAA=="
+      }
+    ],
+    "price": {
+      "amount": 1350000,
+      "compareAtAmount": null
+    },
+    "variants": [],
+    "dimensions": [],
+    "materials": [],
+    "availability": "out_of_stock",
+    "stock": 0,
+    "maxPerOrder": null,
+    "source": null,
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "prod-storage-11",
+    "slug": "کشوی-رومیزی",
+    "name": {
+      "fa": "کشوی رومیزی",
+      "en": "Desktop drawer unit"
+    },
+    "productType": {
+      "fa": "کشوی رومیزی",
+      "en": "Desktop drawer unit"
+    },
+    "description": {
+      "fa": "کشوی رومیزی؛ محصول نمونه برای آزمایش فروشگاه.",
+      "en": "Desktop drawer unit; sample product for testing the store."
+    },
+    "categoryId": "cat-storage",
+    "images": [
+      {
+        "url": "/mocks/products/placeholder-square-stack.webp",
+        "alt": "کشوی رومیزی",
+        "width": 900,
+        "height": 900,
+        "blurDataUrl": "data:image/webp;base64,UklGRi4AAABXRUJQVlA4ICIAAACQAQCdASoIAAgAA4BaJZwAAppZzEAA/uDLTqmcLJw/gxQA"
+      }
+    ],
+    "price": {
+      "amount": 1900000,
+      "compareAtAmount": null
+    },
+    "variants": [],
+    "dimensions": [],
+    "materials": [],
+    "availability": "out_of_stock",
+    "stock": 0,
+    "maxPerOrder": null,
+    "source": null,
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "prod-decoration-11",
+    "slug": "گلدان-شیشه‌ای-بلند",
+    "name": {
+      "fa": "گلدان شیشه‌ای بلند",
+      "en": "Tall glass vase"
+    },
+    "productType": {
+      "fa": "گلدان شیشه‌ای بلند",
+      "en": "Tall glass vase"
+    },
+    "description": {
+      "fa": "گلدان شیشه‌ای بلند؛ محصول نمونه برای آزمایش فروشگاه.",
+      "en": "Tall glass vase; sample product for testing the store."
+    },
+    "categoryId": "cat-decoration",
+    "images": [
+      {
+        "url": "/mocks/products/placeholder-cylinder.webp",
+        "alt": "گلدان شیشه‌ای بلند",
+        "width": 900,
+        "height": 900,
+        "blurDataUrl": "data:image/webp;base64,UklGRjQAAABXRUJQVlA4ICgAAACQAQCdASoIAAgAA4BaJQBOgB5u8KAA/uDLToeJwQO3QOD4yGo4AAAA"
+      }
+    ],
+    "price": {
+      "amount": 1320000,
+      "compareAtAmount": null
+    },
+    "variants": [],
+    "dimensions": [],
+    "materials": [],
+    "availability": "out_of_stock",
+    "stock": 0,
+    "maxPerOrder": null,
+    "source": null,
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "prod-textiles-11",
+    "slug": "لحاف-چهارفصل",
+    "name": {
+      "fa": "لحاف چهارفصل",
+      "en": "All-season duvet"
+    },
+    "productType": {
+      "fa": "لحاف چهارفصل",
+      "en": "All-season duvet"
+    },
+    "description": {
+      "fa": "لحاف چهارفصل؛ محصول نمونه برای آزمایش فروشگاه.",
+      "en": "All-season duvet; sample product for testing the store."
+    },
+    "categoryId": "cat-textiles",
+    "images": [
+      {
+        "url": "/mocks/products/placeholder-cloud.webp",
+        "alt": "لحاف چهارفصل",
+        "width": 900,
+        "height": 900,
+        "blurDataUrl": "data:image/webp;base64,UklGRi4AAABXRUJQVlA4ICIAAACQAQCdASoIAAgAA4BaJZQAAuabBdQA/uejtOGgGn/G8XAA"
+      }
+    ],
+    "price": {
+      "amount": 7800000,
+      "compareAtAmount": null
+    },
+    "variants": [],
+    "dimensions": [],
+    "materials": [],
+    "availability": "out_of_stock",
+    "stock": 0,
+    "maxPerOrder": null,
+    "source": null,
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "prod-bathroom-11",
+    "slug": "پرده-حمام",
+    "name": {
+      "fa": "پرده حمام",
+      "en": "Shower curtain"
+    },
+    "productType": {
+      "fa": "پرده حمام",
+      "en": "Shower curtain"
+    },
+    "description": {
+      "fa": "پرده حمام؛ محصول نمونه برای آزمایش فروشگاه.",
+      "en": "Shower curtain; sample product for testing the store."
+    },
+    "categoryId": "cat-bathroom",
+    "images": [
+      {
+        "url": "/mocks/products/placeholder-blinds.webp",
+        "alt": "پرده حمام",
+        "width": 900,
+        "height": 900,
+        "blurDataUrl": "data:image/webp;base64,UklGRjIAAABXRUJQVlA4ICYAAADQAQCdASoIAAgAA4BaJZQCdAEO7fHLAAD+4MtH7tdW5c0RsQ2AAA=="
+      }
+    ],
+    "price": {
+      "amount": 970000,
+      "compareAtAmount": null
+    },
+    "variants": [],
+    "dimensions": [],
+    "materials": [],
+    "availability": "out_of_stock",
+    "stock": 0,
+    "maxPerOrder": null,
+    "source": null,
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "createdAt": "2026-12-11T00:00:00.000Z",
+    "updatedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "prod-lighting-12",
+    "slug": "چراغ-رومیزی-کلاهک-گرد",
+    "name": {
+      "fa": "چراغ رومیزی کلاهک گرد",
+      "en": "Round-shade table lamp"
+    },
+    "productType": {
+      "fa": "چراغ رومیزی کلاهک گرد",
+      "en": "Round-shade table lamp"
+    },
+    "description": {
+      "fa": "چراغ رومیزی کلاهک گرد؛ محصول نمونه برای آزمایش فروشگاه.",
+      "en": "Round-shade table lamp; sample product for testing the store."
+    },
+    "categoryId": "cat-lighting",
+    "images": [
+      {
+        "url": "/mocks/products/placeholder-lamp.webp",
+        "alt": "چراغ رومیزی کلاهک گرد",
+        "width": 900,
+        "height": 900,
+        "blurDataUrl": "data:image/webp;base64,UklGRjQAAABXRUJQVlA4ICgAAACQAQCdASoIAAgAA4BaJQBOgCHM5ugA/uf6caC4HJWO8Frk/VyDsAAA"
+      }
+    ],
+    "price": {
+      "amount": 4700000,
+      "compareAtAmount": null
+    },
+    "variants": [],
+    "dimensions": [],
+    "materials": [],
+    "availability": "in_stock",
+    "stock": 12,
+    "maxPerOrder": null,
+    "source": null,
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "createdAt": "2026-12-12T00:00:00.000Z",
+    "updatedAt": "2026-12-12T00:00:00.000Z"
+  },
+  {
+    "id": "prod-furniture-12",
+    "slug": "صندلی-راک-چوبی",
+    "name": {
+      "fa": "صندلی راک چوبی",
+      "en": "Wooden rocking chair"
+    },
+    "productType": {
+      "fa": "صندلی راک چوبی",
+      "en": "Wooden rocking chair"
+    },
+    "description": {
+      "fa": "صندلی راک چوبی؛ محصول نمونه برای آزمایش فروشگاه.",
+      "en": "Wooden rocking chair; sample product for testing the store."
+    },
+    "categoryId": "cat-furniture",
+    "images": [
+      {
+        "url": "/mocks/products/placeholder-armchair.webp",
+        "alt": "صندلی راک چوبی",
+        "width": 900,
+        "height": 900,
+        "blurDataUrl": "data:image/webp;base64,UklGRjQAAABXRUJQVlA4ICgAAACwAQCdASoIAAgAA4BaJZQAApy+1/IAAP7gy06HibUazqqHG10swAAA"
+      }
+    ],
+    "price": {
+      "amount": 16400000,
+      "compareAtAmount": null
+    },
+    "variants": [],
+    "dimensions": [],
+    "materials": [],
+    "availability": "in_stock",
+    "stock": 12,
+    "maxPerOrder": null,
+    "source": null,
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "createdAt": "2026-12-12T00:00:00.000Z",
+    "updatedAt": "2026-12-12T00:00:00.000Z"
+  },
+  {
+    "id": "prod-bedroom-12",
+    "slug": "تخت-با-کشوی-زیرتخت",
+    "name": {
+      "fa": "تخت با کشوی زیرتخت",
+      "en": "Bed frame with drawers"
+    },
+    "productType": {
+      "fa": "تخت با کشوی زیرتخت",
+      "en": "Bed frame with drawers"
+    },
+    "description": {
+      "fa": "تخت با کشوی زیرتخت؛ محصول نمونه برای آزمایش فروشگاه.",
+      "en": "Bed frame with drawers; sample product for testing the store."
+    },
+    "categoryId": "cat-bedroom",
+    "images": [
+      {
+        "url": "/mocks/products/placeholder-bed.webp",
+        "alt": "تخت با کشوی زیرتخت",
+        "width": 900,
+        "height": 900,
+        "blurDataUrl": "data:image/webp;base64,UklGRjgAAABXRUJQVlA4ICwAAACQAQCdASoIAAgAA4BaJQBOgB5jfAAA/uDN3ByGch5XsHmkGYkyMNYqXAAAAA=="
+      }
+    ],
+    "price": {
+      "amount": 46800000,
+      "compareAtAmount": null
+    },
+    "variants": [],
+    "dimensions": [],
+    "materials": [],
+    "availability": "in_stock",
+    "stock": 12,
+    "maxPerOrder": null,
+    "source": null,
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "createdAt": "2026-12-12T00:00:00.000Z",
+    "updatedAt": "2026-12-12T00:00:00.000Z"
+  },
+  {
+    "id": "prod-kitchen-12",
+    "slug": "سینی-سرو-چوبی",
+    "name": {
+      "fa": "سینی سرو چوبی",
+      "en": "Wooden serving tray"
+    },
+    "productType": {
+      "fa": "سینی سرو چوبی",
+      "en": "Wooden serving tray"
+    },
+    "description": {
+      "fa": "سینی سرو چوبی؛ محصول نمونه برای آزمایش فروشگاه.",
+      "en": "Wooden serving tray; sample product for testing the store."
+    },
+    "categoryId": "cat-kitchen",
+    "images": [
+      {
+        "url": "/mocks/products/placeholder-rectangle-horizontal.webp",
+        "alt": "سینی سرو چوبی",
+        "width": 900,
+        "height": 900,
+        "blurDataUrl": "data:image/webp;base64,UklGRjQAAABXRUJQVlA4ICgAAABwAQCdASoIAAgAA4BaJZQCdAFAAAD+6sB/deOp/C14vNQHpE+yRAAA"
+      }
+    ],
+    "price": {
+      "amount": 1180000,
+      "compareAtAmount": null
+    },
+    "variants": [],
+    "dimensions": [],
+    "materials": [],
+    "availability": "in_stock",
+    "stock": 12,
+    "maxPerOrder": null,
+    "source": null,
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "createdAt": "2026-12-12T00:00:00.000Z",
+    "updatedAt": "2026-12-12T00:00:00.000Z"
+  },
+  {
+    "id": "prod-storage-12",
+    "slug": "ویترین-شیشه‌ای",
+    "name": {
+      "fa": "ویترین شیشه‌ای",
+      "en": "Glass-door cabinet"
+    },
+    "productType": {
+      "fa": "ویترین شیشه‌ای",
+      "en": "Glass-door cabinet"
+    },
+    "description": {
+      "fa": "ویترین شیشه‌ای؛ محصول نمونه برای آزمایش فروشگاه.",
+      "en": "Glass-door cabinet; sample product for testing the store."
+    },
+    "categoryId": "cat-storage",
+    "images": [
+      {
+        "url": "/mocks/products/placeholder-door-closed.webp",
+        "alt": "ویترین شیشه‌ای",
+        "width": 900,
+        "height": 900,
+        "blurDataUrl": "data:image/webp;base64,UklGRjAAAABXRUJQVlA4ICQAAACwAQCdASoIAAgAA4BaJQBOgCHXYJAAAP7nXlk3OT9XIOwAAAA="
+      }
+    ],
+    "price": {
+      "amount": 19700000,
+      "compareAtAmount": null
+    },
+    "variants": [],
+    "dimensions": [],
+    "materials": [],
+    "availability": "in_stock",
+    "stock": 12,
+    "maxPerOrder": null,
+    "source": null,
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "createdAt": "2026-12-12T00:00:00.000Z",
+    "updatedAt": "2026-12-12T00:00:00.000Z"
+  },
+  {
+    "id": "prod-decoration-12",
+    "slug": "آویز-تزئینی-ستاره",
+    "name": {
+      "fa": "آویز تزئینی ستاره",
+      "en": "Star hanging decoration"
+    },
+    "productType": {
+      "fa": "آویز تزئینی ستاره",
+      "en": "Star hanging decoration"
+    },
+    "description": {
+      "fa": "آویز تزئینی ستاره؛ محصول نمونه برای آزمایش فروشگاه.",
+      "en": "Star hanging decoration; sample product for testing the store."
+    },
+    "categoryId": "cat-decoration",
+    "images": [
+      {
+        "url": "/mocks/products/placeholder-star.webp",
+        "alt": "آویز تزئینی ستاره",
+        "width": 900,
+        "height": 900,
+        "blurDataUrl": "data:image/webp;base64,UklGRjAAAABXRUJQVlA4ICQAAACwAQCdASoIAAgAA4BaJZwAAucuIN5gAP7gy0bWh2xKWsxwAAA="
+      }
+    ],
+    "price": {
+      "amount": 560000,
+      "compareAtAmount": null
+    },
+    "variants": [],
+    "dimensions": [],
+    "materials": [],
+    "availability": "in_stock",
+    "stock": 12,
+    "maxPerOrder": null,
+    "source": null,
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "createdAt": "2026-12-12T00:00:00.000Z",
+    "updatedAt": "2026-12-12T00:00:00.000Z"
+  },
+  {
+    "id": "prod-textiles-12",
+    "slug": "رومیزی-کتان",
+    "name": {
+      "fa": "رومیزی کتان",
+      "en": "Linen tablecloth"
+    },
+    "productType": {
+      "fa": "رومیزی کتان",
+      "en": "Linen tablecloth"
+    },
+    "description": {
+      "fa": "رومیزی کتان؛ محصول نمونه برای آزمایش فروشگاه.",
+      "en": "Linen tablecloth; sample product for testing the store."
+    },
+    "categoryId": "cat-textiles",
+    "images": [
+      {
+        "url": "/mocks/products/placeholder-table.webp",
+        "alt": "رومیزی کتان",
+        "width": 900,
+        "height": 900,
+        "blurDataUrl": "data:image/webp;base64,UklGRjQAAABXRUJQVlA4ICgAAACQAQCdASoIAAgAA4BaJQBOgCHK6gAA/uDLR+7XkxX5DD3B8ZDUcAAA"
+      }
+    ],
+    "price": {
+      "amount": 1560000,
+      "compareAtAmount": null
+    },
+    "variants": [],
+    "dimensions": [],
+    "materials": [],
+    "availability": "in_stock",
+    "stock": 12,
+    "maxPerOrder": null,
+    "source": null,
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "createdAt": "2026-12-12T00:00:00.000Z",
+    "updatedAt": "2026-12-12T00:00:00.000Z"
+  },
+  {
+    "id": "prod-bathroom-12",
+    "slug": "ست-لوازم-حمام",
+    "name": {
+      "fa": "ست لوازم حمام",
+      "en": "Bathroom accessory set"
+    },
+    "productType": {
+      "fa": "ست لوازم حمام",
+      "en": "Bathroom accessory set"
+    },
+    "description": {
+      "fa": "ست لوازم حمام؛ محصول نمونه برای آزمایش فروشگاه.",
+      "en": "Bathroom accessory set; sample product for testing the store."
+    },
+    "categoryId": "cat-bathroom",
+    "images": [
+      {
+        "url": "/mocks/products/placeholder-bath.webp",
+        "alt": "ست لوازم حمام",
+        "width": 900,
+        "height": 900,
+        "blurDataUrl": "data:image/webp;base64,UklGRjQAAABXRUJQVlA4ICgAAACwAQCdASoIAAgAA4BaJQBOgB6M1ygAAP7gy06poCRJ10YuT9XIOwAA"
+      }
+    ],
+    "price": {
+      "amount": 1980000,
+      "compareAtAmount": null
+    },
+    "variants": [],
+    "dimensions": [],
+    "materials": [],
+    "availability": "in_stock",
+    "stock": 12,
+    "maxPerOrder": null,
+    "source": null,
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "createdAt": "2026-12-12T00:00:00.000Z",
+    "updatedAt": "2026-12-12T00:00:00.000Z"
   }
 ]

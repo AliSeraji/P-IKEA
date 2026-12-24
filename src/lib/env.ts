@@ -12,6 +12,10 @@ const serverEnvSchema = z
     NODE_ENV: z
       .enum(["development", "test", "production"])
       .default("development"),
+    // Master switch for login/sign-up. Off means everyone is a guest and no database or SMS is needed.
+    AUTH_ENABLED: optionalString
+      .pipe(z.enum(["true", "false"]).default("false"))
+      .transform((value) => value === "true"),
     SMS_PROVIDER: z.enum(["console", "ippanel"]).default("console"),
     IPPANEL_API_KEY: optionalString,
     IPPANEL_SENDER_NUMBER: optionalString,
@@ -30,6 +34,14 @@ const serverEnvSchema = z
     TRANSLATOR_API_KEY: optionalString,
   })
   .superRefine((env, ctx) => {
+    if (!env.AUTH_ENABLED) return;
+    if (!env.SESSION_SECRET) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["SESSION_SECRET"],
+        message: "SESSION_SECRET is required when AUTH_ENABLED=true",
+      });
+    }
     if (env.SMS_PROVIDER !== "ippanel") return;
     for (const key of ["IPPANEL_API_KEY", "IPPANEL_SENDER_NUMBER"] as const) {
       if (!env[key]) {

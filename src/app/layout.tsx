@@ -12,7 +12,8 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { TorchBackground } from "@/components/layout/torch-background";
 import { SessionBridge } from "@/features/auth/components/session-bridge";
 import { SITE_CONFIG } from "@/lib/config";
-import { getCategoryTree } from "@/lib/data/categories";
+import { getCategories } from "@/lib/data/categories";
+import { env } from "@/lib/env";
 import { titles } from "@/lib/seo/metadata";
 import { StoreHydrator } from "@/store/store-hydrator";
 import "./globals.css";
@@ -43,7 +44,8 @@ export const viewport: Viewport = {
 };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
-  const categories = toNavCategories(await getCategoryTree());
+  const categories = toNavCategories(await getCategories());
+  const authEnabled = env.AUTH_ENABLED;
 
   return (
     <html
@@ -59,22 +61,28 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <DirectionProvider dir="rtl">
           <TorchBackground />
           <StoreHydrator />
-          <Suspense fallback={null}>
-            <SessionBridge />
-          </Suspense>
+          {authEnabled && (
+            <Suspense fallback={null}>
+              <SessionBridge />
+            </Suspense>
+          )}
           <a
             href="#main"
             className="sr-only z-50 rounded-md bg-primary px-4 py-2 text-primary-foreground focus:not-sr-only focus:fixed focus:start-4 focus:top-4"
           >
             رفتن به محتوای اصلی
           </a>
-          <SiteHeader categories={categories} />
+          <SiteHeader categories={categories} authEnabled={authEnabled} />
           <main id="main" className="flex-1">
             {children}
           </main>
-          <SiteFooter categories={categories} />
-          <Suspense fallback={<MobileBottomNavView pathname={null} />}>
-            <MobileBottomNav />
+          <SiteFooter categories={categories} authEnabled={authEnabled} />
+          <Suspense
+            fallback={
+              <MobileBottomNavView pathname={null} authEnabled={authEnabled} />
+            }
+          >
+            <MobileBottomNav authEnabled={authEnabled} />
           </Suspense>
         </DirectionProvider>
       </body>

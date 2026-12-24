@@ -4,7 +4,7 @@ import {
   otpChallengeRepository,
   rateLimitStore,
   userRepository,
-} from "@/lib/repositories";
+} from "@/lib/repositories/auth";
 import type { UserRecord } from "@/lib/repositories/auth-types";
 import type { SessionUser } from "@/types/user";
 import { isBootstrapAdmin } from "./admins";

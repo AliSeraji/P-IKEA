@@ -5,6 +5,7 @@ Home-goods storefront for Shiraz, Iran, with an IKEA UAE–sourced catalog. Pers
 - **Source of truth:** `docs/PROJECT_PROMPT.md` (full brief). Read it before any new phase.
 - **Memory:** read `docs/memory/progress.md`, `decisions.md`, `open-questions.md` at the start of every session; update them at the end of every task.
 - **Work order:** phases in brief §1. Stop after each phase, summarize, and wait for approval.
+- **Branches (owner rule):** the owner controls them. Never create, switch, merge, rename or delete a branch, and never commit or push, without their OK. End every task that changes files by naming the folder, the branch, and whether the work is committed and pushed. Old session copies live in `.claude/worktrees/`; the current code is in the root folder.
 - **Next.js version:** 16.5 — APIs differ from older versions. Read `AGENTS.md` and the relevant guide in `node_modules/next/dist/docs/` before writing Next.js code.
 
 ## Stack
@@ -19,7 +20,7 @@ Home-goods storefront for Shiraz, Iran, with an IKEA UAE–sourced catalog. Pers
 | Forms | react-hook-form + zod (shared client/server schemas) |
 | Lists | `@tanstack/react-virtual` for anything that can exceed ~50 items (rows: ~30) |
 | DB (dev) | SQLite via libSQL (`@libsql/client`) + Drizzle, behind repository interfaces |
-| Auth | Own implementation: SMS OTP (IPPanel) + argon2 PIN, signed session cookie + DB session |
+| Auth | Own implementation: SMS OTP (IPPanel) + argon2 PIN, signed session cookie + DB session. **Switched off for now** (`AUTH_ENABLED`, see Auth) |
 | Font | Vazirmatn via `next/font/google` |
 | Tests | Vitest |
 
@@ -45,7 +46,7 @@ npm run lottie:wasm   # copy the Lottie WASM runtime into public/animations/ (al
 
 ```
 src/
-  app/                 routes, layouts, loading/error/not-found, robots.ts, sitemap.ts
+  app/                 routes, layouts, error/not-found, robots.ts, sitemap.ts
   components/ui/       shadcn primitives (generated; edit sparingly)
   components/common/   shared app components (HorizontalList, Loader, JsonLd, CategoryTile, ProductCard, …)
   components/layout/   Navbar, Footer, TorchBackground, MobileNav, …
@@ -87,8 +88,11 @@ docs/
 
 ### Components
 - Shared components that take render functions (e.g. `HorizontalList`) have no `"use client"`, so Server Components can use them; their interactive part is a separate client component receiving rendered nodes.
+- No root `app/loading.tsx`: it hides prerendered pages behind the loader. Put `<Suspense>` + `<Loader />` around the part that waits for request data.
 - `<Loader variant="page|section|inline" overlay? />` for full-page and blocking waits; skeletons for content areas.
-- Products are shown with `<ProductCard product sizes? />` (Figma "light card"; see decisions.md 2026-12-21). It scales with its width via container units, so set the width on the list item and pass a matching `sizes`. Product links use `productHref()`.
+- Categories are **flat** (owner decision, no subcategories): a category page lists its products directly. Read them with `getCategories()` / `getCategoryBySlug()`; link with `categoryHref()`. Lists of products use `<ProductGrid />` or `HorizontalList`.
+- Any scroll container (`overflow-*-auto`) must be `relative`: absolutely positioned descendants such as `sr-only` text otherwise escape it and make the whole page wider than the phone screen.
+- Products are shown with `<ProductCard product sizes? />` (Figma "light card"; see decisions.md 2026-12-21). It scales with its width via container units, so set the width on the list item and pass a matching `sizes`. Product links use `productHref()`. Its + is `CartStepper` (opens into − number + while the product is in the cart).
 - Figma designs: file `G6EMaPf6OBPGrR2EUwAl0B`. The connected Figma account allows only ~6 MCP calls a month: one `get_design_context` per component, and download assets right away (links expire after 7 days).
 - Small, composable, reused. Extend an existing component through props before creating a new one.
 - `React.memo` for list items/cards; `useMemo`/`useCallback` only where they prevent real work.
@@ -124,6 +128,8 @@ docs/
 - Never log OTP codes (except the dev `ConsoleSmsProvider`), PINs, the IPPanel key or session tokens.
 
 ### Auth
+- `AUTH_ENABLED` (default `false`) is the master switch; the owner turned login off while testing on Vercel. Off: everyone is a guest, account/login links are hidden, `/auth` shows a notice, the server actions refuse, and nothing opens the database. Don't delete the auth code. The flag is read into prerendered pages: rebuild/redeploy after changing it.
+- Auth code that touches the database is loaded with `await import()` behind the flag (`dal.ts`, `features/auth/actions.ts`, `instrumentation.ts`). Auth repositories live in `src/lib/repositories/auth.ts`; never import that file (or `lib/db`) from catalog or layout code.
 - Read the user with `getCurrentUser()`; guard pages/actions with `requireUser(returnTo)` / `requireAdmin(returnTo)` from `src/lib/auth/dal.ts`. `proxy.ts` is only an optimistic gate — **every** protected page, action and route handler re-checks on the server.
 - Session reads must sit inside `<Suspense>` (they read cookies). Users only ever see their own data: filter every query by the session user id.
 - Auth error messages stay generic (never reveal whether a number is registered).
@@ -139,6 +145,7 @@ See `.env.example`. Copy it to `.env.local`.
 |---|---|---|
 | `NEXT_PUBLIC_SITE_URL` | public | Canonical origin for metadata, sitemap, JSON-LD |
 | `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` | public | Optional Search Console token |
+| `AUTH_ENABLED` | server | `true` / `false` (default). Login/sign-up switch; when `true`, `SESSION_SECRET` is required |
 | `SMS_PROVIDER` | server | `console` (dev) or `ippanel` |
 | `IPPANEL_API_KEY` | server, secret | Required when `SMS_PROVIDER=ippanel` |
 | `IPPANEL_SENDER_NUMBER` | server | Required when `SMS_PROVIDER=ippanel`; must be one of the account's lines from `npm run sms:check`, e.g. `+985000125475` |

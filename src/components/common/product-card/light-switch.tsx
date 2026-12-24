@@ -19,11 +19,14 @@ export function LightSwitch({ className }: { className?: string }) {
       data-light={isOn ? "on" : "off"}
       onClick={() => setIsOn((value) => !value)}
       className={cn(
-        "relative grid size-[15cqw] place-items-start justify-center rounded-b-xs border-x-[0.6px] border-b-[0.6px] border-glass-border bg-linear-to-b from-glass-button-from to-glass-button-to pt-[2cqw] backdrop-blur-[2px] outline-none focus-visible:ring-2 focus-visible:ring-ring",
+        "relative grid size-[max(2.75rem,15cqw)] place-items-start justify-center rounded-b-xs border-x-[0.6px] border-b-[0.6px] border-glass-border bg-linear-to-b from-glass-button-from to-glass-button-to pt-[max(0.375rem,2cqw)] backdrop-blur-[2px] outline-none focus-visible:ring-2 focus-visible:ring-ring",
         className,
       )}
     >
-      <span aria-hidden className="relative h-[10.5cqw] w-[5cqw]">
+      <span
+        aria-hidden
+        className="relative h-[max(1.95rem,10.5cqw)] w-[max(0.93rem,5cqw)]"
+      >
         <Image
           src="/product-card/light-switch-off.svg"
           alt=""

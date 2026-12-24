@@ -46,9 +46,13 @@ Status: ✅ done · 🔄 in progress · ⬜ todo
 - Phase 4: merge the guest cart into the server cart on login (brief §7.2.7 / §9.3). The hook point is `onSignedIn` in `src/features/auth/components/auth-flow.tsx`; `CartRepository` doesn't exist yet, so Phase 2 keeps the guest cart untouched.
 - Phase 5: `/account/security` (change PIN) can reuse `newPinSchema`, `hashPin`, `DigitCodeInput`; the account layout/side menu.
 ## Phase 3 — Catalog 🔄
-- ✅ `ProductCard` (`src/components/common/product-card/`) from the owner's Figma "light card" (2026-12-21): photo dimmed by default, light switch reveals it (150 ms), glass price chip in thousands of Toman (`formatTomanParts`), IKEA brand chip, add-to-cart (+) into the guest/user cart, disabled when out of stock; sizes scale with the card through container units (`cqw`)
+- ✅ `ProductCard` (`src/components/common/product-card/`) from the owner's Figma "light card" (2026-12-21): photo dimmed by default, light switch reveals it (150 ms), glass price chip in thousands of Toman (`formatTomanParts`), IKEA brand chip, + opens into an animated − quantity + stepper (`CartStepper`, Figma `286:139`), disabled when out of stock; sizes scale with the card through container units (`cqw`)
 - ✅ Mock product repository (`src/mocks/products.json`, 6 lamps sharing one photo) + cached `getFeaturedProducts()`; home page "محصولات منتخب" row
-- ⬜ Product pages (`/products/[slug]` — card links 404 until then), category pages, search, sitemap entries
+- ✅ Flat categories (2026-12-24): `/categories` and `/categories/[slug]` (breadcrumbs + JSON-LD, metadata, sitemap, prerendered); mock catalog of 96 products (12 per category)
+- ✅ Mobile layout pass (2026-12-24): page no longer wider than the screen, 4×2 category grid, two-column product grid, 44 px card controls, draggable rows
+- ✅ Login switched off behind `AUTH_ENABLED` for Vercel testing (2026-12-24)
+- ⬜ Category pages: filters, sorting, infinite scroll + `?page=` (they show the first 24 products for now)
+- ⬜ Product pages (`/products/[slug]` — card links 404 until then), search (`/search` 404s until then), product sitemap entries
 ## Phase 4 — Cart & checkout ⬜
 ## Phase 5 — User account ⬜
 ## Phase 6 — Admin panel + IKEA importer ⬜

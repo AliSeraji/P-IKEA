@@ -1,19 +1,17 @@
 "use client";
 
 import { useVirtualizer } from "@tanstack/react-virtual";
-import { ChevronLeft, ChevronRight } from "lucide-react";
 import {
   type KeyboardEvent,
   type ReactNode,
-  type RefObject,
   useCallback,
-  useEffect,
   useRef,
   useState,
 } from "react";
-import { Button } from "@/components/ui/button";
 import { useDirection } from "@/components/ui/direction";
 import { cn } from "@/lib/utils";
+import { ScrollControls } from "./scroll-controls";
+import { useDragScroll } from "./use-drag-scroll";
 
 export type ScrollerItem = {
   key: string;
@@ -56,10 +54,8 @@ export function HorizontalScroller({
     viewportRef.current = element;
     setViewportElement(element);
   }, []);
-  const prevRef = useRef<HTMLButtonElement>(null);
-  const nextRef = useRef<HTMLButtonElement>(null);
 
-  useScrollEdges(viewportElement, prevRef, nextRef, items.length);
+  useDragScroll(viewportElement, !virtualize);
 
   const scrollByPage = useCallback(
     (step: 1 | -1) => {
@@ -110,29 +106,7 @@ export function HorizontalScroller({
         <div className="flex items-center justify-between gap-4 px-4 md:px-0">
           {header ?? <span />}
           {showControls && (
-            <div className="hidden shrink-0 items-center gap-1 md:flex">
-              <Button
-                ref={prevRef}
-                type="button"
-                variant="secondary"
-                size="icon-sm"
-                aria-label="قبلی"
-                onClick={() => scrollByPage(-1)}
-                disabled
-              >
-                <ChevronLeft aria-hidden className="rtl:-scale-x-100" />
-              </Button>
-              <Button
-                ref={nextRef}
-                type="button"
-                variant="secondary"
-                size="icon-sm"
-                aria-label="بعدی"
-                onClick={() => scrollByPage(1)}
-              >
-                <ChevronRight aria-hidden className="rtl:-scale-x-100" />
-              </Button>
-            </div>
+            <ScrollControls viewport={viewportElement} onStep={scrollByPage} />
           )}
         </div>
       )}
@@ -142,7 +116,10 @@ export function HorizontalScroller({
         <div
           ref={attachViewport}
           className={cn(
-            "scrollbar-none scroll-px-4 overflow-x-auto overscroll-x-contain motion-safe:scroll-smooth md:scroll-px-0",
+            // `relative` contains absolutely positioned descendants (e.g. sr-only text); without it
+            // they escape the row's clipping and make the whole page wider than the screen.
+            "relative scrollbar-none scroll-px-4 overflow-x-auto overflow-y-hidden overscroll-x-contain motion-safe:scroll-smooth md:scroll-px-0",
+            "data-dragging:cursor-grabbing data-dragging:snap-none data-dragging:scroll-auto data-dragging:select-none",
             // Snapping re-snaps whenever virtualized items unmount, which makes the row jump.
             virtualize ? "[overflow-anchor:none]" : "snap-x snap-mandatory",
           )}
@@ -240,38 +217,4 @@ function VirtualTrack({
       ))}
     </ul>
   );
-}
-
-function useScrollEdges(
-  viewport: HTMLDivElement | null,
-  prevRef: RefObject<HTMLButtonElement | null>,
-  nextRef: RefObject<HTMLButtonElement | null>,
-  itemCount: number,
-) {
-  useEffect(() => {
-    if (!viewport) return;
-    let frame = 0;
-
-    const update = () => {
-      frame = 0;
-      const offset = Math.abs(viewport.scrollLeft);
-      const atStart = offset <= 1;
-      const atEnd = offset + viewport.clientWidth >= viewport.scrollWidth - 1;
-      if (prevRef.current) prevRef.current.disabled = atStart;
-      if (nextRef.current) nextRef.current.disabled = atEnd;
-    };
-    const schedule = () => {
-      if (!frame) frame = requestAnimationFrame(update);
-    };
-
-    update();
-    viewport.addEventListener("scroll", schedule, { passive: true });
-    const resizeObserver = new ResizeObserver(schedule);
-    resizeObserver.observe(viewport);
-    return () => {
-      viewport.removeEventListener("scroll", schedule);
-      resizeObserver.disconnect();
-      cancelAnimationFrame(frame);
-    };
-  }, [viewport, prevRef, nextRef, itemCount]);
 }

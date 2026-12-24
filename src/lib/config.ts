@@ -1,8 +1,11 @@
 import { z } from "zod";
 
+// Vercel sets this for every deployment, so a test deployment works without NEXT_PUBLIC_SITE_URL.
+const vercelHost = process.env.NEXT_PUBLIC_VERCEL_PROJECT_PRODUCTION_URL;
+
 const siteUrl = z
   .url()
-  .catch("http://localhost:3000")
+  .catch(vercelHost ? `https://${vercelHost}` : "http://localhost:3000")
   .parse(process.env.NEXT_PUBLIC_SITE_URL)
   .replace(/\/+$/, "");
 

@@ -107,3 +107,26 @@ Source: Figma `HOME-SHOP (Copy)`, node `341:239` (variants light=off / light=on)
 - Proportions follow the 400×460 frame through container units (`@container` + `cqw`); text uses `clamp()` so it stays readable at 256 px (phones). Colors are tokens in `globals.css` (`--glass-*`, `--product-*`).
 - Price chip shows thousands of Toman (`۵٬۶۵۰ / هزار تومان`) via `formatTomanParts`; up to 3 decimals so non-round prices stay exact.
 - The + adds the first variant (or none) with quantity 1; a polite live region announces it. Out-of-stock disables it.
+
+## 2026-12-24 — Login switched off with `AUTH_ENABLED` (owner request)
+SMS login got in the way of testing on Vercel, so it is deactivated, not deleted. `AUTH_ENABLED` defaults to `false`, so a deployment without any env vars works. While off: `getCurrentUser()` always returns null, the account button, account tab and account footer links are hidden, `/auth` shows a "temporarily disabled" notice (protected routes still redirect there), and every auth server action refuses. The database, argon2 and SMS modules are only loaded behind the flag: Vercel's file system is read-only, and opening the SQLite file at import time would crash every page. To turn it back on: `AUTH_ENABLED=true` + `SESSION_SECRET`, then rebuild. On Vercel it also needs a hosted libSQL database (e.g. Turso) because the SQLite file can't be written there.
+
+## 2026-12-24 — Categories are flat (owner decision, overrides brief §8 and its category → subcategory paths)
+No subcategories. `Category.parentId`, the category tree and the desktop mega-menu are gone; the desktop header lists all categories in one row. The 8 former top-level categories stay. Breadcrumbs are Home › Categories › Category › Product. The mock catalog has 12 products per category with neutral placeholder images (`public/mocks/products/placeholder-*.webp`, no IKEA photos).
+
+## 2026-12-24 — Phone page was wider than the screen
+The `sr-only` status text in the product card's + button is absolutely positioned and the horizontal rows weren't positioned, so it escaped their clipping and stretched the document to 1356 px on a 375 px phone; in RTL that pushed the content off screen. Rows and cards are now `relative`.
+
+## 2026-12-24 — Horizontal rows: mouse dragging
+Rows had no way to scroll with a mouse below 768 px (arrows were hidden there). Arrows now show for any fine pointer when the row overflows, and a mouse can drag the row (`use-drag-scroll.ts`); touch stays native. Home rows show two cards plus a peek of the third on phones (`42vw`).
+
+The "previous" (right) arrow never worked at first: it had a constant `disabled` prop that a scroll listener removed from the DOM only, and React drops clicks on a button whose *props* say disabled. The arrows now live in `scroll-controls.tsx`, which reads the row's edges with `useSyncExternalStore` and re-renders only when an edge is reached. Don't toggle React-owned attributes by hand.
+
+## 2026-12-24 — Product card minimum sizes
+On phones the card is ~160 px wide, where the Figma proportions make the switch and + about 24 px tall. `max()` floors keep them 44 px tall and the price readable; from about 293 px wide the card follows the Figma proportions exactly.
+
+## 2026-12-24 — No root `loading.tsx` (deviates from brief §6.3)
+`app/loading.tsx` wrapped every page in a Suspense boundary, so even prerendered pages showed the loader for up to ~2.3 s (React batches the reveal) while the finished HTML sat hidden. Removed. Pages that wait for request data use their own `<Suspense fallback={<Loader … />}>` (as `/auth` and `/account` do). Unknown category slugs still answer HTTP 200 with the not-found UI and `noindex`, because the prerendered shell is sent first; the strict alternative (`ensureStatic = "navigation"`) can't be combined with the session read in the layout.
+
+## 2026-12-24 — The card's + opens into a quantity stepper (Figma node `286:139`)
+Pressing + adds one, slides the + to the right and a − to the left, and the number rises between them (300 ms ease-out, `translate`/`opacity` only; the Figma node has no prototype timing). − at 1 removes the product and closes the stepper. Open/closed is derived from the cart, so it survives reloads and every card of the same product stays in sync. Replaces the old check-mark feedback. The glyphs are 24 of 400 design units with a 1 px line, as drawn. On phones the price tab and stepper are 88 px wide instead of 72 (`--tab-w` on the card) so each half is a 44 px touch target (a little less at 320 px). The tap area reaches under the number, but press and focus effects stay on the visible − / + square (owner request).

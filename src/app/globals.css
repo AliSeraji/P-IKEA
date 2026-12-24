@@ -49,6 +49,7 @@
   --color-glass-price: var(--glass-price);
   --color-glass-button-from: var(--glass-button-from);
   --color-glass-button-to: var(--glass-button-to);
+  --color-glass-step: var(--glass-step);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -109,6 +110,7 @@
   --glass-price: rgb(90 97 100 / 0.43);
   --glass-button-from: rgb(192 202 212 / 0.54);
   --glass-button-to: rgb(232 255 247 / 0.54);
+  --glass-step: rgb(192 202 212 / 0.1);
 
   --pattern-faint: oklch(1 0 0 / 0.07);
   --pattern-lit: oklch(1 0 0 / 0.42);

@@ -49,11 +49,23 @@ const NAV_ITEMS: NavItem[] = [
   },
 ];
 
-export function MobileBottomNav() {
-  return <MobileBottomNavView pathname={usePathname()} />;
+type MobileBottomNavProps = {
+  authEnabled: boolean;
+};
+
+export function MobileBottomNav({ authEnabled }: MobileBottomNavProps) {
+  return (
+    <MobileBottomNavView pathname={usePathname()} authEnabled={authEnabled} />
+  );
 }
 
-export function MobileBottomNavView({ pathname }: { pathname: string | null }) {
+export function MobileBottomNavView({
+  pathname,
+  authEnabled,
+}: MobileBottomNavProps & { pathname: string | null }) {
+  const items = authEnabled
+    ? NAV_ITEMS
+    : NAV_ITEMS.filter(({ href }) => href !== "/account");
   const cartCount = useCartCount();
   const isLoggedIn = useAppStore((state) => state.user !== null);
 
@@ -62,8 +74,8 @@ export function MobileBottomNavView({ pathname }: { pathname: string | null }) {
       aria-label="ناوبری اصلی"
       className="fixed inset-x-0 bottom-0 z-40 border-t bg-header pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden"
     >
-      <ul className="grid h-(--bottom-nav-height) grid-cols-5">
-        {NAV_ITEMS.map(({ href, label, icon: Icon, match }) => {
+      <ul className="grid h-(--bottom-nav-height) auto-cols-fr grid-flow-col">
+        {items.map(({ href, label, icon: Icon, match }) => {
           const active = pathname !== null && match(pathname);
           const isCart = href === "/cart";
           const target = href === "/account" && !isLoggedIn ? "/auth" : href;

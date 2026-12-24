@@ -7,5 +7,4 @@ export const LIST_VARIANT_PARAMS = [
   "material",
   "size",
   "availability",
-  "subcategory",
 ] as const;

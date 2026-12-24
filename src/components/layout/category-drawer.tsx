@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { ChevronDown, Menu } from "lucide-react";
+import { ChevronRight, Menu } from "lucide-react";
+import { CategoryIcon } from "@/components/common/category-icon";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -30,14 +31,14 @@ export function CategoryDrawer({ categories }: CategoryDrawerProps) {
           variant="ghost"
           size="icon-lg"
           aria-label="منوی دسته‌بندی‌ها"
-          className="md:hidden"
+          className="size-11 md:hidden"
         >
           <Menu aria-hidden className="size-5" />
         </Button>
       </SheetTrigger>
       <SheetContent
         side="right"
-        className="w-[85vw] max-w-sm gap-0 overflow-y-auto"
+        className="w-[85vw] max-w-sm gap-0 overflow-y-auto overscroll-contain"
       >
         <SheetHeader className="border-b">
           <SheetTitle>دسته‌بندی‌ها</SheetTitle>
@@ -49,37 +50,21 @@ export function CategoryDrawer({ categories }: CategoryDrawerProps) {
           <ul className="flex flex-col">
             {categories.map((category) => (
               <li key={category.id}>
-                <details className="group rounded-lg open:bg-muted/40">
-                  <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-2 rounded-lg px-3 font-medium [&::-webkit-details-marker]:hidden">
-                    {category.name}
-                    <ChevronDown
-                      aria-hidden
-                      className="size-4 text-muted-foreground transition-transform group-open:rotate-180"
-                    />
-                  </summary>
-                  <ul className="flex flex-col pb-2">
-                    <li>
-                      <Link
-                        href={category.href}
-                        onNavigate={close}
-                        className="flex min-h-11 items-center px-5 text-sm font-medium"
-                      >
-                        همه محصولات {category.name}
-                      </Link>
-                    </li>
-                    {category.children.map((child) => (
-                      <li key={child.id}>
-                        <Link
-                          href={child.href}
-                          onNavigate={close}
-                          className="flex min-h-11 items-center px-5 text-sm text-muted-foreground hover:text-foreground"
-                        >
-                          {child.name}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </details>
+                <Link
+                  href={category.href}
+                  onNavigate={close}
+                  className="flex min-h-12 items-center gap-3 rounded-lg px-3 font-medium transition-colors hover:bg-muted/40"
+                >
+                  <CategoryIcon
+                    categoryId={category.id}
+                    className="size-5 shrink-0 text-muted-foreground"
+                  />
+                  <span className="flex-1">{category.name}</span>
+                  <ChevronRight
+                    aria-hidden
+                    className="size-4 text-muted-foreground rtl:-scale-x-100"
+                  />
+                </Link>
               </li>
             ))}
           </ul>

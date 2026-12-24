@@ -1,8 +1,9 @@
 import Link from "next/link";
-import { ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { CategoryIcon } from "./category-icon";
 
 type CategoryTileProps = {
+  id: string;
   name: string;
   href: string;
   caption?: string;
@@ -10,6 +11,7 @@ type CategoryTileProps = {
 };
 
 export function CategoryTile({
+  id,
   name,
   href,
   caption,
@@ -19,17 +21,18 @@ export function CategoryTile({
     <Link
       href={href}
       className={cn(
-        "group flex h-28 flex-col justify-between rounded-xl bg-card p-4 text-card-foreground ring-1 ring-foreground/5 transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
+        "flex h-full flex-col items-center gap-2 rounded-xl bg-card px-1.5 py-3 text-center text-card-foreground ring-1 ring-foreground/5 transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none md:gap-3 md:px-3 md:py-5",
         className,
       )}
     >
-      <span className="line-clamp-2 font-bold">{name}</span>
-      <span className="flex items-center gap-1 text-xs text-muted-foreground">
-        {caption ?? "مشاهده محصولات"}
-        <ChevronRight
-          aria-hidden
-          className="size-3.5 transition-transform group-hover:translate-x-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5"
-        />
+      <CategoryIcon categoryId={id} className="size-7 shrink-0 md:size-8" />
+      <span className="flex flex-1 flex-col items-center justify-center gap-1">
+        <span className="text-xs leading-5 font-bold text-balance md:text-sm">
+          {name}
+        </span>
+        {caption && (
+          <span className="text-xs text-muted-foreground">{caption}</span>
+        )}
       </span>
     </Link>
   );
