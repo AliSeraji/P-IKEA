@@ -9,9 +9,9 @@
 - [ ] Final visual design (tokens in `src/app/globals.css`).
 - [ ] Torch background token values — please confirm or adjust:
   - `--background: #101114` (confirmed by the owner)
-  - `--pattern-faint: oklch(1 0 0 / 0.018)` (always-visible faint pattern)
-  - `--pattern-lit: oklch(1 0 0 / 0.05)` (pattern under the torch)
-  - `--torch-glow: oklch(1 0 0 / 0.015)` (soft glow, `mix-blend-mode: screen`)
+  - `--pattern-faint: oklch(1 0 0 / 0.02)` (pattern without hover, owner value)
+  - `--pattern-lit: oklch(1 0 0 / 0.22)` (pattern under the torch)
+  - `--torch-glow: oklch(1 0 0 / 0.05)` (soft glow, `mix-blend-mode: screen`)
   - torch radius `170px`
   - Pattern is drawn once, placed as in the Figma home page, no tiling (confirmed by the owner); see decisions.md.
   - The SVG's own fill is `#454749`; should the pattern tone be that gray instead of white at low opacity?

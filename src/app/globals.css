@@ -12,7 +12,7 @@
   --color-surface: var(--surface);
   --color-surface-foreground: var(--surface-foreground);
   --color-header: var(--header);
-  --color-header-scrolled: var(--header-scrolled);
+  --color-bottom-nav: var(--bottom-nav);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -71,9 +71,12 @@
 
   --surface: oklch(0.27 0.003 250);
   --surface-foreground: oklch(0.985 0 0);
-  /* Figma "Top" bar at rest; denser once content scrolls under it so the white logo stays readable. */
+  /* Over dark areas; `[data-theme="light"]` below has the colour for light ones (owner rule). */
   --header: rgb(16 17 20 / 0.25);
-  --header-scrolled: rgb(16 17 20 / 0.86);
+  /* Background-coloured, so it shows only while photos of the opposite tone pass under the see-through bar. */
+  --header-halo: drop-shadow(0 0 2px rgb(16 17 20 / 0.7))
+    drop-shadow(0 0 7px rgb(16 17 20 / 0.7));
+  --bottom-nav: rgb(16 17 20 / 0.86);
 
   --card: oklch(0.27 0.003 250);
   --card-foreground: oklch(0.985 0 0);
@@ -119,12 +122,26 @@
   --glass-button-to: rgb(232 255 247 / 0.54);
   --glass-step: rgb(192 202 212 / 0.1);
 
-  /* Near zero on purpose (owner request 2026-12-24). */
-  --pattern-faint: oklch(1 0 0 / 0.018);
-  --pattern-lit: oklch(1 0 0 / 0.05);
-  --torch-glow: oklch(1 0 0 / 0.015);
+  /* At rest the whole drawing shows faintly (owner, 2026-12-25): icons 2% white, letters #0c0d0f, the same
+     colour as under the torch. The other values are the torch. */
+  --pattern-faint: oklch(1 0 0 / 0.02);
+  --pattern-letters-faint: #0c0d0f;
+  --pattern-lit: oklch(1 0 0 / 0.22);
+  --pattern-letters: #0c0d0f;
+  /* Shine on the hovered letters: a lighter stroke and a faint streak inside, so they stay dark. */
+  --pattern-letters-stroke: #383c40;
+  --pattern-letters-shine: rgb(214 226 240 / 0.045);
+  --torch-glow: oklch(1 0 0 / 0.05);
   --torch-radius: 170px;
+  /* Touch screens have no hover: a blurry beam of light crosses the background instead (owner, 2026-12-25). */
+  --sweep-glow: rgb(214 226 240 / 0.08);
+  --sweep-duration: 7s;
+  /* Wide enough for the tilted beam at full screen height. */
+  --sweep-width: calc(27vh + 232px);
+  /* These files are generated from one drawing: npm run svg:optimize. */
   --pattern-image: url("/patterns/background-pattern.svg");
+  --pattern-letters-image: url("/patterns/background-pattern-letters.svg");
+  --pattern-edge-image: url("/patterns/background-pattern-letters-edge.svg");
   /* One copy of the pattern (no tiling), placed as in Figma: 1730×730, centered, 40px from the top. */
   --pattern-width: max(100vw, 1730px);
   --pattern-height: calc(var(--pattern-width) * 730 / 1730);
@@ -134,14 +151,22 @@
   --bottom-nav-height: 4rem;
 }
 
-/* The light part of the Figma home page. The glass controls are flattened to the colour they have
-   on the dark background, so they look the same here instead of fading into the page. */
-.theme-light {
+/* The light part of the Figma home page, and the site header while it is over a light area.
+   The glass controls are flattened to the colour they have on the dark background, so they look
+   the same here instead of fading into the page. */
+.theme-light,
+[data-theme="light"] {
   color-scheme: light;
 
   --background: #f0f2f2;
   --foreground: #1b1b1b;
+  --header: rgb(240 242 242 / 0.25);
+  --header-halo: drop-shadow(0 0 2px rgb(240 242 242 / 0.7))
+    drop-shadow(0 0 7px rgb(240 242 242 / 0.7));
+  --muted: #dfe3e6;
   --muted-foreground: #7c8791;
+  --primary: #1b1b1b;
+  --primary-foreground: #f0f2f2;
   --secondary: #dfe3e6;
   --secondary-foreground: #1b1b1b;
   --border: rgb(27 27 27 / 0.12);
@@ -180,20 +205,30 @@
 }
 
 @layer components {
-  .torch-faint {
+  .torch-faint-icons {
+    --torch-shape: var(--pattern-image);
+    background-color: var(--pattern-faint);
+  }
+
+  .torch-faint-letters {
+    --torch-shape: var(--pattern-letters-image);
+    background-color: var(--pattern-letters-faint);
+  }
+
+  .pattern-layer {
     position: absolute;
     inset: 0;
-    background-color: var(--pattern-faint);
-    mask-image: var(--pattern-image);
+    mask-image: var(--torch-shape);
     mask-size: var(--pattern-width) var(--pattern-height);
     mask-repeat: no-repeat;
     mask-position: var(--pattern-offset-x) var(--pattern-offset-y);
   }
 
   /*
-   * The lit layer is a small box moved with transform (compositor only). The pattern
-   * mask is offset by the same amount in the opposite direction so it stays aligned with
-   * the faint layer; only this box repaints per frame, never the full viewport.
+   * The torch is a small box moved with transform (compositor only): glow, then lit icons, then
+   * dark letters with their shine on top. The pattern masks are offset by the same amount in the
+   * opposite direction so they stay in place; only this box repaints per frame, never the full
+   * viewport.
    * left/top are physical on purpose: pointer coordinates are physical.
    */
   .torch-spot {
@@ -212,12 +247,35 @@
     will-change: transform, opacity;
   }
 
-  .torch-lit {
+  .torch-icons {
+    --torch-shape: var(--pattern-image);
+    background-color: var(--pattern-lit);
+  }
+
+  .torch-letters {
+    --torch-shape: var(--pattern-letters-image);
+    background-color: var(--pattern-letters);
+  }
+
+  .torch-shapes.torch-letters {
+    background-image: linear-gradient(
+      115deg,
+      transparent 38%,
+      var(--pattern-letters-shine) 50%,
+      transparent 62%
+    );
+  }
+
+  .torch-edges {
+    --torch-shape: var(--pattern-edge-image);
+    background-color: var(--pattern-letters-stroke);
+  }
+
+  .torch-shapes {
     position: absolute;
     inset: 0;
-    background-color: var(--pattern-lit);
     mask-image:
-      var(--pattern-image),
+      var(--torch-shape),
       radial-gradient(
         circle var(--torch-radius) at center,
         #000 0 34%,
@@ -247,5 +305,76 @@
       transparent 70%
     );
     mix-blend-mode: screen;
+  }
+
+  /*
+   * The window with the tilted beam moves, and the scene inside moves by the same amount the other
+   * way, so the pattern stays in place. Only transforms animate: nothing repaints.
+   * left is physical on purpose: the beam goes from left to right in RTL too.
+   * The mask follows a bell curve in small steps, so the beam has no visible edge or centre line.
+   */
+  .torch-sweep {
+    display: none;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: var(--sweep-width);
+    overflow: hidden;
+    background-color: var(--sweep-glow);
+    mask-image: linear-gradient(
+      105deg,
+      transparent calc(50% - 112px),
+      rgb(0 0 0 / 0.04) calc(50% - 98px),
+      rgb(0 0 0 / 0.12) calc(50% - 84px),
+      rgb(0 0 0 / 0.26) calc(50% - 70px),
+      rgb(0 0 0 / 0.44) calc(50% - 56px),
+      rgb(0 0 0 / 0.64) calc(50% - 42px),
+      rgb(0 0 0 / 0.83) calc(50% - 28px),
+      rgb(0 0 0 / 0.96) calc(50% - 14px),
+      #000 50%,
+      rgb(0 0 0 / 0.96) calc(50% + 14px),
+      rgb(0 0 0 / 0.83) calc(50% + 28px),
+      rgb(0 0 0 / 0.64) calc(50% + 42px),
+      rgb(0 0 0 / 0.44) calc(50% + 56px),
+      rgb(0 0 0 / 0.26) calc(50% + 70px),
+      rgb(0 0 0 / 0.12) calc(50% + 84px),
+      rgb(0 0 0 / 0.04) calc(50% + 98px),
+      transparent calc(50% + 112px)
+    );
+    transform: translate3d(calc(-1 * var(--sweep-width)), 0, 0);
+    animation: torch-sweep var(--sweep-duration) ease-in-out 1s infinite;
+  }
+
+  .torch-sweep-scene {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 100vw;
+    transform: translate3d(var(--sweep-width), 0, 0);
+    animation: torch-sweep-scene var(--sweep-duration) ease-in-out 1s infinite;
+  }
+
+  @media (hover: none) and (prefers-reduced-motion: no-preference),
+    (pointer: coarse) and (prefers-reduced-motion: no-preference) {
+    .torch-sweep {
+      display: block;
+    }
+  }
+}
+
+/* The beam crosses in the first half and waits off-screen for the rest. */
+@keyframes torch-sweep {
+  50%,
+  100% {
+    transform: translate3d(100vw, 0, 0);
+  }
+}
+
+@keyframes torch-sweep-scene {
+  50%,
+  100% {
+    transform: translate3d(-100vw, 0, 0);
   }
 }

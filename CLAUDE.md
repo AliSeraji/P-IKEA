@@ -38,7 +38,7 @@ npm run db:generate   # SQL migration from src/lib/db/schema.ts into drizzle/ (a
 npm run db:migrate    # apply migrations manually
 npm run db:studio     # browse the dev database
 npm run sms:check     # read-only IPPanel check: sender lines + OTP pattern (never prints the key)
-npm run svg:optimize  # re-optimize docs/assets/background-pattern.svg into public/patterns/
+npm run svg:optimize  # split + optimize docs/assets/background-pattern.svg into the icon, letter and letter-edge masks in public/patterns/
 npm run lottie:wasm   # copy the Lottie WASM runtime into public/animations/ (also runs on install/dev/build)
 ```
 
@@ -102,7 +102,7 @@ docs/
 ### Styling, RTL, i18n
 - `<html lang="fa" dir="rtl">`. Use logical utilities only (`ms-/me-/ps-/pe-/start-/end-/text-start`), never `left/right`.
 - Directional icons: author with LTR meaning (`ChevronRight` = forward) and add `rtl:-scale-x-100`.
-- Background is `#101114`; the pattern is nearly invisible, drawn once and never tiled (owner overrides of brief §6.4; see decisions.md). `.theme-light` switches the tokens for the light part of the home page.
+- Background is `#101114`; the whole pattern (icons and letters) shows faintly until the mouse torch lights it (on touch screens a blurry beam of light sweeps over it), drawn once and never tiled (owner overrides of brief §6.4; see decisions.md). `.theme-light` switches the tokens for the light part of the home page. Every light section must contain `<HeaderLightArea />`, so the header turns light (with the dark logo and icons) while it is over it.
 - `HorizontalList` spacing is set with CSS variables in `className` (`--row-gap`, `--row-inset`, `--row-title-inset`, `--row-header-gap`). Home rows share one card size and show whole cards only; no scroll arrows and no footer (owner rules, 2026-12-25). `rounded-sm` is 6 px here, not 4.
 - All colors come from CSS variable tokens in `src/app/globals.css` (`--background`, `--card`, `--pattern-faint`, `--pattern-lit`, …). The final design is applied by changing tokens.
 - Show numbers/prices with `formatNumber`/`formatToman` from `src/lib/format.ts` (Persian digits). Normalize every numeric input with `toEnglishDigits` before validation.

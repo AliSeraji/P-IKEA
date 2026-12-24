@@ -72,7 +72,7 @@ export function MobileBottomNavView({
   return (
     <nav
       aria-label="ناوبری اصلی"
-      className="fixed inset-x-0 bottom-0 z-40 border-t bg-header-scrolled pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden"
+      className="fixed inset-x-0 bottom-0 z-40 border-t bg-bottom-nav pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden"
     >
       <ul className="grid h-(--bottom-nav-height) auto-cols-fr grid-flow-col">
         {items.map(({ href, label, icon: Icon, match }) => {

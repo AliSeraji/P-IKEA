@@ -2,6 +2,7 @@ import Image from "next/image";
 import { HorizontalList } from "@/components/common/horizontal-list";
 import { JsonLd } from "@/components/common/json-ld";
 import { ProductCard } from "@/components/common/product-card";
+import { HeaderLightArea } from "@/components/layout/header-light-area";
 import { toNavCategories } from "@/components/layout/nav-types";
 import { SITE_CONFIG } from "@/lib/config";
 import { getCategories } from "@/lib/data/categories";
@@ -80,6 +81,7 @@ export default async function HomePage() {
       </section>
 
       <div className="theme-light bg-background pt-[clamp(2.5rem,4.86vw,5.25rem)] pb-16 text-foreground md:pb-24">
+        <HeaderLightArea />
         <div className="relative mx-auto aspect-[1216/152] w-[88vw] max-w-[76rem] md:w-[70.4vw]">
           <Image
             src="/brand/logo-watermark.svg"

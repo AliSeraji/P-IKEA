@@ -73,10 +73,20 @@ export function TorchBackground() {
       aria-hidden
       className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-background"
     >
-      <div className="torch-faint" />
+      <div className="pattern-layer torch-faint-icons" />
+      <div className="pattern-layer torch-faint-letters" />
+      <div className="torch-sweep">
+        <div className="torch-sweep-scene">
+          <div className="pattern-layer torch-icons" />
+          <div className="pattern-layer torch-letters" />
+          <div className="pattern-layer torch-edges" />
+        </div>
+      </div>
       <div className="torch-spot">
-        <div className="torch-lit" />
         <div className="torch-glow" />
+        <div className="torch-shapes torch-icons" />
+        <div className="torch-shapes torch-letters" />
+        <div className="torch-shapes torch-edges" />
       </div>
     </div>
   );

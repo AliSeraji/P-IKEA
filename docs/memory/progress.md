@@ -68,3 +68,5 @@ Status: ✅ done · 🔄 in progress · ⬜ todo
 
 ### 2026-12-25 changes
 - ✅ Footer removed, scroll arrows removed, popular row resized to match the other rows (scrolls, whole cards only)
+
+- ✅ Header switches between a dark and a light bar (both 25%) with matching logo and icons; torch easier to see on hover, sliding shine on touch screens (2026-12-25)
