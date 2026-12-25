@@ -3,7 +3,8 @@
 import { useLayoutEffect, useRef } from "react";
 
 /**
- * Put it as a child of a light section: while that section is behind the site header, the header
+ * For a light section on a dark page (pages that are light as a whole use `LightPage` instead).
+ * Put it as a child of the section: while that section is behind the site header, the header
  * gets `data-theme="light"` (light bar, dark logo and icons). Everywhere else the header
  * keeps its dark look. The cleanup also runs when the page is left or hidden.
  */

@@ -14,7 +14,7 @@ export function SubmitButton({
     <Button
       type="submit"
       size="lg"
-      className="h-11 w-full"
+      className="h-[44px] w-full"
       disabled={pending || disabled}
       {...props}
     >

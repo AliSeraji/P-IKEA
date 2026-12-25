@@ -51,6 +51,7 @@ Status: ✅ done · 🔄 in progress · ⬜ todo
 - ✅ Flat categories (2026-12-24): `/categories` and `/categories/[slug]` (breadcrumbs + JSON-LD, metadata, sitemap, prerendered); mock catalog of 96 products (12 per category)
 - ✅ Mobile layout pass (2026-12-24): page no longer wider than the screen, 4×2 category grid, two-column product grid, 44 px card controls, draggable rows
 - ✅ Login switched off behind `AUTH_ENABLED` for Vercel testing (2026-12-24)
+- ✅ 32 real IKEA products (4 per category) with photos and full specs in the mock data (2026-12-25), ready for the product page; 96 sample products follow them
 - ⬜ Category pages: filters, sorting, infinite scroll + `?page=` (they show the first 24 products for now)
 - ⬜ Product pages (`/products/[slug]` — card links 404 until then), search (`/search` 404s until then), product sitemap entries
 ## Phase 4 — Cart & checkout ⬜
@@ -70,3 +71,5 @@ Status: ✅ done · 🔄 in progress · ⬜ todo
 - ✅ Footer removed, scroll arrows removed, popular row resized to match the other rows (scrolls, whole cards only)
 
 - ✅ Header switches between a dark and a light bar (both 25%) with matching logo and icons; torch easier to see on hover, sliding shine on touch screens (2026-12-25)
+- ✅ Fixed widths, heights, text sizes and corner radii written in px everywhere (2026-12-25)
+- ✅ Every page except the home page is light (2026-12-25)

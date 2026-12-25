@@ -1,5 +1,10 @@
 import products from "@/mocks/products.json";
-import type { Availability, Product } from "@/types/catalog";
+import {
+  MEASUREMENT_UNITS,
+  PHOTO_BACKGROUNDS,
+  type Availability,
+  type Product,
+} from "@/types/catalog";
 import type { ProductRepository } from "../types";
 
 const AVAILABILITY: readonly Availability[] = [
@@ -8,15 +13,24 @@ const AVAILABILITY: readonly Availability[] = [
   "out_of_stock",
 ];
 
-function toAvailability(value: string): Availability {
-  const match = AVAILABILITY.find((availability) => availability === value);
-  if (!match) throw new Error(`Unknown availability in product mocks: ${value}`);
+/** JSON imports type these fields as plain strings. */
+function oneOf<T extends string>(options: readonly T[], value: string): T {
+  const match = options.find((option) => option === value);
+  if (!match) throw new Error(`Unexpected value in product mocks: ${value}`);
   return match;
 }
 
 const fixtures: Product[] = products.map((product) => ({
   ...product,
-  availability: toAvailability(product.availability),
+  availability: oneOf(AVAILABILITY, product.availability),
+  images: product.images.map((image) => ({
+    ...image,
+    background: oneOf(PHOTO_BACKGROUNDS, image.background),
+  })),
+  dimensions: product.dimensions.map((dimension) => ({
+    ...dimension,
+    unit: oneOf(MEASUREMENT_UNITS, dimension.unit),
+  })),
 }));
 
 function matchesSearch(product: Product, search: string) {

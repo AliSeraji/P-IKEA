@@ -37,9 +37,10 @@ export const metadata: Metadata = {
   },
 };
 
+// Pages are light; the home page overrides this.
 export const viewport: Viewport = {
-  themeColor: "#101114",
-  colorScheme: "dark",
+  themeColor: "#f0f2f2",
+  colorScheme: "light",
 };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
@@ -67,7 +68,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           )}
           <a
             href="#main"
-            className="sr-only z-50 rounded-md bg-primary px-4 py-2 text-primary-foreground focus:not-sr-only focus:fixed focus:start-4 focus:top-4"
+            className="sr-only z-50 rounded-[8px] bg-primary px-4 py-2 text-primary-foreground focus:not-sr-only focus:fixed focus:start-4 focus:top-4"
           >
             رفتن به محتوای اصلی
           </a>

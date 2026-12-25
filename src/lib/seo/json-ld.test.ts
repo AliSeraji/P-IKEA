@@ -16,24 +16,32 @@ const product: Product = {
   description: { fa: "قفسه کتاب سفید", en: "White bookcase" },
   categoryId: "cat-bookcases",
   hasLight: false,
+  color: { fa: "سفید", en: "White" },
   images: [
     {
       url: "/images/billy.jpg",
       alt: "قفسه کتاب BILLY سفید",
       width: 800,
       height: 800,
+      background: "white",
     },
   ],
   price: { amount: 4_500_000, compareAtAmount: null },
   variants: [],
   dimensions: [],
-  materials: [{ fa: "تخته فیبر", en: "Particleboard" }],
+  materials: [
+    { part: null, material: { fa: "تخته فیبر", en: "Particleboard" } },
+  ],
+  care: [],
+  notes: [],
+  packages: [],
   availability: "in_stock",
   stock: 12,
   maxPerOrder: null,
   source: {
     url: "https://www.ikea.com/ae/en/p/example",
     articleNumber: "002.638.50",
+    price: { amount: 295, currency: "AED" },
     importedAt: "2026-12-13T00:00:00.000Z",
   },
   seo: { title: null, description: null },
@@ -52,6 +60,8 @@ describe("productJsonLd", () => {
     expect(parsed.sku).toBe("002.638.50");
     expect(parsed.image).toEqual(["http://localhost:3000/images/billy.jpg"]);
     expect(parsed.brand).toEqual({ "@type": "Brand", name: "IKEA" });
+    expect(parsed.color).toBe("سفید");
+    expect(parsed.material).toBe("تخته فیبر");
   });
 
   it("emits a valid Offer in ISO 4217 currency (Rial)", () => {

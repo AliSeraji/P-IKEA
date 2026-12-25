@@ -18,15 +18,20 @@ export function SiteHeader({ categories, authEnabled }: SiteHeaderProps) {
       data-site-header
       className="group/header sticky top-0 z-40 bg-header text-foreground backdrop-blur-md transition-[background-color] duration-200"
     >
-      <div className="grid h-15 grid-cols-[1fr_auto_1fr] items-center px-2 filter-(--header-halo) md:px-6">
+      <div className="grid h-[60px] grid-cols-[1fr_auto_1fr] items-center px-2 filter-(--header-halo) md:px-6">
         <div className="justify-self-start">
           <CategoryDrawer categories={categories} />
         </div>
         <SiteLogo />
         <div className="flex items-center gap-1 justify-self-end">
-          <Button asChild variant="ghost" size="icon-lg" className="size-11">
+          <Button
+            asChild
+            variant="ghost"
+            size="icon-lg"
+            className="size-[44px]"
+          >
             <Link href="/search" aria-label="جستجو">
-              <Search aria-hidden className="size-5" />
+              <Search aria-hidden className="size-[20px]" />
             </Link>
           </Button>
           {authEnabled && (

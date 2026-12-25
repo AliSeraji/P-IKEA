@@ -109,10 +109,11 @@ export function productJsonLd(product: Product, path: string): JsonLdObject {
     alternateName: product.name.en,
     description: product.seo.description ?? product.description.fa,
     sku: product.source?.articleNumber ?? product.id,
+    color: product.color?.fa,
     image: product.images.map((image) => absoluteUrl(image.url)),
     brand: { "@type": "Brand", name: "IKEA" },
     material: product.materials.length
-      ? product.materials.map((material) => material.fa).join("، ")
+      ? product.materials.map(({ material }) => material.fa).join("، ")
       : undefined,
     offers: {
       "@type": "Offer",

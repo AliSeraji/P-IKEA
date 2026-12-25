@@ -34,7 +34,7 @@ export function AccountButton() {
         asChild
         variant="secondary"
         size="lg"
-        className="h-10 rounded-full px-4"
+        className="h-[40px] rounded-full px-4"
       >
         <Link href="/auth">
           <UserRound aria-hidden />
@@ -54,14 +54,14 @@ export function AccountButton() {
         <Button
           variant="secondary"
           size="lg"
-          className="h-10 max-w-48 rounded-full px-4"
+          className="h-[40px] max-w-[192px] rounded-full px-4"
         >
           <UserRound aria-hidden />
           <span className="truncate">{displayName}</span>
-          <ChevronDown aria-hidden className="size-3.5" />
+          <ChevronDown aria-hidden className="size-[14px]" />
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-52">
+      <DropdownMenuContent align="end" className="w-[208px]">
         <DropdownMenuLabel>حساب کاربری</DropdownMenuLabel>
         <DropdownMenuSeparator />
         {ACCOUNT_LINKS.map((link) => (

@@ -26,14 +26,14 @@ export function CartButton() {
           aria-label={cartLabel(count)}
           className="relative"
         >
-          <ShoppingBag aria-hidden className="size-5" />
+          <ShoppingBag aria-hidden className="size-[20px]" />
           <CartCountBadge count={count} />
         </Button>
       </PopoverTrigger>
-      <PopoverContent align="end" className="w-72">
+      <PopoverContent align="end" className="w-[288px]">
         <div className="flex flex-col gap-3">
           <p className="font-bold">سبد خرید</p>
-          <p className="text-sm text-muted-foreground">
+          <p className="text-[14px]/[20px] text-muted-foreground">
             {count > 0
               ? `${formatNumber(count)} کالا در سبد خرید شما است.`
               : "سبد خرید شما خالی است."}

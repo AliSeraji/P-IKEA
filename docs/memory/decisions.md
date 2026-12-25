@@ -139,7 +139,7 @@ Source: Figma `VB67tiRNQf2j5Rn861ytNR`, frame `5:2` (1728 px wide); small card w
 - **Light switch only on `Product.hasLight`** (owner). It starts **on**, as drawn in the frame; other products have no switch and no dimming. The importer (Phase 6) must set `hasLight`.
 - **Light home cards keep the price and −/+** although the frame doesn't draw them there (owner: "the plus and minus buttons will be the same as now"). `.theme-light` flattens the glass colours so the controls look the same on a light page.
 - **Not in the design, removed from home:** intro box and category tiles (tiles remain on `/categories`). The `h1` is the "هوم شاپ" heading plus screen-reader text for SEO.
-- **Not in the design, chosen here:** the phone layout, the footer (unchanged) and the row arrows. Other pages stay dark.
+- **Not in the design, chosen here:** the phone layout, the footer (unchanged) and the row arrows. ~~Other pages stay dark.~~ Other pages are light since 2026-12-25 (last section).
 - **Brand:** the design's logo and heading say "HOME SHOP / هوم شاپ", so `SITE_CONFIG.name` / `nameLatin` use it instead of the placeholder.
 - Mock photos of normal products are now drawings on white (`cutout-*.webp`), like the product photos the design expects.
 
@@ -147,7 +147,7 @@ Source: Figma `VB67tiRNQf2j5Rn861ytNR`, frame `5:2` (1728 px wide); small card w
 - **No footer.** `site-footer.tsx` is deleted (last version in commit `d762898`). It carried the "not the official IKEA store" note, the address/phone placeholders and the trust-badge slots, so those have no place on the site now; see open-questions.md.
 - **No scroll arrows** on rows. Category rows still scroll by swipe, mouse drag, trackpad / Shift+wheel and the keyboard. This supersedes the arrow parts of the 2026-12-24 entry.
 - **Popular row:** same card size as every other row (the large 400 px Figma card is no longer used on the home page). It scrolls like the other rows and shows whole cards only (4, 3 on small tablets, 2 on phones). "Only cards that fully fit" means no half-visible cards, **not** a fixed row: the owner rejected a non-scrolling version. `ProductCard size="small"` gives the dark card the small frame's price, button and chip sizes.
-- **Rows show whole cards only:** widths come from `--row-cols` in `src/app/page.tsx`; below `lg` the gap equals the side inset so no sliver of the next card shows.
+- **Rows show whole cards only:** widths come from `--row-cols` in `src/app/page.tsx`; below `lg` the gap is 1 px more than the side inset (17 and 16 px) so no sliver of the next card shows; when they were equal, rounding let 0.02 px of it in at some widths.
 
 ## 2026-12-25 — Photo gap is 2 px (owner request)
 On the dark cards the gap between the photo and the border is a fixed 2 px at every size (Figma had 8 px with light, 3 px without, scaled with the card). The light home cards have no gap: their photo touches the 1 px frame, as in Figma.
@@ -165,3 +165,46 @@ On the dark cards the gap between the photo and the border is a fixed 2 px at ev
 ## 2026-12-25 — Sliding shine on touch screens (owner request)
 - Phones and tablets have no hover, so a tilted, blurry beam of light crosses the background from left to right (physical, also in RTL) and lights the icons and the letter strokes with the same tokens as the torch. `--sweep-duration` 7 s: it crosses in the first half and waits for the rest. `--sweep-glow` is its brightness. A thin bright core line was tried and rejected by the owner (sharp, too white).
 - CSS only (`.torch-sweep` in `globals.css`), shown for `(hover: none)` or `(pointer: coarse)`, off with `prefers-reduced-motion`. The window moves and the scene inside moves the other way, so only transforms animate and the drawing stays in place.
+
+## 2026-12-25 — Widths and heights in px (owner request)
+- The designer works in px, so every fixed width and height in `src` is a px value now (91 places in 34 files, shadcn components included): `w-44` became `w-[176px]`, `max-w-7xl` became `max-w-[1280px]`, and rem inside `max()`/`calc()`, `--tab-w`, `--tab-h` and `--bottom-nav-height` became px. Nothing changed on screen: 19,271 elements on 42 page/width combinations measured the same before and after.
+- Flexible sizes stay: `full`, `auto`, `fit`, fractions, `%`, `vw`/`dvh`, `cqw` and `em`. Spacing (padding, gap, margin) and breakpoints were not part of the request and still use Tailwind's scale or rem.
+- **Text sizes and corner radii too (owner, same day):** 116 more places in 37 files. `text-sm` also sets a line height, so it became `text-[14px]/[20px]`; `rounded-lg` became `rounded-[10px]`; `leading-7` became `leading-[28px]`. Compared again before and after (13,765 elements on 30 page/width combinations, with font size, line height and radius): no difference. Text in px no longer follows the browser's default text size setting; page zoom still works.
+- `--radius` is `10px`. The radius tokens stay only for shadcn components added later; changing them no longer changes existing corners.
+- Tailwind treats `w-[176px]` and `w-44` as equal, so the Tailwind CSS extension for VS Code suggests the short name (`suggestCanonicalClasses`). Don't apply that suggestion to widths and heights.
+
+## 2026-12-25 — Every page except the home page is light (owner request)
+- Background `#f0f2f2`, the same as the light part of the home page: categories, category lists, login, account, 404 and the error page. No pattern, torch or shine there. Future pages (products, search, cart) follow the same rule.
+- `<LightPage>` (`src/components/layout/light-page.tsx`) wraps the page. CSS `:has()` finds it, so the header has the dark logo from the first paint. React keeps visited pages in the DOM with an inline `display: none`; the selector skips those.
+- Chosen here, not by the owner: white tiles and cards (`--card`), category lists use the light product card of the home rows, small grey text is `#5a6164` (the home page's `#7c8791` has too little contrast for small text), red `#c4271c` for errors, the browser bar colour follows the page (`viewport` in the root layout and `page.tsx`).
+- Menus, the cart popover and the phone bottom bar stay dark, as over the light part of the home page.
+
+## 2026-12-25 — Real IKEA products in the mock data (owner request)
+- 32 products from IKEA UAE, 4 per category, with 118 photos (3 or 4 each) in `public/mocks/products/ikea/` (WebP, 5.9 MB, at most 900 px wide, up to 1119 px tall). They replace the earlier "no IKEA photos" rule. They come first in `src/mocks/products.json`, interleaved by category, so the popular row and the first four cards of every home row are real. The 96 sample products stay after them, so rows scroll and Phase 3 has enough data for paging and filters.
+- **Specs** come from the product pages' embedded data, matched by article number (pages also embed other products, once even with Dutch specs). New on `Product`: `color`, `care`, `notes` (what is included, limits, what is sold separately), `packages` (box sizes and weight); `materials` now have a part; `dimensions` are a number plus a unit, so they can be filtered and shown with Persian digits; `source.price` keeps the AED price.
+- **Texts are our own**, written from the facts, in Persian and English. IKEA's descriptions are not copied. IKEA's 10-year guarantee is left out on purpose: the store has to decide what it promises.
+- **Toman prices are samples:** AED price × 40,000, no markup. That rate is a round number chosen here, not the market rate. Stock and "low stock" are samples too; every price can be recomputed from `source.price`.
+- Lamps start with a photo of the lamp in a room, because their card fills the frame and has the light switch. Other products start with the photo on white.
+- `variants` is still empty: each colour or size at IKEA is a separate article with its own price and photos.
+- Collected politely: sitemap, a few category pages and the chosen product pages, all allowed by `robots.txt`.
+
+## 2026-12-25 — Product card details (owner request)
+- **Square corner at the light switch:** on cards with a switch, the bottom corner it hangs from has no radius (frame and photo). The other corners keep theirs.
+- **Photo spacing depends on the photo, not on the product type:** `ImageAsset.background` (`white`, `studio` = plain light backdrop, `scene`). Photos on pure white stay 12 px away from the card's border and are shown whole; all others fill the card (`cover`). It was measured from the photo's edges: `white` when over 90% of the edge pixels are 250 or brighter, `studio` when their average is above 235. EKTORP, HEMNES chest, BILLY and NATTJASMIN have a light grey backdrop, so they fill the card. The importer (Phase 6) must set this field.
+- **Price text is flat** (no text shadow) and set in **Daal** (`font-price`, `--font-price` in `globals.css`): Regular for the number, ExtraLight for "هزار تومان", as in Figma. Daal is a paid font (Fontha, 3 weights) and its files are not in the project, so the price shows in Vazirmatn until the owner supplies them. Then: load the files with `next/font/local` in `layout.tsx` and point `--font-price` to it.
+- **The price box keeps its grey** (owner): white text on it has a contrast of about 2:1 over white photos; a darker box was offered and declined. Don't change it without asking.
+
+## 2026-12-25 — Product card rebuilt from Figma `2006:51` (owner request)
+Source: file `VB67tiRNQf2j5Rn861ytNR`, node `2006:51` (400 px card). It replaces the looks in the 2026-12-21 and 2026-12-24 card entries and the "Photo gap is 2 px" entry.
+- **One card everywhere:** the `tone` and `size` props are gone. Dark and light pages use the same frame; only the stepper's grey still comes from `.theme-light`.
+- **Frame:** flat, solid 2 px `--product-frame` (`#c8cbd4`), 2 px corners, square where the light switch hangs. The owner disliked the old shiny gradient rim; removing the frame altogether was a wrong reading of that and was rejected.
+- **IKEA label:** a plate in the frame colour with a see-through oval (`ikea-label.svg`). Over a scene the oval gets the design's dark glass. Over a white or light backdrop it gets none, otherwise the letters disappear (not in the design, chosen here).
+- **Switch box:** frame colour at 78%, no line. **Price box:** grey glass over the stepper's gradient, with the design's 0.6 px line; the stepper has the same line. Both start 15 px from the card's edge.
+- **Sizes** are the design's px values from 292 px card width up (tabs 60 px tall, price 140 px wide, label 60 × 24) and shrink on narrower cards, with 44 px controls on phones.
+- The design shows no + under the price; it stays as it was (owner, 2026-12-24: "the plus and minus buttons will be the same as now").
+- Compared at 400 px with the same photo: every box is on the same pixels as in Figma.
+
+## 2026-12-25 — Real lamp switch sound (owner request)
+- Every press of a card's light switch plays a real recording of an antique desk lamp's metal switch: one click for on, a slightly deeper one for off. Mouse, touch and keyboard all play it. The owner rejected two sounds made by code (a knock, then a synthetic click) and asked for "an actual physical classic sound"; don't go back to generated sounds.
+- Source: freesound.org 139961, "Switch.Lamp.Metallic.Antique.wav" by jessepash, licence CC0 (free for commercial use, no credit needed). The clicks at 0.15 s and 8.84 s were cut to 0.18 s and faded out. The owner found the raw recording too glassy, so a gentle low-pass filter (2200 Hz, 12 dB per octave) takes out the metal ringing (63 to 70% of the sound was above 4 kHz, now about 5%), and the volume is 0.45 of full scale: `public/sounds/lamp-switch-on.wav` and `lamp-switch-off.wav`, 17 kB each.
+- `switch-sound.ts` downloads both with low priority once a card with a switch is on the page. The browser's audio output takes about 0.1 s to open the first time, so that starts when the press begins (`pointerdown`), not when it ends. It plays only from a press, as browsers require. An iPhone in silent mode stays silent. The + and − buttons have no sound.

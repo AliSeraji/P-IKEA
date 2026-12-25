@@ -44,7 +44,9 @@ export function AuthFlow({ redirectTo }: { redirectTo: string }) {
 
   return (
     <div className="flex flex-col gap-6">
-      <h1 className="text-center text-2xl font-bold">{HEADINGS[step.name]}</h1>
+      <h1 className="text-center text-[24px]/[32px] font-bold">
+        {HEADINGS[step.name]}
+      </h1>
       {step.name === "phone" && (
         <PhoneStep key="phone" step={step} {...props} />
       )}

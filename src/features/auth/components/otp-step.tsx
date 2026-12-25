@@ -78,7 +78,7 @@ export function OtpStep({ step, goTo, onSignedIn }: AuthStepProps<"otp">) {
       }}
     >
       <div className="flex flex-col gap-1 text-center">
-        <p id={hintId} className="text-sm text-muted-foreground">
+        <p id={hintId} className="text-[14px]/[20px] text-muted-foreground">
           کد ۶ رقمی ارسال‌شده به{" "}
           <span dir="ltr" className="font-medium text-foreground">
             {toPersianDigits(toNationalPhone(step.phone))}
@@ -118,7 +118,7 @@ export function OtpStep({ step, goTo, onSignedIn }: AuthStepProps<"otp">) {
       <SubmitButton pending={verify.pending}>تأیید و ادامه</SubmitButton>
 
       <div
-        className="flex items-center justify-center text-sm"
+        className="flex items-center justify-center text-[14px]/[20px]"
         aria-live="polite"
       >
         {secondsLeft > 0 ? (
@@ -139,7 +139,7 @@ export function OtpStep({ step, goTo, onSignedIn }: AuthStepProps<"otp">) {
       </div>
 
       {step.canUsePin && step.intent === "login" ? (
-        <div className="flex flex-col gap-2 rounded-lg border border-border bg-muted/40 p-3 text-center">
+        <div className="flex flex-col gap-2 rounded-[10px] border border-border bg-muted/40 p-3 text-center">
           <FieldDescription>
             اگر کد را دریافت نکردید، می‌توانید با رمز ۶ رقمی خود وارد شوید.
           </FieldDescription>

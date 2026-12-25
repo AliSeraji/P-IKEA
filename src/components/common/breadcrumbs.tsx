@@ -8,7 +8,7 @@ export function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
   return (
     <nav aria-label="مسیر صفحه">
       <JsonLd data={breadcrumbJsonLd(items)} />
-      <ol className="flex flex-wrap items-center gap-1 text-sm text-muted-foreground">
+      <ol className="flex flex-wrap items-center gap-1 text-[14px]/[20px] text-muted-foreground">
         {items.map((item, index) => {
           const isCurrent = index === items.length - 1;
           return (
@@ -21,13 +21,13 @@ export function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
                 <>
                   <Link
                     href={item.path}
-                    className="rounded-sm py-1 hover:text-foreground"
+                    className="rounded-[6px] py-1 hover:text-foreground"
                   >
                     {item.name}
                   </Link>
                   <ChevronRight
                     aria-hidden
-                    className="size-3.5 rtl:-scale-x-100"
+                    className="size-[14px] rtl:-scale-x-100"
                   />
                 </>
               )}

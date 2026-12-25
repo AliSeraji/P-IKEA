@@ -86,12 +86,12 @@ export function MobileBottomNavView({
                 aria-current={active ? "page" : undefined}
                 aria-label={isCart ? cartLabel(cartCount) : undefined}
                 className={cn(
-                  "flex h-full flex-col items-center justify-center gap-1 text-[0.7rem] text-muted-foreground transition-colors",
+                  "flex h-full flex-col items-center justify-center gap-1 text-[11.2px] text-muted-foreground transition-colors",
                   active && "font-bold text-foreground",
                 )}
               >
                 <span className="relative">
-                  <Icon aria-hidden className="size-5" />
+                  <Icon aria-hidden className="size-[20px]" />
                   {isCart && (
                     <CartCountBadge
                       count={cartCount}

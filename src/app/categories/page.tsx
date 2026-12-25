@@ -1,5 +1,6 @@
 import { Breadcrumbs } from "@/components/common/breadcrumbs";
 import { CategoryTile } from "@/components/common/category-tile";
+import { LightPage } from "@/components/layout/light-page";
 import { toNavCategories } from "@/components/layout/nav-types";
 import { getCategories } from "@/lib/data/categories";
 import { getCategoryProducts } from "@/lib/data/products";
@@ -23,25 +24,29 @@ export default async function CategoriesPage() {
   );
 
   return (
-    <div className="mx-auto flex max-w-7xl flex-col gap-5 px-4 pt-5 pb-12 md:gap-6 md:px-6 md:pt-8 md:pb-20">
-      <Breadcrumbs
-        items={[
-          { name: "خانه", path: "/" },
-          { name: "دسته‌بندی‌ها", path: "/categories" },
-        ]}
-      />
-      <h1 className="text-xl font-extrabold md:text-3xl">دسته‌بندی محصولات</h1>
-      <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:gap-5 lg:grid-cols-4">
-        {toNavCategories(categories).map((category, index) => (
-          <li key={category.id}>
-            <CategoryTile
-              {...category}
-              caption={`${formatNumber(counts[index])} کالا`}
-              className="py-6 md:py-8"
-            />
-          </li>
-        ))}
-      </ul>
-    </div>
+    <LightPage>
+      <div className="mx-auto flex max-w-[1280px] flex-col gap-5 px-4 pt-5 pb-12 md:gap-6 md:px-6 md:pt-8 md:pb-20">
+        <Breadcrumbs
+          items={[
+            { name: "خانه", path: "/" },
+            { name: "دسته‌بندی‌ها", path: "/categories" },
+          ]}
+        />
+        <h1 className="text-[20px]/[28px] font-extrabold md:text-[30px]/[36px]">
+          دسته‌بندی محصولات
+        </h1>
+        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:gap-5 lg:grid-cols-4">
+          {toNavCategories(categories).map((category, index) => (
+            <li key={category.id}>
+              <CategoryTile
+                {...category}
+                caption={`${formatNumber(counts[index])} کالا`}
+                className="py-6 md:py-8"
+              />
+            </li>
+          ))}
+        </ul>
+      </div>
+    </LightPage>
   );
 }

@@ -1,3 +1,4 @@
+import type { Viewport } from "next";
 import Image from "next/image";
 import { HorizontalList } from "@/components/common/horizontal-list";
 import { JsonLd } from "@/components/common/json-ld";
@@ -19,10 +20,10 @@ const PRODUCTS_PER_ROW = 8;
 
 // Every row on the page uses this, so all cards have one size and a row always shows whole
 // cards. Sizes and spacing follow the 1728 px wide Figma frame (`cqw` = share of the row's
-// width) and stop growing there; phones and tablets aren't in the design. Below `lg` the gap must
-// equal the row's inset, otherwise a sliver of the next card shows at the edge.
+// width) and stop growing there; phones and tablets aren't in the design. Below `lg` the gap must be
+// 1px more than the row's 16px inset, otherwise a sliver of the next card shows at the edge.
 const ROW = {
-  list: "[--row-cols:2] [--row-gap:1rem] [--row-header-gap:1rem] sm:[--row-cols:3] md:[--row-cols:4] lg:mx-auto lg:w-[calc(100%-6rem)] lg:max-w-[83.5rem] lg:[--row-gap:4.19cqw] lg:[--row-header-gap:1.8rem] lg:[--row-inset:0px] lg:[--row-title-inset:1.5rem] xl:w-[77.3%]",
+  list: "[--row-cols:2] [--row-gap:17px] [--row-header-gap:1rem] sm:[--row-cols:3] md:[--row-cols:4] lg:mx-auto lg:w-[calc(100%-96px)] lg:max-w-[1336px] lg:[--row-gap:4.19cqw] lg:[--row-header-gap:1.8rem] lg:[--row-inset:0px] lg:[--row-title-inset:1.5rem] xl:w-[77.3%]",
   item: "w-[calc((100cqw-2*var(--row-inset)-(var(--row-cols)-1)*var(--row-gap))/var(--row-cols))]",
   imageSizes:
     "(min-width: 1728px) 292px, (min-width: 1280px) 17vw, (min-width: 1024px) 20vw, (min-width: 768px) 23vw, (min-width: 640px) 31vw, 45vw",
@@ -33,6 +34,11 @@ export const metadata = buildMetadata({
   description: SITE_CONFIG.description,
   path: "/",
 });
+
+export const viewport: Viewport = {
+  themeColor: "#101114",
+  colorScheme: "dark",
+};
 
 export default async function HomePage() {
   const [categories, featuredProducts] = await Promise.all([
@@ -69,11 +75,7 @@ export default async function HomePage() {
           items={featuredProducts}
           getKey={(product) => product.id}
           renderItem={(product) => (
-            <ProductCard
-              product={product}
-              size="small"
-              sizes={ROW.imageSizes}
-            />
+            <ProductCard product={product} sizes={ROW.imageSizes} />
           )}
           itemWidth={ROW.item}
           className={ROW.list}
@@ -82,14 +84,14 @@ export default async function HomePage() {
 
       <div className="theme-light bg-background pt-[clamp(2.5rem,4.86vw,5.25rem)] pb-16 text-foreground md:pb-24">
         <HeaderLightArea />
-        <div className="relative mx-auto aspect-[1216/152] w-[88vw] max-w-[76rem] md:w-[70.4vw]">
+        <div className="relative mx-auto aspect-1216/152 w-[88vw] max-w-[1216px] md:w-[70.4vw]">
           <Image
             src="/brand/logo-watermark.svg"
             alt=""
             fill
             className="object-contain"
           />
-          <h1 className="absolute inset-0 grid place-items-center text-[clamp(2.25rem,5.55vw,6rem)] leading-none font-extralight whitespace-nowrap">
+          <h1 className="absolute inset-0 grid place-items-center text-[clamp(36px,5.55vw,96px)] leading-none font-extralight whitespace-nowrap">
             {SITE_CONFIG.name}
             <span className="sr-only"> — {SITE_CONFIG.tagline}</span>
           </h1>
@@ -107,11 +109,7 @@ export default async function HomePage() {
                 items={category.products}
                 getKey={(product) => product.id}
                 renderItem={(product) => (
-                  <ProductCard
-                    product={product}
-                    tone="light"
-                    sizes={ROW.imageSizes}
-                  />
+                  <ProductCard product={product} sizes={ROW.imageSizes} />
                 )}
                 itemWidth={ROW.item}
               />

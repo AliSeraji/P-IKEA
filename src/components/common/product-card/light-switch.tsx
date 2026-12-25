@@ -1,8 +1,13 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
+import {
+  openAudio,
+  playSwitchSound,
+  preloadSwitchSounds,
+} from "./switch-sound";
 
 const SWITCH_IMAGE =
   "absolute inset-0 size-full transition-opacity duration-150 ease-out motion-reduce:transition-none";
@@ -11,14 +16,22 @@ const SWITCH_IMAGE =
 export function LightSwitch({ productName }: { productName: string }) {
   const [isOn, setIsOn] = useState(true);
 
+  useEffect(preloadSwitchSounds, []);
+
+  function toggle() {
+    setIsOn(!isOn);
+    playSwitchSound(!isOn);
+  }
+
   return (
     <button
       type="button"
       aria-pressed={isOn}
       aria-label={`روشن بودن نور ${productName}`}
       data-light={isOn ? "on" : "off"}
-      onClick={() => setIsOn((value) => !value)}
-      className="relative grid size-(--tab-h) place-items-start justify-center rounded-b-xs border-x-[0.6px] border-b-[0.6px] border-glass-border bg-linear-to-b from-glass-button-from to-glass-button-to pt-[calc(var(--tab-h)*0.133)] backdrop-blur-[2px] outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      onPointerDown={openAudio}
+      onClick={toggle}
+      className="relative grid size-(--tab-h) place-items-start justify-center rounded-b-[2px] bg-product-frame/78 pt-[calc(var(--tab-h)*0.133)] backdrop-blur-[2px] outline-none focus-visible:ring-2 focus-visible:ring-ring"
     >
       <span
         aria-hidden

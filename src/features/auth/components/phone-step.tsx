@@ -66,7 +66,7 @@ export function PhoneStep({ step, goTo }: AuthStepProps<"phone">) {
           type="button"
           variant="secondary"
           size="lg"
-          className="h-11"
+          className="h-[44px]"
           onClick={usePin}
         >
           ورود با رمز ۶ رقمی

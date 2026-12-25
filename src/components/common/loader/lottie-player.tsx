@@ -35,7 +35,8 @@ export default function LottiePlayer() {
           autoplay={!reducedMotion}
           dotLottieRefCallback={handleInstance}
           className={cn(
-            "absolute inset-0 size-full",
+            // The animation is drawn in white.
+            "absolute inset-0 size-full in-[.theme-light]:brightness-0",
             status !== "ready" && "opacity-0",
           )}
         />

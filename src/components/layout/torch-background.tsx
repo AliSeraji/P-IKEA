@@ -71,7 +71,7 @@ export function TorchBackground() {
     <div
       ref={rootRef}
       aria-hidden
-      className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-background"
+      className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-background light-page:hidden"
     >
       <div className="pattern-layer torch-faint-icons" />
       <div className="pattern-layer torch-faint-letters" />

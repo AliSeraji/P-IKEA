@@ -89,7 +89,7 @@ export function CartStepper({
       role="group"
       aria-label={`تعداد ${productName} در سبد خرید`}
       className={cn(
-        "relative h-(--tab-h) w-(--tab-w) overflow-hidden rounded-b-xs border-x-[0.6px] border-b-[0.6px] border-glass-border bg-linear-to-b from-glass-button-from to-glass-button-to text-white backdrop-blur-[2px] select-none",
+        "relative h-(--tab-h) w-(--tab-w) overflow-hidden rounded-b-[2px] border-x-[0.6px] border-b-[0.6px] border-glass-border bg-linear-to-b from-glass-button-from to-glass-button-to text-white backdrop-blur-[2px] select-none",
         disabled && !isOpen && "opacity-50",
         className,
       )}
@@ -111,13 +111,13 @@ export function CartStepper({
           "inset-s-0",
           isOpen
             ? cn(
-              OPEN_FEEDBACK,
-              "after:start-0 after:-end-[34.6%] disabled:opacity-50",
-            )
+                OPEN_FEEDBACK,
+                "after:start-0 after:-end-[34.6%] disabled:opacity-50",
+              )
             : cn(
-              CLOSED_FEEDBACK,
-              "translate-x-[84.6%] before:opacity-0 after:-inset-x-[84.6%] rtl:-translate-x-[84.6%]",
-            ),
+                CLOSED_FEEDBACK,
+                "translate-x-[84.6%] before:opacity-0 after:-inset-x-[84.6%] rtl:-translate-x-[84.6%]",
+              ),
         )}
       >
         <Glyph path="M12 0v24M0 12h24" />
@@ -126,7 +126,7 @@ export function CartStepper({
       <span
         aria-hidden
         className={cn(
-          "pointer-events-none absolute inset-0 grid place-items-center text-[max(0.875rem,calc(var(--tab-h)*0.333))] leading-none transition-[translate,opacity]",
+          "pointer-events-none absolute inset-0 grid place-items-center text-[max(14px,calc(var(--tab-h)*0.333))] leading-none transition-[translate,opacity]",
           MOTION,
           !isOpen && "translate-y-1/2 opacity-0",
         )}

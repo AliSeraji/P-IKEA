@@ -13,7 +13,7 @@ export type HorizontalListProps<T> = {
   titleAs?: "h2" | "h3";
   seeAllHref?: string;
   seeAllLabel?: string;
-  /** Tailwind width classes for each item, e.g. "w-44 md:w-56". */
+  /** Tailwind width classes for each item, e.g. "w-[176px] md:w-[224px]". */
   itemWidth?: string;
   /** Required when `title` is not plain text. */
   ariaLabel?: string;
@@ -41,7 +41,7 @@ export function HorizontalList<T>({
   titleAs: Title = "h2",
   seeAllHref,
   seeAllLabel = "مشاهده همه",
-  itemWidth = "w-44 md:w-56",
+  itemWidth = "w-[176px] md:w-[224px]",
   ariaLabel,
   loading = false,
   skeletonCount = 6,
@@ -59,7 +59,7 @@ export function HorizontalList<T>({
     ? Array.from({ length: skeletonCount }, (_, index) => ({
         key: `skeleton-${index}`,
         node: renderSkeleton?.() ?? (
-          <Skeleton className="aspect-[3/4] w-full rounded-xl" />
+          <Skeleton className="aspect-3/4 w-full rounded-[14px]" />
         ),
       }))
     : items.map((item, index) => ({
@@ -85,20 +85,24 @@ export function HorizontalList<T>({
         emptyContent={
           isEmpty
             ? (emptyState ?? (
-                <p className="rounded-xl bg-card px-4 py-8 text-center text-sm text-muted-foreground">
+                <p className="rounded-[14px] bg-card px-4 py-8 text-center text-[14px]/[20px] text-muted-foreground">
                   موردی برای نمایش وجود ندارد.
                 </p>
               ))
             : null
         }
         title={
-          title && <Title className="min-w-0 truncate text-base">{title}</Title>
+          title && (
+            <Title className="min-w-0 truncate text-[16px]/[24px]">
+              {title}
+            </Title>
+          )
         }
         action={
           seeAllHref && (
             <Link
               href={seeAllHref}
-              className="inline-flex min-h-11 items-center gap-5 rounded-md text-base text-muted-foreground transition-colors hover:text-foreground"
+              className="inline-flex min-h-[44px] items-center gap-5 rounded-[8px] text-[16px]/[24px] text-muted-foreground transition-colors hover:text-foreground"
             >
               {seeAllLabel}
               <Image

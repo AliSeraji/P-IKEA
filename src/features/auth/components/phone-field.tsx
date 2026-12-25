@@ -35,7 +35,7 @@ export function PhoneField({
         dir="ltr"
         placeholder="09xxxxxxxxx"
         autoFocus={autoFocus}
-        className="h-11 text-center text-lg tracking-wider"
+        className="h-[44px] text-center text-[18px]/[28px] tracking-wider"
         aria-invalid={Boolean(error) || undefined}
         {...registration}
       />

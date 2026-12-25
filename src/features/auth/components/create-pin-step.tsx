@@ -74,7 +74,7 @@ export function CreatePinStep({
 
   return (
     <form onSubmit={onSubmit} noValidate className="flex flex-col gap-5">
-      <p className="text-center text-sm text-muted-foreground">
+      <p className="text-center text-[14px]/[20px] text-muted-foreground">
         {COPY[step.purpose].intro}
       </p>
 
@@ -146,7 +146,7 @@ export function CreatePinStep({
               <Input
                 id={ids.first}
                 autoComplete="given-name"
-                className="h-10"
+                className="h-[40px]"
                 {...form.register("firstName")}
               />
               <FieldError>{errors.firstName?.message}</FieldError>
@@ -156,7 +156,7 @@ export function CreatePinStep({
               <Input
                 id={ids.last}
                 autoComplete="family-name"
-                className="h-10"
+                className="h-[40px]"
                 {...form.register("lastName")}
               />
               <FieldError>{errors.lastName?.message}</FieldError>

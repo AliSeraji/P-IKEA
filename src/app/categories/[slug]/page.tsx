@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/common/breadcrumbs";
 import { ProductGrid } from "@/components/common/product-grid";
+import { LightPage } from "@/components/layout/light-page";
 import { categoryHref, decodeSlug } from "@/lib/catalog/category";
 import { getCategories, getCategoryBySlug } from "@/lib/data/categories";
 import { getCategoryProducts } from "@/lib/data/products";
@@ -44,36 +45,38 @@ export default async function CategoryPage({
   });
 
   return (
-    <div className="mx-auto flex max-w-7xl flex-col gap-5 px-4 pt-5 pb-12 md:gap-6 md:px-6 md:pt-8 md:pb-20">
-      <Breadcrumbs
-        items={[
-          { name: "خانه", path: "/" },
-          { name: "دسته‌بندی‌ها", path: "/categories" },
-          { name, path: categoryHref(category) },
-        ]}
-      />
-      <header className="flex flex-col gap-2">
-        <div className="flex items-baseline justify-between gap-3">
-          <h1 className="text-xl font-extrabold md:text-3xl">
-            خرید {name} ایکیا در شیراز
-          </h1>
-          <p className="shrink-0 text-sm text-muted-foreground">
-            {formatNumber(total)} کالا
-          </p>
-        </div>
-        {category.intro && (
-          <p className="max-w-3xl leading-7 text-muted-foreground">
-            {category.intro}
+    <LightPage>
+      <div className="mx-auto flex max-w-[1280px] flex-col gap-5 px-4 pt-5 pb-12 md:gap-6 md:px-6 md:pt-8 md:pb-20">
+        <Breadcrumbs
+          items={[
+            { name: "خانه", path: "/" },
+            { name: "دسته‌بندی‌ها", path: "/categories" },
+            { name, path: categoryHref(category) },
+          ]}
+        />
+        <header className="flex flex-col gap-2">
+          <div className="flex items-baseline justify-between gap-3">
+            <h1 className="text-[20px]/[28px] font-extrabold md:text-[30px]/[36px]">
+              خرید {name} ایکیا در شیراز
+            </h1>
+            <p className="shrink-0 text-[14px]/[20px] text-muted-foreground">
+              {formatNumber(total)} کالا
+            </p>
+          </div>
+          {category.intro && (
+            <p className="max-w-[768px] leading-[28px] text-muted-foreground">
+              {category.intro}
+            </p>
+          )}
+        </header>
+        {items.length > 0 ? (
+          <ProductGrid products={items} />
+        ) : (
+          <p className="rounded-[14px] bg-card px-4 py-12 text-center text-muted-foreground">
+            هنوز محصولی در این دسته قرار نگرفته است.
           </p>
         )}
-      </header>
-      {items.length > 0 ? (
-        <ProductGrid products={items} />
-      ) : (
-        <p className="rounded-xl bg-card px-4 py-12 text-center text-muted-foreground">
-          هنوز محصولی در این دسته قرار نگرفته است.
-        </p>
-      )}
-    </div>
+      </div>
+    </LightPage>
   );
 }

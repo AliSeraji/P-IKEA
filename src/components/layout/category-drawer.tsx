@@ -31,14 +31,14 @@ export function CategoryDrawer({ categories }: CategoryDrawerProps) {
           variant="ghost"
           size="icon-lg"
           aria-label="منوی دسته‌بندی‌ها"
-          className="size-11"
+          className="size-[44px]"
         >
-          <Menu aria-hidden className="size-5" />
+          <Menu aria-hidden className="size-[20px]" />
         </Button>
       </SheetTrigger>
       <SheetContent
         side="right"
-        className="w-[85vw] max-w-sm gap-0 overflow-y-auto overscroll-contain"
+        className="w-[85vw] max-w-[384px] gap-0 overflow-y-auto overscroll-contain"
       >
         <SheetHeader className="border-b">
           <SheetTitle>دسته‌بندی‌ها</SheetTitle>
@@ -53,16 +53,16 @@ export function CategoryDrawer({ categories }: CategoryDrawerProps) {
                 <Link
                   href={category.href}
                   onNavigate={close}
-                  className="flex min-h-12 items-center gap-3 rounded-lg px-3 font-medium transition-colors hover:bg-muted/40"
+                  className="flex min-h-[48px] items-center gap-3 rounded-[10px] px-3 font-medium transition-colors hover:bg-muted/40"
                 >
                   <CategoryIcon
                     categoryId={category.id}
-                    className="size-5 shrink-0 text-muted-foreground"
+                    className="size-[20px] shrink-0 text-muted-foreground"
                   />
                   <span className="flex-1">{category.name}</span>
                   <ChevronRight
                     aria-hidden
-                    className="size-4 text-muted-foreground rtl:-scale-x-100"
+                    className="size-[16px] text-muted-foreground rtl:-scale-x-100"
                   />
                 </Link>
               </li>

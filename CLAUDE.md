@@ -64,6 +64,8 @@ data/                  dev SQLite file (git-ignored)
 public/
   patterns/            background pattern (optimized SVG)
   animations/          lottie files (loader)
+  sounds/              lamp switch recording (CC0): on and off
+  mocks/products/      mock product photos; `ikea/` = photos of the 32 real products (rights: open-questions.md)
 docs/
   PROJECT_PROMPT.md    brief
   memory/              progress, decisions, open questions
@@ -92,7 +94,9 @@ docs/
 - `<Loader variant="page|section|inline" overlay? />` for full-page and blocking waits; skeletons for content areas.
 - Categories are **flat** (owner decision, no subcategories): a category page lists its products directly. Read them with `getCategories()` / `getCategoryBySlug()`; link with `categoryHref()`. Lists of products use `<ProductGrid />` or `HorizontalList`.
 - Any scroll container (`overflow-*-auto`) must be `relative`: absolutely positioned descendants such as `sr-only` text otherwise escape it and make the whole page wider than the phone screen.
-- Products are shown with `<ProductCard product tone? size? sizes? />` (see decisions.md 2026-12-24 for the exact frames; don't change its backgrounds or radii without the owner). `tone="light"` only inside `.theme-light`. The on/off switch and dimming appear only when `product.hasLight`. It scales with its width via container units, so set the width on the list item and pass a matching `sizes`. Product links use `productHref()`. Its + is `CartStepper` (opens into − number + while the product is in the cart).
+- Products are shown with `<ProductCard product sizes? />`, one look on dark and light pages (Figma `2006:51`, see decisions.md 2026-12-25; don't change its frame, backgrounds or radii without the owner). The on/off switch (it plays a recorded lamp switch, `switch-sound.ts`) and dimming appear only when `product.hasLight`. It scales with its width via container units, so set the width on the list item and pass a matching `sizes`. Product links use `productHref()`. Its + is `CartStepper` (opens into − number + while the product is in the cart).
+- Every product photo needs the right `background`: `white` keeps a 12 px margin inside the card's frame, `studio` (plain light backdrop) and `scene` fill it. Card prices use `font-price` (Daal once its files are supplied, Vazirmatn until then), without a text shadow.
+- Mock products with a `source` are real IKEA UAE products (4 per category, first in `src/mocks/products.json`); the rest are samples. `dimensions` are number + unit: format them with Persian digits. Prices in Toman are placeholders until the owner gives the AED rate and markup.
 - Figma designs: file `VB67tiRNQf2j5Rn861ytNR` (home page, frame `5:2`) and `G6EMaPf6OBPGrR2EUwAl0B` (card and stepper). The connected Figma account allows only ~6 MCP calls a month: one `get_design_context` per component, and download assets right away (links expire after 7 days).
 - Small, composable, reused. Extend an existing component through props before creating a new one.
 - `React.memo` for list items/cards; `useMemo`/`useCallback` only where they prevent real work.
@@ -102,8 +106,10 @@ docs/
 ### Styling, RTL, i18n
 - `<html lang="fa" dir="rtl">`. Use logical utilities only (`ms-/me-/ps-/pe-/start-/end-/text-start`), never `left/right`.
 - Directional icons: author with LTR meaning (`ChevronRight` = forward) and add `rtl:-scale-x-100`.
-- Background is `#101114`; the whole pattern (icons and letters) shows faintly until the mouse torch lights it (on touch screens a blurry beam of light sweeps over it), drawn once and never tiled (owner overrides of brief §6.4; see decisions.md). `.theme-light` switches the tokens for the light part of the home page. Every light section must contain `<HeaderLightArea />`, so the header turns light (with the dark logo and icons) while it is over it.
-- `HorizontalList` spacing is set with CSS variables in `className` (`--row-gap`, `--row-inset`, `--row-title-inset`, `--row-header-gap`). Home rows share one card size and show whole cards only; no scroll arrows and no footer (owner rules, 2026-12-25). `rounded-sm` is 6 px here, not 4.
+- **Only the home page is dark; every other page is light** (`#f0f2f2`, owner rule, 2026-12-25). Wrap a page's whole content in `<LightPage>` as its outermost element (also `error.tsx` / `not-found.tsx`): CSS in `globals.css` then turns the header, the page behind it and the scrollbar light, and hides the pattern, without JavaScript. Menus, the cart popover and the phone bottom bar stay dark. Style something outside the page with the `light-page:` variant.
+- The home background is `#101114`; the whole pattern (icons and letters) shows faintly until the mouse torch lights it (on touch screens a blurry beam of light sweeps over it), drawn once and never tiled (owner overrides of brief §6.4; see decisions.md). `.theme-light` holds the light tokens, for the light part of the home page and for `LightPage`. A light section on the home page must contain `<HeaderLightArea />`, so the header turns light (with the dark logo and icons) while it is over it.
+- `HorizontalList` spacing is set with CSS variables in `className` (`--row-gap`, `--row-inset`, `--row-title-inset`, `--row-header-gap`). Home rows share one card size and show whole cards only; no scroll arrows and no footer (owner rules, 2026-12-25).
+- **Fixed widths, heights, text sizes and corner radii are written in px** (owner rule, 2026-12-25: the designer works in px): `w-[176px]`, `size-[44px]`, `text-[14px]/[20px]` (size/line height), `rounded-[10px]`, never `w-44` / `text-sm` / `rounded-lg` / rem. If the element also has a `leading-*` class, write only the size (`text-[14px] leading-none`), otherwise the `/[20px]` replaces it. This includes shadcn components: convert them after adding one. Keep flexible sizes as they are: `rounded-full`, `full`, `auto`, `fit`, fractions, `%`, `vw`/`dvh`, `cqw`, `1.25em` in the inline loader. Ignore the editor hint that suggests the short class name.
 - All colors come from CSS variable tokens in `src/app/globals.css` (`--background`, `--card`, `--pattern-faint`, `--pattern-lit`, …). The final design is applied by changing tokens.
 - Show numbers/prices with `formatNumber`/`formatToman` from `src/lib/format.ts` (Persian digits). Normalize every numeric input with `toEnglishDigits` before validation.
 - Animate only `transform`/`opacity`; respect `prefers-reduced-motion` (`motion-safe:`/`motion-reduce:` variants).

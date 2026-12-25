@@ -23,7 +23,7 @@ export function CartCountBadge({
     <span
       aria-hidden
       className={cn(
-        "absolute -end-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full bg-primary px-1 text-[0.7rem] leading-none font-bold text-primary-foreground",
+        "absolute -end-1 -top-1 grid h-[20px] min-w-[20px] place-items-center rounded-full bg-primary px-1 text-[11.2px] leading-none font-bold text-primary-foreground",
         className,
       )}
     >

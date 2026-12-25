@@ -108,7 +108,7 @@ export function PinLoginStep({ step, goTo, onSignedIn }: AuthStepProps<"pin">) {
 
       <SubmitButton pending={login.pending}>ورود</SubmitButton>
 
-      <div className="flex flex-wrap items-center justify-center gap-x-4 text-sm">
+      <div className="flex flex-wrap items-center justify-center gap-x-4 text-[14px]/[20px]">
         <Button
           type="button"
           variant="link"

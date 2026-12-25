@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Loader } from "@/components/common/loader";
+import { LightPage } from "@/components/layout/light-page";
 import { Button } from "@/components/ui/button";
 import { AuthFlow } from "@/features/auth/components/auth-flow";
 import { getCurrentUser } from "@/lib/auth/dal";
@@ -32,12 +33,12 @@ async function AuthGate({
 function AuthDisabledNotice() {
   return (
     <div className="flex flex-col items-center gap-4 text-center">
-      <h1 className="text-xl font-bold">ورود موقتاً غیرفعال است</h1>
-      <p className="leading-7 text-muted-foreground">
+      <h1 className="text-[20px]/[28px] font-bold">ورود موقتاً غیرفعال است</h1>
+      <p className="leading-[28px] text-muted-foreground">
         فعلاً می‌توانید بدون حساب کاربری محصولات را ببینید و به سبد خرید اضافه
         کنید.
       </p>
-      <Button asChild size="lg" className="h-11">
+      <Button asChild size="lg" className="h-[44px]">
         <Link href="/categories">مشاهده محصولات</Link>
       </Button>
     </div>
@@ -46,16 +47,18 @@ function AuthDisabledNotice() {
 
 export default function AuthPage({ searchParams }: PageProps<"/auth">) {
   return (
-    <section className="mx-auto w-full max-w-md px-4 py-10 md:py-16">
-      <div className="rounded-2xl border border-border bg-card p-6 shadow-lg sm:p-8">
-        {env.AUTH_ENABLED ? (
-          <Suspense fallback={<Loader variant="section" />}>
-            <AuthGate searchParams={searchParams} />
-          </Suspense>
-        ) : (
-          <AuthDisabledNotice />
-        )}
-      </div>
-    </section>
+    <LightPage>
+      <section className="mx-auto w-full max-w-[448px] px-4 py-10 md:py-16">
+        <div className="rounded-[18px] border border-border bg-card p-6 shadow-lg sm:p-8">
+          {env.AUTH_ENABLED ? (
+            <Suspense fallback={<Loader variant="section" />}>
+              <AuthGate searchParams={searchParams} />
+            </Suspense>
+          ) : (
+            <AuthDisabledNotice />
+          )}
+        </div>
+      </section>
+    </LightPage>
   );
 }

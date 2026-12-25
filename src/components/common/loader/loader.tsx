@@ -13,13 +13,13 @@ export type LoaderVariant = "page" | "section" | "inline";
 
 const containerClasses: Record<LoaderVariant, string> = {
   page: "flex min-h-[60dvh] w-full items-center justify-center",
-  section: "flex min-h-48 w-full items-center justify-center",
+  section: "flex min-h-[192px] w-full items-center justify-center",
   inline: "inline-flex align-middle",
 };
 
 const boxClasses: Record<LoaderVariant, string> = {
-  page: "size-24",
-  section: "size-16",
+  page: "size-[96px]",
+  section: "size-[64px]",
   inline: "size-[1.25em]",
 };
 

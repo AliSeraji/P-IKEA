@@ -18,6 +18,7 @@
 - [ ] Lottie loader animation (`.lottie` or `.json`). Drop it in `public/animations/` and update `LOADER_ANIMATION_SRC` if the filename differs.
 - [ ] The footer was removed (2026-12-25). Where should the "not the official IKEA store" note, contact details and trust badges go before launch?
 - [ ] Trust badges (e.g. eNamad / Samandehi) — need the real badge codes after registration.
+- [ ] **Daal font files** (woff2: Regular, ExtraLight; Black for the "محبوب" title if wanted) with a web licence, from https://www.fontha.com/fonts/daal/. Until then prices show in Vazirmatn.
 
 ## Store info (LocalBusiness JSON-LD)
 - [ ] Store address in Shiraz, postal code.
@@ -43,11 +44,13 @@
 - [ ] Payment gateway choice (Zarinpal, IDPay, bank gateway…).
 - [ ] Shipping cost rules.
 - [ ] Translator provider for the importer (and API key).
-- [ ] AED → Toman exchange rate and markup policy.
+- [ ] AED → Toman exchange rate and markup policy. The 32 IKEA products use a **sample** rate (1 AED = 40,000 Toman, no markup); send the real numbers and the prices are recomputed.
+- [ ] Colours and sizes: which of the 32 products should offer choices? Each one is a separate IKEA article to fetch.
+- [ ] Lamps come from the UAE, where sockets differ from Iran: check the plug, and whether the store adds an adapter.
 - [ ] Discount-code business rules (brief §11.4).
 
 ## Legal / usage
-- [ ] IKEA terms of use and robots rules for importing product data and images; confirm we may reuse images and descriptions. Importer will fetch politely (single URLs, rate-limited, cached).
+- [ ] IKEA terms of use for product data and images. `robots.txt` allows reading the product pages, but the photos belong to IKEA: **get permission or use own photos before the site goes public** (118 IKEA photos are in `public/mocks/products/ikea/` since 2026-12-25). Importer will fetch politely (single URLs, rate-limited, cached).
 
 ## Outside the code (SEO)
 - [ ] Register the domain in Google Search Console, submit `/sitemap.xml`, and send the verification token (`NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`).

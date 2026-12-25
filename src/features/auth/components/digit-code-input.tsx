@@ -31,7 +31,7 @@ function DigitSlot({ index, masked }: { index: number; masked: boolean }) {
     <div
       data-active={isActive}
       className={cn(
-        "relative flex size-11 items-center justify-center border-y border-e border-input bg-input/30 text-lg font-medium transition-[box-shadow,border-color] first:rounded-s-lg first:border-s last:rounded-e-lg sm:size-12",
+        "relative flex size-[44px] items-center justify-center border-y border-e border-input bg-input/30 text-[18px]/[28px] font-medium transition-[box-shadow,border-color] first:rounded-s-[10px] first:border-s last:rounded-e-[10px] sm:size-[48px]",
         "data-[active=true]:z-10 data-[active=true]:border-ring data-[active=true]:ring-3 data-[active=true]:ring-ring/50",
         "group-has-[[aria-invalid=true]]/otp:border-destructive",
       )}
@@ -39,7 +39,7 @@ function DigitSlot({ index, masked }: { index: number; masked: boolean }) {
       {char ? (masked ? "•" : toPersianDigits(char)) : null}
       {hasFakeCaret && (
         <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-          <div className="h-5 w-px animate-caret-blink bg-foreground duration-1000" />
+          <div className="h-[20px] w-px animate-caret-blink bg-foreground duration-1000" />
         </div>
       )}
     </div>
