@@ -18,15 +18,17 @@ import { cn } from "@/lib/utils";
 
 const PRODUCTS_PER_ROW = 8;
 
-// Every row on the page uses this, so all cards have one size and a row always shows whole
-// cards. Sizes and spacing follow the 1728 px wide Figma frame (`cqw` = share of the row's
-// width) and stop growing there; phones and tablets aren't in the design. Below `lg` the gap must be
-// 1px more than the row's 16px inset, otherwise a sliver of the next card shows at the edge.
+// Every row on the page uses this, so all cards have one size. A row runs across the whole screen
+// and shows `--row-cards` whole cards plus 80% of the next one, cut off by the screen's edge, so
+// people see that it scrolls. From `lg` up the first card lines up with the header's menu icon, and
+// the gap is the Figma one (56px on its 1728px wide frame). The gap must be at least 1px more than
+// the inset, otherwise a sliver of the previous card shows at the start edge after scrolling.
+// 125rem and 160rem are 2000 and 2560px: Tailwind sorts px breakpoints before its own rem ones.
 const ROW = {
-  list: "[--row-cols:2] [--row-gap:17px] [--row-header-gap:1rem] sm:[--row-cols:3] md:[--row-cols:4] lg:mx-auto lg:w-[calc(100%-96px)] lg:max-w-[1336px] lg:[--row-gap:4.19cqw] lg:[--row-header-gap:1.8rem] lg:[--row-inset:0px] lg:[--row-title-inset:1.5rem] xl:w-[77.3%]",
-  item: "w-[calc((100cqw-2*var(--row-inset)-(var(--row-cols)-1)*var(--row-gap))/var(--row-cols))]",
+  list: "[--row-cards:1] [--row-gap:17px] [--row-header-gap:1rem] sm:[--row-cards:2] md:[--row-cards:3] lg:[--row-gap:max(37px,3.24cqw)] lg:[--row-header-gap:1.8rem] lg:[--row-inset:36px] lg:[--row-title-inset:1.5rem] xl:[--row-cards:4] min-[125rem]:[--row-cards:5] min-[160rem]:[--row-cards:6]",
+  item: "w-[calc((100cqw-var(--row-inset)-var(--row-cards)*var(--row-gap))/(var(--row-cards)+0.8))]",
   imageSizes:
-    "(min-width: 1728px) 292px, (min-width: 1280px) 17vw, (min-width: 1024px) 20vw, (min-width: 768px) 23vw, (min-width: 640px) 31vw, 45vw",
+    "(min-width: 2560px) 12vw, (min-width: 2000px) 15vw, (min-width: 1280px) 18vw, (min-width: 1024px) 23vw, (min-width: 768px) 25vw, (min-width: 640px) 33vw, 53vw",
 };
 
 export const metadata = buildMetadata({

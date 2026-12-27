@@ -2,6 +2,7 @@
 
 import { useVirtualizer } from "@tanstack/react-virtual";
 import {
+  type FocusEvent,
   type KeyboardEvent,
   type ReactNode,
   useCallback,
@@ -30,6 +31,37 @@ type HorizontalScrollerProps = {
 const GAP_PX = 12;
 const FOCUSABLE =
   "a[href], button:not([disabled]), input, select, textarea, [tabindex]";
+
+/**
+ * Scrolls until the item is whole. It lines up an item with the row's start edge, as snapping
+ * would otherwise undo the scroll.
+ */
+function revealItem(viewport: HTMLElement, item: HTMLElement, isRtl: boolean) {
+  const padding =
+    parseFloat(getComputedStyle(viewport).scrollPaddingInlineStart) || 0;
+  const bounds = viewport.getBoundingClientRect();
+  const rect = item.getBoundingClientRect();
+  const beforeStart = isRtl
+    ? rect.right - (bounds.right - padding)
+    : bounds.left + padding - rect.left;
+  const pastEnd = isRtl ? bounds.left - rect.left : rect.right - bounds.right;
+  if (beforeStart < 1 && pastEnd < 1) return;
+
+  const roomForItems = bounds.width - padding;
+  const firstVisible =
+    beforeStart >= 1
+      ? item
+      : Array.from(
+          viewport.querySelectorAll<HTMLElement>("[data-scroller-item]"),
+        ).find((candidate) => {
+          const start = candidate.getBoundingClientRect();
+          const span = isRtl
+            ? start.right - rect.left
+            : rect.right - start.left;
+          return span <= roomForItems;
+        });
+  firstVisible?.scrollIntoView({ block: "nearest", inline: "start" });
+}
 
 export function HorizontalScroller({
   items,
@@ -74,9 +106,20 @@ export function HorizontalScroller({
 
       event.preventDefault();
       (target.querySelector<HTMLElement>(FOCUSABLE) ?? target).focus();
-      target.scrollIntoView({ block: "nearest", inline: "nearest" });
     },
     [isRtl],
+  );
+
+  // The last card on screen is cut off: show it whole when the keyboard reaches it.
+  const onFocus = useCallback(
+    (event: FocusEvent<HTMLElement>) => {
+      const target = event.target as HTMLElement;
+      const item = target.closest<HTMLElement>("[data-scroller-item]");
+      if (viewport && item && target.matches(":focus-visible")) {
+        revealItem(viewport, item, isRtl);
+      }
+    },
+    [viewport, isRtl],
   );
 
   return (
@@ -92,10 +135,11 @@ export function HorizontalScroller({
       ) : (
         <div
           ref={setViewport}
+          onFocus={onFocus}
           className={cn(
             // `relative` contains absolutely positioned descendants (e.g. sr-only text); without it
             // they escape the row's clipping and make the whole page wider than the screen.
-            "relative scrollbar-none scroll-px-(--row-inset) overflow-x-auto overflow-y-hidden overscroll-x-contain motion-safe:scroll-smooth",
+            "relative scroll-px-(--row-inset) overflow-x-auto overflow-y-hidden overscroll-x-contain motion-safe:scroll-smooth",
             "data-dragging:cursor-grabbing data-dragging:snap-none data-dragging:scroll-auto data-dragging:select-none",
             // Snapping re-snaps whenever virtualized items unmount, which makes the row jump.
             virtualize ? "[overflow-anchor:none]" : "snap-x snap-mandatory",

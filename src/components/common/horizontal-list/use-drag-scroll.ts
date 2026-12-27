@@ -5,18 +5,25 @@ import { useEffect } from "react";
 const DRAG_THRESHOLD_PX = 6;
 const SETTLE_FALLBACK_MS = 600;
 
-/** Distance to scroll so the nearest item lines up with the start edge (the row's snap position). */
+/**
+ * Distance to scroll so the nearest item lines up with the start edge (the row's snap position).
+ * The last items can't reach that edge: for them the row stops at its end.
+ */
 function distanceToNearestItem(viewport: HTMLElement): number {
   const style = getComputedStyle(viewport);
   const padding = parseFloat(style.scrollPaddingInlineStart) || 0;
   const isRtl = style.direction === "rtl";
   const bounds = viewport.getBoundingClientRect();
+  const range = viewport.scrollWidth - viewport.clientWidth;
+  const lowest = (isRtl ? -range : 0) - viewport.scrollLeft;
+  const highest = (isRtl ? 0 : range) - viewport.scrollLeft;
   let nearest = Infinity;
   for (const item of viewport.querySelectorAll("[data-scroller-item]")) {
     const rect = item.getBoundingClientRect();
-    const distance = isRtl
+    const toStartEdge = isRtl
       ? rect.right - (bounds.right - padding)
       : rect.left - (bounds.left + padding);
+    const distance = Math.min(Math.max(toStartEdge, lowest), highest);
     if (Math.abs(distance) < Math.abs(nearest)) nearest = distance;
   }
   return Number.isFinite(nearest) ? nearest : 0;

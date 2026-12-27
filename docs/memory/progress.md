@@ -73,3 +73,4 @@ Status: ✅ done · 🔄 in progress · ⬜ todo
 - ✅ Header switches between a dark and a light bar (both 25%) with matching logo and icons; torch easier to see on hover, sliding shine on touch screens (2026-12-25)
 - ✅ Fixed widths, heights, text sizes and corner radii written in px everywhere (2026-12-25)
 - ✅ Every page except the home page is light (2026-12-25)
+- ✅ Rows run edge to edge with the last card cut off at 80%; no scrollbar anywhere in the app (2026-12-27)

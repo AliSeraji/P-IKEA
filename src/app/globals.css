@@ -189,8 +189,8 @@ html:has([data-light-page]:not([style*="display"])) [data-site-header] {
   --muted-foreground: #5a6164;
 }
 
-/* What lies outside the `LightPage`: the page behind it and the scrollbar. The menus and drawers are
-   children of the body and stay dark. */
+/* What lies outside the `LightPage`: the page behind it. The menus and drawers are children of the
+   body and stay dark. */
 html:has([data-light-page]:not([style*="display"])) {
   color-scheme: light;
   body {
@@ -200,8 +200,13 @@ html:has([data-light-page]:not([style*="display"])) {
 }
 
 @layer base {
+  /* No scrollbar anywhere in the app (owner rule); everything still scrolls. */
   * {
     @apply border-border outline-ring/50;
+    scrollbar-width: none;
+    &::-webkit-scrollbar {
+      display: none;
+    }
   }
   html {
     @apply font-sans;
@@ -213,13 +218,6 @@ html:has([data-light-page]:not([style*="display"])) {
   button:not(:disabled),
   [role="button"]:not(:disabled) {
     cursor: pointer;
-  }
-}
-
-@utility scrollbar-none {
-  scrollbar-width: none;
-  &::-webkit-scrollbar {
-    display: none;
   }
 }
 
