@@ -74,3 +74,4 @@ Status: ✅ done · 🔄 in progress · ⬜ todo
 - ✅ Fixed widths, heights, text sizes and corner radii written in px everywhere (2026-12-25)
 - ✅ Every page except the home page is light (2026-12-25)
 - ✅ Rows run edge to edge with the last card cut off at 80%; no scrollbar anywhere in the app (2026-12-27)
+- ✅ Light background changed from `#f0f2f2` to `#feffff` (2026-12-29)

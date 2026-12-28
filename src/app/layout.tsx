@@ -39,7 +39,7 @@ export const metadata: Metadata = {
 
 // Pages are light; the home page overrides this.
 export const viewport: Viewport = {
-  themeColor: "#f0f2f2",
+  themeColor: "#feffff",
   colorScheme: "light",
 };
 

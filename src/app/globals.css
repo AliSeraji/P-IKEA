@@ -67,7 +67,7 @@
   color-scheme: dark;
 
   --background: #101114;
-  --background-light: #f0f2f2;
+  --background-light: #feffff;
   --foreground: oklch(0.985 0 0);
 
   --surface: oklch(0.27 0.003 250);
@@ -169,13 +169,13 @@ html:has([data-light-page]:not([style*="display"])) [data-site-header] {
   --accent-foreground: #1b1b1b;
   --input: rgb(27 27 27 / 0.22);
   --destructive: #c4271c;
-  --header: rgb(240 242 242 / 0.25);
-  --header-halo: drop-shadow(0 0 2px rgb(240 242 242 / 0.7))
-    drop-shadow(0 0 7px rgb(240 242 242 / 0.7));
+  --header: rgb(254 255 255 / 0.25);
+  --header-halo: drop-shadow(0 0 2px rgb(254 255 255 / 0.7))
+    drop-shadow(0 0 7px rgb(254 255 255 / 0.7));
   --muted: #dfe3e6;
   --muted-foreground: #7c8791;
   --primary: #1b1b1b;
-  --primary-foreground: #f0f2f2;
+  --primary-foreground: #feffff;
   --secondary: #dfe3e6;
   --secondary-foreground: #1b1b1b;
   --border: rgb(27 27 27 / 0.12);

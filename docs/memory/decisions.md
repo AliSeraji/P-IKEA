@@ -153,7 +153,7 @@ Source: Figma `VB67tiRNQf2j5Rn861ytNR`, frame `5:2` (1728 px wide); small card w
 On the dark cards the gap between the photo and the border is a fixed 2 px at every size (Figma had 8 px with light, 3 px without, scaled with the card). The light home cards have no gap: their photo touches the 1 px frame, as in Figma.
 
 ## 2026-12-25 — Header colour follows the area behind it (owner request)
-- Over dark areas (home hero and every all-dark page): `#101114` at 25%, light logo and icons. Over light areas: `#f0f2f2`, also at 25% (owner, later the same day; it was solid first), dark logo and icons. This replaces the 86% bar after scrolling.
+- Over dark areas (home hero and every all-dark page): `#101114` at 25%, light logo and icons. Over light areas: `#f0f2f2` (`#feffff` since 2026-12-29), also at 25% (owner, later the same day; it was solid first), dark logo and icons. This replaces the 86% bar after scrolling.
 - A light section contains `<HeaderLightArea />`; while it is behind the middle of the header, the header gets `data-theme="light"`, which uses the same tokens as `.theme-light`. The attribute is removed when the page is left or hidden (Activity).
 - `public/brand/logo-dark.svg` was made from the Figma logo: HOME `#101114`, SHOP `#4a6f90` (a darker shade of its light blue). The design has no dark logo.
 - `--header-halo` is a shadow in the bar's own colour around the logo and icons (dark on dark areas, light on light ones). It is invisible on a plain background and keeps them readable while photos of the opposite tone pass under the 25% bar.
@@ -174,7 +174,7 @@ On the dark cards the gap between the photo and the border is a fixed 2 px at ev
 - Tailwind treats `w-[176px]` and `w-44` as equal, so the Tailwind CSS extension for VS Code suggests the short name (`suggestCanonicalClasses`). Don't apply that suggestion to widths and heights.
 
 ## 2026-12-25 — Every page except the home page is light (owner request)
-- Background `#f0f2f2`, the same as the light part of the home page: categories, category lists, login, account, 404 and the error page. No pattern, torch or shine there. Future pages (products, search, cart) follow the same rule.
+- Background `#f0f2f2` (`#feffff` since 2026-12-29), the same as the light part of the home page: categories, category lists, login, account, 404 and the error page. No pattern, torch or shine there. Future pages (products, search, cart) follow the same rule.
 - `<LightPage>` (`src/components/layout/light-page.tsx`) wraps the page. CSS `:has()` finds it, so the header has the dark logo from the first paint. React keeps visited pages in the DOM with an inline `display: none`; the selector skips those.
 - Chosen here, not by the owner: white tiles and cards (`--card`), category lists use the light product card of the home rows, small grey text is `#5a6164` (the home page's `#7c8791` has too little contrast for small text), red `#c4271c` for errors, the browser bar colour follows the page (`viewport` in the root layout and `page.tsx`).
 - Menus, the cart popover and the phone bottom bar stay dark, as over the light part of the home page.
@@ -216,3 +216,7 @@ Source: file `VB67tiRNQf2j5Rn861ytNR`, node `2006:51` (400 px card). It replaces
 - At the end of a row the last card is whole and the cut-off card is on the other side. A mouse drag stops there instead of bouncing back to a card that is cut off (`use-drag-scroll.ts`), and a card reached with the keyboard is scrolled fully into view (`revealItem`).
 - The price box sits on the side of the card that is cut off, so on phones that card's price is partly hidden until it is scrolled in.
 - **No scrollbar anywhere** (page, menu, lists): one rule on `*` in `globals.css`. Everything still scrolls by wheel, touch, trackpad and keyboard.
+
+## 2026-12-29 — Light background is `#feffff` (owner request)
+- It was `#f0f2f2`. It applies to the light part of the home page and to every `LightPage`. `--background-light` in `globals.css` is the source; the light header tint and halo, the text on dark buttons (`--primary-foreground`) and `themeColor` in `layout.tsx` repeat the value, so change them together.
+- White cards (`--card`, `#ffffff`) no longer stand out by colour: category tiles are set apart only by their thin outline, and the "no products" box on a category page has no visible edge.
