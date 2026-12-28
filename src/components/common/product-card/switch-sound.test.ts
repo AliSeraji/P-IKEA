@@ -3,8 +3,8 @@ import { describe, expect, it } from "vitest";
 
 const HEADER_BYTES = 44;
 
-describe.each(["on", "off"])("lamp-switch-%s.wav", (name) => {
-  const file = readFileSync(`public/sounds/lamp-switch-${name}.wav`);
+describe.each(["on", "off"])("light-%s.wav", (name) => {
+  const file = readFileSync(`public/sounds/light-${name}.wav`);
   const sampleRate = file.readUInt32LE(24);
   const samples = Array.from(
     { length: (file.length - HEADER_BYTES) / 2 },

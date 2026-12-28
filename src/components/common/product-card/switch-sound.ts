@@ -1,6 +1,6 @@
 /** Recordings of an antique desk lamp's switch (freesound.org 139961, CC0). */
-const ON_URL = "/sounds/lamp-switch-on.wav";
-const OFF_URL = "/sounds/lamp-switch-off.wav";
+const ON_URL = "/sounds/light-on.wav";
+const OFF_URL = "/sounds/light-off.wav";
 const SAMPLE_RATE = 48_000;
 
 type Clicks = { on: AudioBuffer; off: AudioBuffer };
