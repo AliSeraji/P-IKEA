@@ -15,7 +15,8 @@ type ProductCardProps = {
   className?: string;
 };
 
-// Sizes are the px values of the Figma card (`2006:51`) from 292 px wide up; `cqw` units shrink
+// Sizes are the px values of the Figma cards (`2006:51` on dark, `2012:144` on light; the tokens in
+// globals.css hold what differs) from 292 px wide up; `cqw` units shrink
 // them with narrower cards, and the outer `max()` keeps text readable and controls 44 px on phones.
 // The price, stepper and switch share `--tab-w` / `--tab-h`.
 const TAB_SIZE =
@@ -40,7 +41,7 @@ export function ProductCard({
       <Link
         href={productHref(product)}
         className={cn(
-          "relative block aspect-square rounded-[2px] bg-product-frame p-[2px] outline-none focus-visible:ring-2 focus-visible:ring-ring",
+          "relative block aspect-square rounded-(--product-radius) bg-product-frame p-(--product-frame-width) outline-none focus-visible:ring-2 focus-visible:ring-ring",
           // The light switch hangs from this corner.
           hasLight && "rounded-es-none",
         )}
@@ -48,7 +49,8 @@ export function ProductCard({
         <span className="sr-only">{name}</span>
         <span
           className={cn(
-            "relative block size-full overflow-hidden rounded-[inherit]",
+            "relative block size-full overflow-hidden rounded-(--product-photo-radius)",
+            hasLight && "rounded-es-none",
             // White behind a photo that fills the card would show as a hairline around it.
             (!image || image.background === "white") && "bg-white",
           )}
@@ -85,10 +87,11 @@ export function ProductCard({
 
         <span
           className={cn(
-            "absolute end-0 top-0 overflow-hidden rounded-se-[2px] rounded-es-[2px]",
-            // The label's oval is see-through: on light photos it needs no tint to stand out.
-            image?.background === "scene" &&
-              "bg-glass-chip backdrop-blur-[6px]",
+            "absolute end-0 top-0 overflow-hidden rounded-se-(--product-radius) rounded-es-(--product-radius)",
+            // The label's oval is see-through: on plain backdrops it needs no tint to stand out.
+            image?.background === "scene"
+              ? "bg-glass-chip backdrop-blur-[6px]"
+              : "bg-(--label-oval)",
             LABEL_SIZE,
           )}
         >
@@ -101,7 +104,14 @@ export function ProductCard({
           />
         </span>
 
-        <span className="absolute end-[3cqw] bottom-0 flex h-(--tab-h) w-(--tab-w) flex-col items-center justify-center rounded-t-[2px] border-[0.6px] border-glass-border bg-(image:--glass-price) font-price leading-normal text-white backdrop-blur-[7px] @[240px]:end-[min(15px,5.14cqw)]">
+        <span
+          className={cn(
+            "absolute end-[3cqw] bottom-0 flex h-(--tab-h) w-(--tab-w) flex-col items-center justify-center rounded-t-[2px] border-[0.6px] border-glass-border font-price leading-normal text-price-foreground backdrop-blur-[7px] @[240px]:end-[min(var(--product-tab-inset),5.14cqw)]",
+            image?.background === "scene"
+              ? "bg-(image:--glass-price-scene)"
+              : "bg-(image:--glass-price)",
+          )}
+        >
           <span className="text-[max(14px,calc(var(--tab-h)*0.333))]">
             {price.value}
           </span>
@@ -111,7 +121,7 @@ export function ProductCard({
         </span>
       </Link>
 
-      <div className="flex items-start justify-end pe-[3cqw] @[240px]:pe-[min(15px,5.14cqw)]">
+      <div className="flex items-start justify-end pe-[3cqw] @[240px]:pe-[min(var(--product-tab-inset),5.14cqw)]">
         {hasLight && (
           <div className="me-auto">
             <LightSwitch productName={name} />

@@ -18,8 +18,7 @@ import { cn } from "@/lib/utils";
 
 const PRODUCTS_PER_ROW = 8;
 
-// Every row on the page uses this, so all cards have one size. A row runs across the whole screen
-// and shows `--row-cards` whole cards plus 80% of the next one, cut off by the screen's edge, so
+// The popular row, and the category rows below `lg`: a row runs across the whole screen and shows `--row-cards` whole cards plus 80% of the next one, cut off by the screen's edge, so
 // people see that it scrolls. From `lg` up the first card lines up with the header's menu icon, and
 // the gap is the Figma one (56px on its 1728px wide frame). The gap must be at least 1px more than
 // the inset, otherwise a sliver of the previous card shows at the start edge after scrolling.
@@ -29,6 +28,21 @@ const ROW = {
   item: "w-[calc((100cqw-var(--row-inset)-var(--row-cards)*var(--row-gap))/(var(--row-cards)+0.8))]",
   imageSizes:
     "(min-width: 2560px) 12vw, (min-width: 2000px) 15vw, (min-width: 1280px) 18vw, (min-width: 1024px) 23vw, (min-width: 768px) 25vw, (min-width: 640px) 33vw, 53vw",
+};
+
+// Category rows from `lg` up (Figma `2012:51`): whole cards only, between side margins of 196px on the
+// 1728px wide frame. The 4px inset leaves room for focus rings; the margin is that much smaller.
+const LIGHT_ROW = {
+  list: cn(
+    ROW.list,
+    "lg:mx-[calc(11.34%-4px)] lg:w-auto lg:[--row-gap:max(24px,4.17cqw)] lg:[--row-inset:4px] lg:[--row-title-inset:24px]",
+  ),
+  item: cn(
+    ROW.item,
+    "lg:w-[calc((100cqw-2*var(--row-inset)-(var(--row-cards)-1)*var(--row-gap))/var(--row-cards))]",
+  ),
+  imageSizes:
+    "(min-width: 2560px) 11vw, (min-width: 2000px) 14vw, (min-width: 1280px) 17vw, (min-width: 1024px) 24vw, (min-width: 768px) 25vw, (min-width: 640px) 33vw, 53vw",
 };
 
 export const metadata = buildMetadata({
@@ -99,22 +113,29 @@ export default async function HomePage() {
           </h1>
         </div>
 
-        <div className="mt-[clamp(3rem,8.4vw,9rem)] flex flex-col gap-12 lg:gap-20">
+        <div className="mt-[clamp(2rem,5.5vw,6rem)] border-b border-divider">
           {categoryRows
             .filter(({ products }) => products.length > 0)
             .map((category) => (
-              <HorizontalList
+              <div
                 key={category.id}
-                className={cn("cv-auto", ROW.list)}
-                title={category.name}
-                seeAllHref={category.href}
-                items={category.products}
-                getKey={(product) => product.id}
-                renderItem={(product) => (
-                  <ProductCard product={product} sizes={ROW.imageSizes} />
-                )}
-                itemWidth={ROW.item}
-              />
+                className="cv-auto border-t border-divider pt-5 pb-8 lg:pt-[45px] lg:pb-[56px]"
+              >
+                <HorizontalList
+                  className={LIGHT_ROW.list}
+                  title={category.name}
+                  seeAllHref={category.href}
+                  items={category.products}
+                  getKey={(product) => product.id}
+                  renderItem={(product) => (
+                    <ProductCard
+                      product={product}
+                      sizes={LIGHT_ROW.imageSizes}
+                    />
+                  )}
+                  itemWidth={LIGHT_ROW.item}
+                />
+              </div>
             ))}
         </div>
       </div>

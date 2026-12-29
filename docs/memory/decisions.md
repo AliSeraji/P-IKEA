@@ -220,3 +220,12 @@ Source: file `VB67tiRNQf2j5Rn861ytNR`, node `2006:51` (400 px card). It replaces
 ## 2026-12-29 — Light background is `#feffff` (owner request)
 - It was `#f0f2f2`. It applies to the light part of the home page and to every `LightPage`. `--background-light` in `globals.css` is the source; the light header tint and halo, the text on dark buttons (`--primary-foreground`) and `themeColor` in `layout.tsx` repeat the value, so change them together.
 - White cards (`--card`, `#ffffff`) no longer stand out by colour: category tiles are set apart only by their thin outline, and the "no products" box on a category page has no visible edge.
+
+## 2026-12-29 — Light lists from Figma `2012:51` (owner request)
+Source: file `VB67tiRNQf2j5Rn861ytNR`, frame `2012:51`, card `2012:144`. Replaces "one card everywhere" (2026-12-25) and, for the category rows, "edge to edge with a cut-off card" (2026-12-27).
+- **Not full width from 1024 px up:** 196 px side margins at 1728 px (11.34%), whole cards only (3 from 1024 px, 4 from 1280 px, 5 from 2000 px, 6 from 2560 px). The rows still scroll. The owner may ask for full width again after talking to the designer: use `ROW` instead of `LIGHT_ROW` in `src/app/page.tsx`. The dark popular row is unchanged.
+- **Below 1024 px** (chosen here, the design has no phone version) the rows keep running edge to edge with the last card cut off.
+- **Card on light** (home and category pages, tokens in `.theme-light`): 1 px frame, 4 px corners, white oval in the IKEA label, price in `#0e0f10` on grey glass, + button `#0e0f10` at 93% with a white icon, both 12 px from the card's edge.
+- **Over room photos the price glass is nearly solid** in the grey it has over white (`--glass-price-scene`; chosen here): dark text was unreadable on dark photos and with the lamp off.
+- Full-width `#d9d9d9` lines above, between and below the rows (`--divider`).
+- Not taken over from the frame: its `#f6f6f6` background (the owner set `#feffff` the same day) and its solid header.

@@ -75,3 +75,4 @@ Status: ✅ done · 🔄 in progress · ⬜ todo
 - ✅ Every page except the home page is light (2026-12-25)
 - ✅ Rows run edge to edge with the last card cut off at 80%; no scrollbar anywhere in the app (2026-12-27)
 - ✅ Light background changed from `#f0f2f2` to `#feffff` (2026-12-29)
+- ✅ Category rows on the light part of the home page rebuilt from Figma `2012:51`: side margins, whole cards, divider lines, new price tag and + button on light (2026-12-29)
