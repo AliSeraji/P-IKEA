@@ -39,7 +39,7 @@ function Glyph({ path }: { path: string }) {
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      className="size-[calc(var(--tab-h)*0.4)]"
+      className="size-[var(--glyph-size,calc(var(--tab-h)*0.4))]"
     >
       <path d={path} vectorEffect="non-scaling-stroke" />
     </svg>

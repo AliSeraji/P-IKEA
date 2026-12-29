@@ -3,6 +3,7 @@ import {
   MEASUREMENT_UNITS,
   PHOTO_BACKGROUNDS,
   type Availability,
+  type ImageAsset,
   type Product,
 } from "@/types/catalog";
 import type { ProductRepository } from "../types";
@@ -20,12 +21,19 @@ function oneOf<T extends string>(options: readonly T[], value: string): T {
   return match;
 }
 
+function toImage(
+  image: Omit<ImageAsset, "background"> & { background: string },
+): ImageAsset {
+  return { ...image, background: oneOf(PHOTO_BACKGROUNDS, image.background) };
+}
+
 const fixtures: Product[] = products.map((product) => ({
   ...product,
   availability: oneOf(AVAILABILITY, product.availability),
-  images: product.images.map((image) => ({
-    ...image,
-    background: oneOf(PHOTO_BACKGROUNDS, image.background),
+  images: product.images.map(toImage),
+  variants: product.variants.map((variant) => ({
+    ...variant,
+    images: variant.images.map(toImage),
   })),
   dimensions: product.dimensions.map((dimension) => ({
     ...dimension,

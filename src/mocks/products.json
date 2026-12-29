@@ -5748,16 +5748,16 @@
     "id": "prod-furniture-01",
     "slug": "کاناپه-سه‌نفره-خاکستری",
     "name": {
-      "fa": "کاناپه سه‌نفره خاکستری",
-      "en": "Grey three-seat sofa"
+      "fa": "کاناپه سه‌نفره",
+      "en": "Three-seat sofa"
     },
     "productType": {
-      "fa": "کاناپه سه‌نفره خاکستری",
-      "en": "Grey three-seat sofa"
+      "fa": "کاناپه سه‌نفره",
+      "en": "Three-seat sofa"
     },
     "description": {
-      "fa": "کاناپه سه‌نفره خاکستری؛ محصول نمونه برای آزمایش فروشگاه.",
-      "en": "Grey three-seat sofa; sample product for testing the store."
+      "fa": "کاناپه سه‌نفره؛ محصول نمونه برای آزمایش فروشگاه.",
+      "en": "Three-seat sofa; sample product for testing the store."
     },
     "categoryId": "cat-furniture",
     "hasLight": false,
@@ -5765,7 +5765,7 @@
     "images": [
       {
         "url": "/mocks/products/cutout-sofa.webp",
-        "alt": "کاناپه سه‌نفره خاکستری",
+        "alt": "کاناپه سه‌نفره",
         "width": 900,
         "height": 900,
         "background": "white",
@@ -5776,7 +5776,120 @@
       "amount": 48500000,
       "compareAtAmount": null
     },
-    "variants": [],
+    "variants": [
+      {
+        "id": "var-furniture-01-grey",
+        "sku": "SAMPLE-SOFA-GREY",
+        "name": {
+          "fa": "کاناپه سه‌نفره خاکستری",
+          "en": "Grey three-seat sofa"
+        },
+        "color": {
+          "fa": "خاکستری",
+          "en": "Grey"
+        },
+        "size": null,
+        "price": {
+          "amount": 48500000,
+          "compareAtAmount": null
+        },
+        "stock": 12,
+        "images": [
+          {
+            "url": "/mocks/products/cutout-sofa.webp",
+            "alt": "کاناپه سه‌نفره خاکستری",
+            "width": 900,
+            "height": 900,
+            "background": "white",
+            "blurDataUrl": "data:image/webp;base64,UklGRioAAABXRUJQVlA4IB4AAAAwAQCdASoIAAgAA4BaJaQAA3AA/vUdm0zsZpaAAAA="
+          }
+        ]
+      },
+      {
+        "id": "var-furniture-01-blue",
+        "sku": "SAMPLE-SOFA-BLUE",
+        "name": {
+          "fa": "کاناپه سه‌نفره آبی",
+          "en": "Blue three-seat sofa"
+        },
+        "color": {
+          "fa": "آبی",
+          "en": "Blue"
+        },
+        "size": null,
+        "price": {
+          "amount": 50000000,
+          "compareAtAmount": null
+        },
+        "stock": 8,
+        "images": [
+          {
+            "url": "/mocks/products/cutout-sofa-blue.webp",
+            "alt": "کاناپه سه‌نفره آبی",
+            "width": 900,
+            "height": 900,
+            "background": "white",
+            "blurDataUrl": "data:image/webp;base64,UklGRioAAABXRUJQVlA4IB4AAAAwAQCdASoIAAgAA4BaJaQAA3AA/vUdm0zsZpaAAAA="
+          }
+        ]
+      },
+      {
+        "id": "var-furniture-01-green",
+        "sku": "SAMPLE-SOFA-GREEN",
+        "name": {
+          "fa": "کاناپه سه‌نفره سبز",
+          "en": "Green three-seat sofa"
+        },
+        "color": {
+          "fa": "سبز",
+          "en": "Green"
+        },
+        "size": null,
+        "price": {
+          "amount": 50000000,
+          "compareAtAmount": null
+        },
+        "stock": 2,
+        "images": [
+          {
+            "url": "/mocks/products/cutout-sofa-green.webp",
+            "alt": "کاناپه سه‌نفره سبز",
+            "width": 900,
+            "height": 900,
+            "background": "white",
+            "blurDataUrl": "data:image/webp;base64,UklGRioAAABXRUJQVlA4IB4AAAAwAQCdASoIAAgAA4BaJaQAA3AA/vUdm0zsZpaAAAA="
+          }
+        ]
+      },
+      {
+        "id": "var-furniture-01-red",
+        "sku": "SAMPLE-SOFA-RED",
+        "name": {
+          "fa": "کاناپه سه‌نفره قرمز",
+          "en": "Red three-seat sofa"
+        },
+        "color": {
+          "fa": "قرمز",
+          "en": "Red"
+        },
+        "size": null,
+        "price": {
+          "amount": 50000000,
+          "compareAtAmount": null
+        },
+        "stock": 0,
+        "images": [
+          {
+            "url": "/mocks/products/cutout-sofa-red.webp",
+            "alt": "کاناپه سه‌نفره قرمز",
+            "width": 900,
+            "height": 900,
+            "background": "white",
+            "blurDataUrl": "data:image/webp;base64,UklGRioAAABXRUJQVlA4IB4AAAAwAQCdASoIAAgAA4BaJaQAA3AA/vUdm0zsZpaAAAA="
+          }
+        ]
+      }
+    ],
     "dimensions": [],
     "materials": [],
     "care": [],

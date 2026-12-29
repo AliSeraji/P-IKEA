@@ -229,3 +229,11 @@ Source: file `VB67tiRNQf2j5Rn861ytNR`, frame `2012:51`, card `2012:144`. Replace
 - **Over room photos the price glass is nearly solid** in the grey it has over white (`--glass-price-scene`; chosen here): dark text was unreadable on dark photos and with the lamp off.
 - Full-width `#d9d9d9` lines above, between and below the rows (`--divider`).
 - Not taken over from the frame: its `#f6f6f6` background (the owner set `#feffff` the same day) and its solid header.
+
+## 2026-12-29 — Product page from Figma `490:300` (owner request)
+Source: file `WnsdYQtVSwa1JeKX881L6W`, frame `490:300` (1728 px). The connected Figma account has no access to this file, so sizes and colours were measured from the public view at 100%; font sizes and text colours are estimates.
+- **From the design:** 160 px side margins (9.26%), 400 px photo with a 3 px `#d0d0d0` frame and the IKEA label, 40 px gap, 368 px column with name, subtitle, price in full Toman, 72 px colour boxes, 52 px black + button with the stock strip under it, divider 60 px below. The + is `CartStepper`, so it opens into − number +.
+- **The frame is empty below the divider and on the left.** The left stays empty. Below it, chosen here: description and notes, specs in groups that open and close (`<details>`, no JavaScript), and a "محصولات مشابه" row (same category, `LIGHT_ROW`, now in `components/common/product-rows.ts`).
+- **Colour boxes** show `Product.variants`; each colour has its own photos, price, stock and cart line. Products without variants show their photos in the same boxes instead. Only the sample sofa `prod-furniture-01` has variants (drawings recoloured for this).
+- **Also not in the design:** breadcrumbs (brief) in the space above the photo, the lamp switch under the photo of lamps, the phone layout (bars under the photo show which photo is on screen), and the "low stock" and "out of stock" strips.
+- Subtitle = colour and first dimension (`productSubtitle`).

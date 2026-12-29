@@ -50,6 +50,15 @@
   --color-product-frame: var(--product-frame);
   --color-price-foreground: var(--price-foreground);
   --color-divider: var(--divider);
+  --color-swatch: var(--swatch);
+  --color-stock-in: var(--stock-in);
+  --color-stock-in-from: var(--stock-in-from);
+  --color-stock-in-to: var(--stock-in-to);
+  --color-stock-in-dot: var(--stock-in-dot);
+  --color-stock-low: var(--stock-low);
+  --color-stock-low-from: var(--stock-low-from);
+  --color-stock-low-to: var(--stock-low-to);
+  --color-stock-low-dot: var(--stock-low-dot);
   --color-glass-border: var(--glass-border);
   --color-glass-chip: var(--glass-chip);
   --color-glass-button-from: var(--glass-button-from);
@@ -209,6 +218,19 @@ html:has([data-light-page]:not([style*="display"])) [data-site-header] {
 /* Small grey text needs more contrast than the home page's #7c8791 gives (3.3:1; this is 5.6:1). */
 [data-light-page] {
   --muted-foreground: #5a6164;
+}
+
+/* Product page (Figma `490:300`). The low-stock colours are not in the design. */
+[data-light-page] {
+  --swatch: #f0f0f0;
+  --stock-in: #14604f;
+  --stock-in-from: #d4fee3;
+  --stock-in-to: #e7f1f2;
+  --stock-in-dot: #60ef9d;
+  --stock-low: #7a4a00;
+  --stock-low-from: #ffeecb;
+  --stock-low-to: #f4f1ea;
+  --stock-low-dot: #ffb52e;
 }
 
 /* What lies outside the `LightPage`: the page behind it. The menus and drawers are children of the

@@ -53,7 +53,9 @@ Status: ✅ done · 🔄 in progress · ⬜ todo
 - ✅ Login switched off behind `AUTH_ENABLED` for Vercel testing (2026-12-24)
 - ✅ 32 real IKEA products (4 per category) with photos and full specs in the mock data (2026-12-25), ready for the product page; 96 sample products follow them
 - ⬜ Category pages: filters, sorting, infinite scroll + `?page=` (they show the first 24 products for now)
-- ⬜ Product pages (`/products/[slug]` — card links 404 until then), search (`/search` 404s until then), product sitemap entries
+- ✅ Product pages `/products/[slug]` from Figma `490:300` (2026-12-29, awaiting review): photo gallery, colours, add to cart, stock strip, description, specs, similar products, metadata + JSON-LD, sitemap entries
+- ⬜ Product page: photo zoom and favourite (heart) button from the brief (not in the design)
+- ⬜ Search (`/search` 404s until then)
 ## Phase 4 — Cart & checkout ⬜
 ## Phase 5 — User account ⬜
 ## Phase 6 — Admin panel + IKEA importer ⬜

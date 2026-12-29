@@ -62,3 +62,8 @@
 - [ ] Low-stock / out-of-stock badge: not in the design (out of stock only disables the +).
 - [ ] Favorite (heart) button: brief §10.2 wants it on product cards; not in the design.
 - [x] Phone tap targets: solved with a 44 px minimum height (2026-12-24, see decisions.md).
+
+## Product page (Figma `490:300`, 2026-12-29)
+- [ ] The design is empty below the first section: confirm the description, specs and similar products added there.
+- [ ] Give the connected Figma account access to file `WnsdYQtVSwa1JeKX881L6W`, so exact font sizes and colours can be read.
+- [ ] Photo zoom and the favourite (heart) button are in the brief but not in the design: where should they go?
