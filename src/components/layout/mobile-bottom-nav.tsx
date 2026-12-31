@@ -11,6 +11,7 @@ import {
   UserRound,
   type LucideIcon,
 } from "lucide-react";
+import { CART_LABEL, CART_PATH } from "@/features/cart/cart";
 import { FAVORITES_PATH } from "@/features/favorites/favorites";
 import { cn } from "@/lib/utils";
 import { useAppStore } from "@/store";
@@ -49,10 +50,10 @@ const NAV_ITEMS: NavItem[] = [
     match: (p) => p.startsWith(FAVORITES_PATH),
   },
   {
-    href: "/cart",
-    label: "سبد خرید",
+    href: CART_PATH,
+    label: CART_LABEL,
     icon: ShoppingBag,
-    match: (p) => p.startsWith("/cart"),
+    match: (p) => p.startsWith(CART_PATH),
   },
   {
     href: "/account",
@@ -80,7 +81,7 @@ export function MobileBottomNavView({
   const leftOut = authEnabled ? FAVORITES_PATH : "/account";
   const items = NAV_ITEMS.filter(({ href }) => href !== leftOut);
   const counts: Partial<Record<string, number>> = {
-    "/cart": useCartCount(),
+    [CART_PATH]: useCartCount(),
     [FAVORITES_PATH]: useFavoritesCount(),
   };
   const isLoggedIn = useAppStore((state) => state.user !== null);

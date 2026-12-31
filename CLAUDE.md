@@ -54,6 +54,7 @@ src/
   store/               zustand root store + slices
   lib/                 config (public), env (server), format, seo/, data/ (cached reads), repositories/, catalog/, cart/
   lib/auth/            phone, OTP, PIN rules/hash, rate limiter, signed tokens, session, DAL, service, sms/
+  lib/checkout/        address and shipping rules, placing orders, payment/ (gateways)
   lib/db/              Drizzle schema, client, migrator
   features/auth/       server actions + /auth flow components
 drizzle/               generated SQL migrations (commit them)
@@ -98,7 +99,12 @@ docs/
 - Product page: `/products/[slug]`, built from `src/features/catalog/components/`. The content is at most 1232 px wide, on the same edges as the category pages; the photo is 460 px (owner: never size it to the window, no magnifier). `ProductOverview` is the client part (gallery, colours, heart, cart, `BuyBar` below `lg`); `PurchaseFacts` and `ProductHighlights` (passed in as props) and `ProductDetails` are server-only. Colours come from `product.variants`. Shared row widths are in `components/common/product-rows.ts`.
 - Lists with filters: `<CategoryListing>` on category pages, `<ProductListing>` on `/search` (`src/features/catalog/components/listing/`). Choices live only in the URL: read and write them with `parseListState` / `listHref`. Colour, material and size groups are in `src/lib/catalog/facets.ts`; a new colour or material name may need adding there. Search matching is in `src/lib/catalog/search.ts`.
 - A controlled menu, popover or sheet inside a page closes on leaving it with `useCloseOnHide(setOpen)`.
-- Drawers that open and close in a page use `<Disclosure title defaultOpen?>` (animated, content always in the HTML). The heart is `<FavoriteButton productId productName onRemove? />`; the saved products are at `/favorites` (`src/features/favorites/`), which guests can open. Lists that the browser loads itself get `CardProduct`s from `GET /api/products?ids=`. A short message with one action (undo) is `<Snackbar />` inside an always-present `role="status"`.
+- Drawers that open and close in a page use `<Disclosure title defaultOpen?>` (animated, content always in the HTML). The heart is `<FavoriteButton productId productName onRemove? />`; the saved products are at `/favorites` (`src/features/favorites/`), which guests can open. Lists that only the browser knows load their products by id with `useProducts` (`src/hooks/`): `CardProduct`s from `GET /api/products?ids=`, `CartProduct`s from `GET /api/cart/products?ids=`. A short message with one action (undo) is `<Snackbar />` inside an always-present `role="status"`.
+- Cart: `/cart` and the header's pop-up both read `useCart()` (`src/features/cart/`). The browser stores only product, variant and number; names, prices and limits are joined in `src/lib/cart/items.ts`. How many one order may have is `orderLimit()` everywhere. A logged-in visitor's cart lives on the server: the store changes at once and `cart-sync.ts` sends the changed lines; call `flushCart()` before the server must read the cart. Ask `selectIsCartReady` before calling a cart empty.
+- Checkout (`src/features/checkout/`, `src/lib/checkout/`): address → shipping and payment → result. It needs login, so it is closed while `AUTH_ENABLED` is off. `placeOrder` calculates everything again on the server and only compares the total that the customer saw. Orders keep copies of names, prices, address and shipping. A payment gateway is one file that implements `PaymentProvider` (`lib/checkout/payment/`); `mock` is a test page that moves no money, and every page says so.
+- Shipping methods and prices are data, set by the admin at `/admin/shipping`; never put a price in code. The rules are in `lib/checkout/shipping.ts`.
+- Admin: wrap a page in `<AdminPage>` and list it in `ADMIN_SECTIONS`; the page calls `requireAdmin`, and every action goes through `asAdmin`.
+- Forms: `TextField`, `SelectField`, `AmountInput` (Toman), `ChoiceCard`, `SubmitButton`, `FormAlert` in `components/common/`, with `useActionRequest` for the server action.
 - Every product photo needs the right `background`: `white` keeps a 12 px margin inside the card's frame (4% on the product page), `studio` (plain light backdrop) and `scene` fill it. Card prices use `font-price` (Daal once its files are supplied, Vazirmatn until then), without a text shadow.
 - Mock products with a `source` are real IKEA UAE products (4 per category, first in `src/mocks/products.json`); the rest are samples. `dimensions` are number + unit: format them with Persian digits. Prices in Toman are placeholders until the owner gives the AED rate and markup.
 - Figma designs: file `VB67tiRNQf2j5Rn861ytNR` (home page, frame `5:2`) and `G6EMaPf6OBPGrR2EUwAl0B` (card and stepper). The connected Figma account allows only ~6 MCP calls a month: one `get_design_context` per component, and download assets right away (links expire after 7 days).
@@ -140,7 +146,10 @@ docs/
 
 ### Auth
 - `AUTH_ENABLED` (default `false`) is the master switch; the owner turned login off while testing on Vercel. Off: everyone is a guest, account/login links are hidden, `/auth` shows a notice, the server actions refuse, and nothing opens the database. Don't delete the auth code. The flag is read into prerendered pages: rebuild/redeploy after changing it.
-- Auth code that touches the database is loaded with `await import()` behind the flag (`dal.ts`, `features/auth/actions.ts`, `instrumentation.ts`). Auth repositories live in `src/lib/repositories/auth.ts`; never import that file (or `lib/db`) from catalog or layout code.
+- `DEMO_MODE` shows the shop before it opens (Vercel, for the owner's designer): login on, the code on screen instead of an SMS (in development also in the terminal), sample shipping methods, no search engines. Anyone can log in with any number, so the app refuses it together with real SMS or a real gateway. **When the gateway or the domain arrives, do the list "Going live" in `docs/memory/open-questions.md`.**
+- The tables are created by `prepareDatabase()` in `lib/db/client.ts`: at server start on this computer (in development also when the database is first opened, so no restart is needed after switching login on), and on Vercel by `scripts/prepare-db.mjs` before the build (never at start: several servers start at once and collide).
+- Several writes that belong together go into one `db.batch([...])`. **Never `db.transaction()`**: two of them at once freeze the server for seconds and then fail (libSQL). `sqlite/shop.test.ts` runs the repositories against a real in-memory database.
+- Auth code that touches the database is loaded with `await import()` behind the flag (`dal.ts`, `features/auth/actions.ts`, `instrumentation.ts`). Auth repositories live in `src/lib/repositories/auth.ts`, those of cart, addresses, shipping and orders in `shop.ts`; never import these files (or `lib/db`) from catalog or layout code.
 - Read the user with `getCurrentUser()`; guard pages/actions with `requireUser(returnTo)` / `requireAdmin(returnTo)` from `src/lib/auth/dal.ts`. `proxy.ts` is only an optimistic gate — **every** protected page, action and route handler re-checks on the server.
 - Session reads must sit inside `<Suspense>` (they read cookies). Users only ever see their own data: filter every query by the session user id.
 - Auth error messages stay generic (never reveal whether a number is registered).
@@ -163,7 +172,9 @@ See `.env.example`. Copy it to `.env.local`.
 | `IPPANEL_PATTERN_CODE` | server | `efa0jtbqficph9i` — do not change. Its OTP placeholder is `%user_code%` (`IPPANEL_OTP_PARAM`; owner override of the brief) |
 | `SESSION_SECRET` | server, secret | ≥ 32 chars; signs sessions and keys OTP hashes (required for auth) |
 | `ADMIN_PHONE_NUMBERS` | server | Comma-separated E.164 numbers bootstrapped as admins |
-| `DATABASE_URL` | server | libSQL URL, default `file:./data/dev.db` |
+| `DEMO_MODE` | server | `true` / `false` (default). Turns login on without SMS, for showing the shop; see Auth |
+| `DATABASE_URL`, `DATABASE_AUTH_TOKEN` | server, secret | libSQL URL, default `file:./data/dev.db`; online with a token on Vercel. `TURSO_DATABASE_URL` / `TURSO_AUTH_TOKEN` (filled in by Vercel's Turso integration) work too |
+| `PAYMENT_PROVIDER` | server | `mock` (default, test payments). The real gateway is not chosen yet |
 | `TRANSLATOR_PROVIDER`, `TRANSLATOR_API_KEY` | server | Importer translation (Phase 6) |
 
 ## Definition of done (every phase)

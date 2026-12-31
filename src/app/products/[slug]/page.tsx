@@ -94,6 +94,7 @@ export default async function ProductPage({
               variants: product.variants,
               availability: product.availability,
               stock: product.stock,
+              maxPerOrder: product.maxPerOrder,
               hasLight: product.hasLight,
             }}
             facts={<PurchaseFacts product={product} />}

@@ -3,6 +3,7 @@
 import { type ReactNode, useId, useState } from "react";
 import { FavoriteButton } from "@/components/common/favorite-button";
 import { CartStepper } from "@/components/common/product-card/cart-stepper";
+import { orderLimit } from "@/lib/catalog/product";
 import { variantAvailability } from "@/lib/catalog/specs";
 import { formatNumber } from "@/lib/format";
 import { cn } from "@/lib/utils";
@@ -23,6 +24,7 @@ type ProductOverviewProps = {
     | "variants"
     | "availability"
     | "stock"
+    | "maxPerOrder"
     | "hasLight"
   >;
   /** Below the button, inside the purchase box. */
@@ -72,7 +74,7 @@ export function ProductOverview({
     variantId,
     productName: name,
     disabled: isSoldOut,
-    max: stock,
+    max: orderLimit({ stock, maxPerOrder: product.maxPerOrder }),
     className: "rounded-[2px] border-0",
   };
 

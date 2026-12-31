@@ -19,7 +19,7 @@
     "lottie:wasm": "node scripts/copy-lottie-wasm.mjs",
     "postinstall": "node scripts/copy-lottie-wasm.mjs",
     "predev": "node scripts/copy-lottie-wasm.mjs",
-    "prebuild": "node scripts/copy-lottie-wasm.mjs"
+    "prebuild": "node scripts/copy-lottie-wasm.mjs && node scripts/prepare-db.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.15",

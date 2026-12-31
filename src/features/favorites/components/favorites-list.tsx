@@ -13,13 +13,15 @@ import {
   ProductGridSkeleton,
 } from "@/components/common/product-grid";
 import { Snackbar } from "@/components/common/snackbar";
+import { LoadFailed } from "@/components/common/load-failed";
 import { Button } from "@/components/ui/button";
+import { useProducts } from "@/hooks/use-products";
 import type { CardProduct } from "@/lib/catalog/product";
+import { PRODUCTS_ENDPOINT } from "@/lib/catalog/products-api";
 import { formatNumber } from "@/lib/format";
 import { useAppStore } from "@/store";
 import { selectWishlist } from "@/store/selectors";
 import { FAVORITES_PART_SIZE } from "../favorites";
-import { useProducts } from "../use-products";
 
 const SKELETON_COUNT = 4;
 
@@ -46,9 +48,11 @@ export function FavoritesList({ emptyContent }: { emptyContent: ReactNode }) {
   useLayoutEffect(() => forgetRemoved, [forgetRemoved]);
 
   const newestFirst = [...wishlist].reverse();
-  const { products, goneIds, isLoading, hasFailed, retry } = useProducts(
-    newestFirst.slice(0, shownCount),
-  );
+  const { products, goneIds, isLoading, hasFailed, retry } =
+    useProducts<CardProduct>(
+      PRODUCTS_ENDPOINT,
+      newestFirst.slice(0, shownCount),
+    );
   const hiddenCount = Math.max(0, wishlist.length - shownCount);
 
   /** The heart that was pressed is gone, so the keyboard continues at the one in its place. */
@@ -119,14 +123,7 @@ export function FavoritesList({ emptyContent }: { emptyContent: ReactNode }) {
           />
         )}
         {hasFailed ? (
-          <div className="flex flex-col items-center gap-[16px] py-[32px] text-center">
-            <p className="text-[16px]/[28px]">
-              کالاها بارگذاری نشدند. اتصال اینترنت را بررسی کنید.
-            </p>
-            <Button onClick={retry} className="h-[44px] px-[20px]">
-              تلاش دوباره
-            </Button>
-          </div>
+          <LoadFailed onRetry={retry} />
         ) : (
           (hiddenCount > 0 || isLoading) && (
             <Button

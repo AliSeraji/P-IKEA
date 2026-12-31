@@ -1,8 +1,10 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { Loader } from "@/components/common/loader";
+import { OrderStatusBadge } from "@/components/common/order-status-badge";
 import { LightPage } from "@/components/layout/light-page";
 import { Button } from "@/components/ui/button";
+import { ADMIN_LABEL, ADMIN_PATH } from "@/features/admin/admin";
 import { LogoutButton } from "@/features/auth/components/logout-button";
 import {
   FAVORITES_LABEL,
@@ -10,7 +12,8 @@ import {
 } from "@/features/favorites/favorites";
 import { requireUser } from "@/lib/auth/dal";
 import { toNationalPhone } from "@/lib/auth/phone";
-import { toPersianDigits } from "@/lib/format";
+import { orderPath } from "@/lib/checkout/order-status";
+import { formatDate, formatToman, toPersianDigits } from "@/lib/format";
 import { buildMetadata, titles } from "@/lib/seo/metadata";
 
 export const metadata = buildMetadata({
@@ -19,6 +22,44 @@ export const metadata = buildMetadata({
   path: "/account",
   noindex: true,
 });
+
+const LATEST_ORDERS = 3;
+
+async function LatestOrders({ userId }: { userId: string }) {
+  const { orderRepository } = await import("@/lib/repositories/shop");
+  const orders = await orderRepository.list(userId, LATEST_ORDERS);
+
+  return (
+    <section className="flex flex-col gap-3">
+      <h2 className="text-[18px]/[28px] font-bold">آخرین سفارش‌ها</h2>
+      {orders.length === 0 ? (
+        <p className="text-[14px]/[24px] text-muted-foreground">
+          هنوز سفارشی ثبت نکرده‌اید.
+        </p>
+      ) : (
+        <ul className="divide-y divide-divider border-y border-divider">
+          {orders.map((order) => (
+            <li key={order.id}>
+              <Link
+                href={orderPath(order)}
+                className="flex flex-wrap items-center justify-between gap-x-[16px] gap-y-[4px] py-[14px] text-[14px]/[24px] transition-colors outline-none hover:bg-swatch focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                <span className="font-bold">
+                  سفارش {toPersianDigits(order.number)}
+                </span>
+                <span className="text-muted-foreground">
+                  {formatDate(order.createdAt)}
+                </span>
+                <span className="font-price">{formatToman(order.total)}</span>
+                <OrderStatusBadge status={order.status} />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  );
+}
 
 async function AccountOverview() {
   const user = await requireUser("/account");
@@ -57,14 +98,22 @@ async function AccountOverview() {
         ) : null}
       </dl>
 
+      <LatestOrders userId={user.id} />
+
       <p className="text-[14px]/[20px] text-muted-foreground">
-        سفارش‌ها، آدرس‌ها و تغییر رمز در مراحل بعدی به این بخش اضافه می‌شوند.
+        فهرست کامل سفارش‌ها، آدرس‌ها و تغییر رمز در مراحل بعدی به این بخش اضافه
+        می‌شوند.
       </p>
 
       <div className="flex flex-wrap gap-[12px]">
         <Button asChild variant="secondary" size="lg">
           <Link href={FAVORITES_PATH}>{FAVORITES_LABEL}</Link>
         </Button>
+        {user.role === "admin" && (
+          <Button asChild variant="secondary" size="lg">
+            <Link href={ADMIN_PATH}>{ADMIN_LABEL}</Link>
+          </Button>
+        )}
         <LogoutButton />
       </div>
     </div>

@@ -10,6 +10,7 @@ import { toNavCategories } from "@/components/layout/nav-types";
 import { SiteHeader } from "@/components/layout/site-header";
 import { TorchBackground } from "@/components/layout/torch-background";
 import { SessionBridge } from "@/features/auth/components/session-bridge";
+import { SessionUserSync } from "@/features/auth/components/session-user-sync";
 import { SITE_CONFIG } from "@/lib/config";
 import { getCategories } from "@/lib/data/categories";
 import { env } from "@/lib/env";
@@ -61,10 +62,12 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <DirectionProvider dir="rtl">
           <TorchBackground />
           <StoreHydrator />
-          {authEnabled && (
+          {authEnabled ? (
             <Suspense fallback={null}>
               <SessionBridge />
             </Suspense>
+          ) : (
+            <SessionUserSync user={null} />
           )}
           <a
             href="#main"

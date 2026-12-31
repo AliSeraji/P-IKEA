@@ -16,9 +16,9 @@ import { createPinSchema } from "@/lib/auth/schemas";
 import { completePinSetupAction } from "../actions";
 import type { AuthStepProps } from "../types";
 import { DigitCodeInput } from "./digit-code-input";
-import { FormAlert } from "./form-alert";
-import { SubmitButton } from "./submit-button";
-import { useAuthRequest } from "./use-auth-request";
+import { FormAlert } from "@/components/common/form-alert";
+import { SubmitButton } from "@/components/common/submit-button";
+import { useActionRequest } from "@/hooks/use-action-request";
 
 type CreatePinForm = z.input<typeof createPinSchema>;
 
@@ -43,7 +43,7 @@ export function CreatePinStep({
   onSignedIn,
 }: AuthStepProps<"create_pin">) {
   const ids = { pin: useId(), confirm: useId(), first: useId(), last: useId() };
-  const { pending, error, run } = useAuthRequest();
+  const { pending, error, run } = useActionRequest();
   const askName = step.purpose === "signup";
 
   const form = useForm<

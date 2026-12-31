@@ -11,10 +11,12 @@ type CartStepperProps = {
   variantId: string | null;
   productName: string;
   disabled?: boolean;
-  /** The stock: the plus stops there. */
+  /** The plus stops there. */
   max?: number;
   /** Words for a wide button. The plus then stays in a square at the start edge. */
   label?: string;
+  /** Called when the last one is taken out with the minus. */
+  onRemove?: () => void;
   className?: string;
 };
 
@@ -33,7 +35,7 @@ const SIDE = cn(
 // `after` is the tap area, which reaches under the number once open; press and focus effects
 // belong on `before`, the visible square. Closed, the whole tab is the button.
 const OPEN_FEEDBACK =
-  "active:before:bg-white/20 focus-visible:before:ring-2 focus-visible:before:ring-ring";
+  "active:before:bg-current/20 focus-visible:before:ring-2 focus-visible:before:ring-ring";
 const CLOSED_FEEDBACK =
   "active:after:bg-white/10 focus-visible:after:ring-2 focus-visible:after:ring-ring";
 
@@ -59,6 +61,7 @@ export function CartStepper({
   disabled = false,
   max = Infinity,
   label,
+  onRemove,
   className,
 }: CartStepperProps) {
   const quantity = useAppStore((state) =>
@@ -83,6 +86,7 @@ export function CartStepper({
     if (quantity === 1) plusRef.current?.focus({ preventScroll: true });
     setCartQuantity({ productId, variantId }, quantity - 1);
     setLastStep("down");
+    if (quantity === 1) onRemove?.();
   };
 
   let status = "";

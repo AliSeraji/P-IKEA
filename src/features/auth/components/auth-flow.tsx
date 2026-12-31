@@ -3,6 +3,7 @@
 import { useLayoutEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Loader } from "@/components/common/loader";
+import { loadUserCart } from "@/features/cart/cart-sync";
 import { useAppStore } from "@/store";
 import type { SessionUser } from "@/types/user";
 import type { AuthStep } from "../types";
@@ -33,9 +34,11 @@ export function AuthFlow({ redirectTo }: { redirectTo: string }) {
     [],
   );
 
-  const onSignedIn = (user: SessionUser) => {
+  const onSignedIn = async (user: SessionUser) => {
     setUser(user);
     setRedirecting(true);
+    // The next page may be the checkout, which reads the cart on the server.
+    await loadUserCart();
     router.replace(redirectTo);
     router.refresh();
   };

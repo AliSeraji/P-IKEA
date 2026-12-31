@@ -5,7 +5,18 @@ import { consoleSmsProvider } from "./console-provider";
 import { createIppanelSmsProvider } from "./ippanel-provider";
 import type { SmsProvider } from "./types";
 
+/** For the online demo: sends nothing and logs nothing, because the page shows the code itself. */
+const demoSmsProvider: SmsProvider = {
+  name: "demo",
+  sendOtp: async () => ({ ok: true }),
+};
+
 function createSmsProvider(): SmsProvider {
+  if (env.DEMO_MODE) {
+    return env.NODE_ENV === "development"
+      ? consoleSmsProvider
+      : demoSmsProvider;
+  }
   if (
     env.SMS_PROVIDER === "ippanel" &&
     env.IPPANEL_API_KEY &&

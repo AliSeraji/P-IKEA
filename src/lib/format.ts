@@ -24,6 +24,16 @@ export function formatToman(amount: number): string {
   return `${formatNumber(amount)} تومان`;
 }
 
+const dateFormatter = new Intl.DateTimeFormat("fa-IR-u-ca-persian", {
+  dateStyle: "long",
+  timeZone: "Asia/Tehran",
+});
+
+/** "۱۰ دی ۱۴۰۵" */
+export function formatDate(timestamp: number): string {
+  return dateFormatter.format(timestamp);
+}
+
 const thousandsFormatter = new Intl.NumberFormat("fa-IR", {
   maximumFractionDigits: 3,
 });
@@ -36,5 +46,8 @@ export function formatTomanParts(amount: number): {
   if (Math.abs(amount) < 1000) {
     return { value: formatNumber(amount), unit: "تومان" };
   }
-  return { value: thousandsFormatter.format(amount / 1000), unit: "هزار تومان" };
+  return {
+    value: thousandsFormatter.format(amount / 1000),
+    unit: "هزار تومان",
+  };
 }

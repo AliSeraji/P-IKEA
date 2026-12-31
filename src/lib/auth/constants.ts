@@ -44,6 +44,7 @@ export const RATE_LIMITS = {
   otpVerifyIp: { name: "otp-verify:ip", limit: 60, windowMs: 15 * MINUTE },
   pinFailuresPhone: { name: "pin-fail:phone", limit: 5, windowMs: 30 * MINUTE },
   pinLoginIp: { name: "pin-login:ip", limit: 30, windowMs: 15 * MINUTE },
+  orderUser: { name: "order:user", limit: 10, windowMs: 15 * MINUTE },
 } as const satisfies Record<string, RateLimitRule>;
 
 export const RATE_LIMIT_RETENTION_MS = DAY;

@@ -36,13 +36,26 @@
 - [ ] Pattern text: `efa0jtbqficph9i` is a **shared** IPPanel pattern whose text advertises "ثبت شماره کاپنل / kpanel.ir/ktag", not the store. Consider creating our own OTP pattern with the store name (and later an `@domain #code` line for Android autofill), then update `IPPANEL_PATTERN_CODE` / `IPPANEL_OTP_PARAM`.
 - [ ] Phone numbers to bootstrap as admins (`ADMIN_PHONE_NUMBERS` in `.env.local`).
 - [x] Rate limits — owner chose stricter (2026-12-18): send 1/min + 3/hour per number, 30/hour per IP; PIN lock 30 min after 5 failures (`src/lib/auth/constants.ts`).
-- [ ] Hosted database for when login is switched back on: Vercel can't keep the SQLite file (e.g. Turso, which speaks libSQL).
+- [ ] Hosted database: Turso through Vercel's Storage page; the owner creates it (2026-12-31). The code is ready, but not tried against a real online database yet.
 - [ ] Hosting: production must sit behind a reverse proxy that sets `X-Forwarded-For` (used for per-IP rate limits).
+
+## Going live (do this when the payment gateway or the domain arrives; the owner asked to be reminded, 2026-12-31)
+The Vercel link runs in `DEMO_MODE` for the owner's designer. Anyone can log in with any number there and "pay" for free.
+- [ ] **Gateway:** write its `PaymentProvider` (`src/lib/checkout/payment/`), add its name to `PAYMENT_PROVIDER` in `env.ts`, set it on Vercel. Test a refused, a paid and a repeated answer.
+- [ ] **Demo off:** `DEMO_MODE=false`, `AUTH_ENABLED=true` on Vercel (the app refuses demo mode with a real gateway or real SMS). This also lets Google in again (`robots.ts`).
+- [ ] **Login codes by SMS:** `SMS_PROVIDER=ippanel` with key and sender, and an own OTP pattern (see SMS / auth).
+- [ ] **A new, empty database**, or delete the test users, orders and sample shipping methods; a new `SESSION_SECRET`; the shop's real number in `ADMIN_PHONE_NUMBERS`.
+- [ ] **Real shipping methods** in `/admin/shipping`; the sample ones have "(نمونه)" in their name.
+- [ ] **Domain:** `NEXT_PUBLIC_SITE_URL`, then Google Search Console. Gateways need the final domain for their callback.
+- [ ] **Prices:** dirham-to-toman rate and markup ("we will discuss later", owner 2026-12-31).
+- [ ] **Before the first real order:** stock goes down with orders, the admin has an order list (Phase 6), the IKEA photos are cleared or replaced.
 
 ## Backend & data
 - [ ] External backend: when, and its API contract (repositories will be swapped).
-- [ ] Payment gateway choice (Zarinpal, IDPay, bank gateway…).
-- [ ] Shipping cost rules.
+- [ ] Payment gateway: the owner's customer hasn't applied for one yet (2026-12-31), so checkout uses a test payment. **Don't open the site to real customers with it: everyone can "pay" for free.** Send the gateway's name and documents when there is one.
+- [ ] Until then, should customers be able to pay on delivery (card reader or cash)?
+- [x] Shipping cost rules: the admin sets them at `/admin/shipping` (owner, 2026-12-31). No methods are filled in: the shop's own areas and prices are needed.
+- [ ] When does an unpaid order expire, and until when can a customer cancel?
 - [ ] Translator provider for the importer (and API key).
 - [ ] AED → Toman exchange rate and markup policy. The 32 IKEA products use a **sample** rate (1 AED = 40,000 Toman, no markup); send the real numbers and the prices are recomputed.
 - [ ] Colours and sizes: which of the 32 products should offer choices? Each one is a separate IKEA article to fetch.
@@ -67,6 +80,10 @@
 - [ ] The look has no Figma design (made in the current style, owner's choice): designer to confirm or send one.
 - [ ] The 96 sample products have no colour, material or size, so these filters leave them out. Real products need this data.
 - [ ] Sorting by popularity (brief §10.3) needs sales or view numbers, which don't exist yet.
+
+## Cart (2026-12-31)
+- [ ] The cart page and the pop-up have no Figma design (made in the current style): designer to confirm or send one.
+- [ ] Is there a maximum number per order for some products? The field `maxPerOrder` works, but is empty for all products, so only the stock limits it.
 
 ## Product page (Figma `490:300`, 2026-12-29)
 - [ ] The page was redesigned on 2026-12-31 (see decisions.md): owner and designer to confirm the layout, or send the new design.

@@ -277,3 +277,47 @@ One short text per category (150 to 205 characters) under the title, naming the 
 - **Cause:** the VS Code extension Auto Import (`nucllear.vscode-extension-auto-import`) opens every changed `.js` file in the project, also the ones Next generates. Windows refuses to replace an open file, so Next logs `EPERM … rename` and Turbopack stops with `failed to write to … Access is denied. (os error 5)`; the page then stays on a 500 until the dev server restarts.
 - **Fix:** `.vscode/settings.json` turns off file watching for the generated folders in `.next` (not `.next/**/types`, TypeScript needs those) and limits the extension to `src/`. Keep both when editing that file.
 - **If it returns:** the details are in `%LOCALAPPDATA%\Temp\next-panic-*.log` and `.next/dev/logs/next-development.log`. Look for a program that has files in `.next` open (editor extension, antivirus, sync tool) before changing code.
+
+## 2026-12-31 — Cart page (owner approved the work; no Figma design)
+- **The browser stores only product, variant and number.** Everything else comes from `GET /api/cart/products?ids=`, so the cart always shows today's prices and stock. They are loaded again each time the page or the pop-up is shown (`useProducts`, now shared with the favourites); the known ones stay visible meanwhile. The server must still check prices and stock at checkout.
+- **Nothing in the cart changes by itself.** Sold out: stays in the list, isn't counted in the total. More than the stock: a notice with a button that sets the highest possible number. No longer in the shop: a line above the list, removed when the visitor asks.
+- **Removing** (button, or minus at 1) is instant with an undo for 8 seconds in the old place, like the favourites. Newest first, on the page and in the pop-up.
+- **The stepper is the cards' `CartStepper`** in a light, outlined look, so the black "continue" button is the only heavy element.
+- **"ادامه فرآیند خرید" is disabled** with the line "ثبت سفارش آنلاین هنوز فعال نیست.", because checkout doesn't exist. Shipping says "در مرحله بعد محاسبه می‌شود", and the total says that it is without shipping.
+- **The pop-up stays dark** (owner rule), shows three products and "و n کالای دیگر", and is only in the header from `md` up; phones have the bottom bar.
+- **`orderLimit()`** (stock and `maxPerOrder`) replaces the plain stock on the cards and the product page too, so they never allow more than the cart does.
+
+## 2026-12-31 — Switch sound tests follow the owner's recordings
+The files in `public/sounds/` were replaced by the owner in `86f54d4`: stereo, 48 kHz, 0.18 to 0.21 s, 35 and 39 kB, peak 0.52 to 0.57 of full scale, click at about 22 ms. The tests check what matters for any recording: short, small, a click within 30 ms at a modest volume, silence at the end.
+
+## 2026-12-31 — Checkout with a test payment (owner request; no Figma design)
+- **The owner doesn't want to wait for a gateway**: `PaymentProvider` has one implementation, `mock`. It takes the same way as a real one (leave the site, come back to the callback, ask the provider), so only that file changes later. Its result is a signed link, tracking codes start with `TEST-`, and the payment, result and test pages say that no money moves.
+- **Login is required** (brief), so checkout follows `AUTH_ENABLED`. With login off nothing changed for visitors, and no database is opened.
+- **The server decides**: it reads the cart, prices, stock, address and shipping again. When its total differs from what the customer saw, nothing is ordered and the page shows the new numbers.
+- **The cart is emptied by the payment, not by the order.** After a refused payment the order waits as `pending_payment` and can be paid again while its prices and stock still hold. Sold out products stay in the cart.
+- **A repeated or forged answer changes nothing**: the payment, the order and the cart change in one batch, and only from "started". The callback is outside `/checkout`, so a payment also arrives when the login has ended meanwhile.
+- **Order numbers** start at 1001. Addresses of pages use a random id, and someone else's order is a 404.
+
+## 2026-12-31 — Shipping is set by the admin (owner request)
+- A **shipping method** has a name, a note (delivery time), an area (cities, provinces or all Iran), a price or "پس‌کرایه" (the customer pays the carrier; common for furniture to other cities), "free from" and on/off. The customer sees those that fit the address, cheapest first, and picks one.
+- City names are compared in one spelling (ي/ی, spaces, "شهر شیراز"), because customers type them.
+- **There are no default methods**, so no made-up prices. Without an active one nobody can order; the admin page says so.
+- Not built: price by weight (only the 32 real products have weights).
+- This is the first admin page (Phase 6 comes later); only `ADMIN_PHONE_NUMBERS` become admins.
+
+## 2026-12-31 — Cart of an account
+- The browser sends only the **changed lines** with their new number, so two browsers with one account don't overwrite each other. While the account's cart is loading, changes go to the guest cart, which is then added.
+- Adding a guest cart never loses anything: quantities are added up to the stock, and a sold out product stays as one piece.
+- **`db.batch` instead of `db.transaction`**: a test showed that two transactions at once block the whole server until they time out, because the local libSQL driver waits synchronously.
+- Favourites stay in the browser after login too, until Phase 5 gives the account its own list. Before, they disappeared after logging in.
+
+## 2026-12-31 — Demo mode on Vercel for the designer (owner request)
+The owner's designer must see and try everything, also a purchase, through the Vercel link, before there is a gateway, SMS or a domain.
+- **`DEMO_MODE` turns login on and shows the code on the page.** Printing it in the server log doesn't help a designer, and real SMS costs money and uses a pattern with another company's text. It is safe only because nothing there is real: the login and address pages say so, and the settings are refused (the build stops) together with real SMS or a real gateway, so it can't stay on by accident.
+- **Sample shipping methods** are added to an empty shop, marked "(نمونه)". Outside the demo there are still none.
+- **Search engines are kept out** by `robots.txt` while it is on.
+- **The number of login codes per phone isn't limited** in the demo (the limit protects the SMS budget); the limit per IP address stays.
+- **The database is Turso**, because it speaks the same language as the local file; Vercel's integration fills in `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN`, which the app reads.
+- **On this computer the code is also printed in the terminal** (console SMS provider, development only; owner request). Online it is never logged.
+- **In development the tables are created when the database is first opened.** Next reloads `.env.local` in a running dev server but doesn't start it again, so login was on without tables: every login failed with "can't connect to the server".
+- **On Vercel tables are created once, before the build**, not when a server starts: four servers started at once on an empty local database locked each other out, and the local driver doesn't recover from that. When the database can't be reached, the deployment stops and the old site stays online.

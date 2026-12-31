@@ -15,3 +15,8 @@ export function safeRedirectPath(
     return fallback;
   }
 }
+
+/** The login page, which leads back to `returnTo`. */
+export function authRedirectPath(returnTo: string) {
+  return `/auth?redirect=${encodeURIComponent(returnTo)}`;
+}

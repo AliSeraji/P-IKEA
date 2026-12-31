@@ -1,5 +1,6 @@
 import { Heart } from "lucide-react";
 import { CategoryTiles } from "@/components/common/category-tiles";
+import { EmptyState } from "@/components/common/empty-state";
 import { LightPage } from "@/components/layout/light-page";
 import { FavoritesList } from "@/features/favorites/components/favorites-list";
 import {
@@ -18,19 +19,11 @@ export const metadata = buildMetadata({
 function NoFavorites() {
   return (
     <>
-      <div className="flex flex-col items-center gap-[12px] py-[40px] text-center md:py-[56px]">
-        <Heart
-          aria-hidden
-          strokeWidth={1.25}
-          className="size-[48px] text-muted-foreground"
-        />
-        <p className="text-[18px]/[28px] font-bold">
-          هنوز کالایی ذخیره نکرده‌اید
-        </p>
-        <p className="max-w-[400px] text-[14px]/[26px] text-muted-foreground">
-          در صفحه هر کالا روی قلب بزنید تا اینجا بماند و راحت‌تر پیدایش کنید.
-        </p>
-      </div>
+      <EmptyState
+        icon={Heart}
+        title="هنوز کالایی ذخیره نکرده‌اید"
+        text="در صفحه هر کالا روی قلب بزنید تا اینجا بماند و راحت‌تر پیدایش کنید."
+      />
       <CategoryTiles />
     </>
   );

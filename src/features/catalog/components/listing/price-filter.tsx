@@ -1,68 +1,9 @@
 "use client";
 
-import { useLayoutEffect, useRef, useState } from "react";
+import { useState } from "react";
+import { AmountInput } from "@/components/common/amount-input";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { formatNumber, toEnglishDigits } from "@/lib/format";
-
-const MAX_DIGITS = 11;
-const DIGIT = /\p{Nd}/u;
-
-type AmountInputProps = {
-  label: string;
-  placeholder: string;
-  amount: number | null;
-  onAmountChange: (amount: number | null) => void;
-};
-
-/** Groups the digits while typing, and keeps the cursor behind the same digit. */
-function AmountInput({
-  label,
-  placeholder,
-  amount,
-  onAmountChange,
-}: AmountInputProps) {
-  const inputRef = useRef<HTMLInputElement>(null);
-  const digitsAfterCursor = useRef<number | null>(null);
-
-  useLayoutEffect(() => {
-    const input = inputRef.current;
-    if (!input || digitsAfterCursor.current === null) return;
-    let position = input.value.length;
-    let left = digitsAfterCursor.current;
-    while (position > 0 && left > 0) {
-      position--;
-      if (DIGIT.test(input.value[position])) left--;
-    }
-    input.setSelectionRange(position, position);
-    digitsAfterCursor.current = null;
-  });
-
-  return (
-    <label className="flex min-w-0 flex-1 flex-col gap-[6px]">
-      <span className="text-[13px]/[20px] text-muted-foreground">{label}</span>
-      <Input
-        ref={inputRef}
-        dir="ltr"
-        inputMode="numeric"
-        autoComplete="off"
-        placeholder={placeholder}
-        value={amount === null ? "" : formatNumber(amount)}
-        onChange={({ target }) => {
-          const cursor = target.selectionStart ?? target.value.length;
-          digitsAfterCursor.current = [...target.value.slice(cursor)].filter(
-            (character) => DIGIT.test(character),
-          ).length;
-          const digits = toEnglishDigits(target.value)
-            .replace(/\D/g, "")
-            .slice(0, MAX_DIGITS);
-          onAmountChange(Number(digits) || null);
-        }}
-        className="h-[44px] text-end text-[16px] md:text-[14px] dark:bg-transparent"
-      />
-    </label>
-  );
-}
+import { formatNumber } from "@/lib/format";
 
 type Range = { min: number | null; max: number | null };
 

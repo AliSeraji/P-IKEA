@@ -11,17 +11,20 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { ADMIN_LABEL, ADMIN_PATH } from "@/features/admin/admin";
 import { useLogout } from "@/features/auth/components/logout-button";
+import {
+  FAVORITES_LABEL,
+  FAVORITES_PATH,
+} from "@/features/favorites/favorites";
 import { toNationalPhone } from "@/lib/auth/phone";
 import { toPersianDigits } from "@/lib/format";
 import { useAppStore } from "@/store";
 
+// The other account pages of the brief are added with Phase 5.
 const ACCOUNT_LINKS = [
-  { href: "/account", label: "داشبورد" },
-  { href: "/account/orders", label: "سفارش‌ها" },
-  { href: "/account/wishlist", label: "علاقه‌مندی‌ها" },
-  { href: "/account/addresses", label: "آدرس‌ها" },
-  { href: "/account/profile", label: "اطلاعات حساب" },
+  { href: "/account", label: "حساب و سفارش‌ها" },
+  { href: FAVORITES_PATH, label: FAVORITES_LABEL },
 ] as const;
 
 export function AccountButton() {
@@ -69,6 +72,11 @@ export function AccountButton() {
             <Link href={link.href}>{link.label}</Link>
           </DropdownMenuItem>
         ))}
+        {user.role === "admin" && (
+          <DropdownMenuItem asChild>
+            <Link href={ADMIN_PATH}>{ADMIN_LABEL}</Link>
+          </DropdownMenuItem>
+        )}
         <DropdownMenuSeparator />
         <DropdownMenuItem disabled={pending} onSelect={logout}>
           <LogOut aria-hidden className="rtl:-scale-x-100" />

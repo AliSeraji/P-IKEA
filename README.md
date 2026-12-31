@@ -79,9 +79,11 @@ npm run dev
 
 Open <http://localhost:3000>.
 
-The defaults are enough to run the site, because login is off. To work on login, set `AUTH_ENABLED=true` and `SESSION_SECRET` in `.env.local` (the command is in `.env.example`) and restart. `SMS_PROVIDER=console` prints one-time codes to the server console, so no SMS account is needed. The SQLite database is then created in `data/` on first start.
+The defaults are enough to run the site, because login is off. To work on login, set `AUTH_ENABLED=true` and `SESSION_SECRET` in `.env.local` (the command is in `.env.example`); the dev server picks them up without a restart. `SMS_PROVIDER=console` prints one-time codes to the server console, so no SMS account is needed. The SQLite database is then created in `data/` on first use.
 
-**Vercel:** import the repository and deploy; no environment variables are needed while login is off. Set `NEXT_PUBLIC_SITE_URL` once there is a final domain. Turning login on there also needs a hosted libSQL database, because Vercel's file system is read-only.
+**Vercel:** import the repository and deploy; no environment variables are needed while login is off. Set `NEXT_PUBLIC_SITE_URL` once there is a final domain. Login needs an online database there, because Vercel's file system is read-only: Storage → Create Database → Turso, connected to the project. Its tables are created before each build (`scripts/prepare-db.mjs`).
+
+**Demo:** `DEMO_MODE=true` (with `SESSION_SECRET` and `ADMIN_PHONE_NUMBERS`) turns login and checkout on and shows the login code on screen, so the whole purchase can be tried without SMS or a payment gateway. Never use it with real customers.
 
 ## Scripts
 

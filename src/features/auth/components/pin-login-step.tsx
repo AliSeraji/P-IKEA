@@ -11,10 +11,10 @@ import { pinLoginSchema, type OtpIntent } from "@/lib/auth/schemas";
 import { loginWithPinAction, sendOtpAction } from "../actions";
 import type { AuthStepProps } from "../types";
 import { DigitCodeInput } from "./digit-code-input";
-import { FormAlert } from "./form-alert";
+import { FormAlert } from "@/components/common/form-alert";
 import { PhoneField } from "./phone-field";
-import { SubmitButton } from "./submit-button";
-import { useAuthRequest } from "./use-auth-request";
+import { SubmitButton } from "@/components/common/submit-button";
+import { useActionRequest } from "@/hooks/use-action-request";
 
 type PinLoginForm = z.input<typeof pinLoginSchema>;
 
@@ -28,8 +28,8 @@ function prefillPhone(raw: string | undefined) {
 
 export function PinLoginStep({ step, goTo, onSignedIn }: AuthStepProps<"pin">) {
   const pinId = useId();
-  const login = useAuthRequest();
-  const otp = useAuthRequest();
+  const login = useActionRequest();
+  const otp = useActionRequest();
   const prefill = prefillPhone(step.phone);
 
   const form = useForm<PinLoginForm, unknown, z.output<typeof pinLoginSchema>>({
@@ -60,6 +60,7 @@ export function PinLoginStep({ step, goTo, onSignedIn }: AuthStepProps<"pin">) {
             intent,
             canUsePin: intent === "login" && result.canUsePin,
             resendAt: Date.now() + result.resendAfterSeconds * 1000,
+            demoCode: result.demoCode,
           });
         }
       },

@@ -1,7 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Skeleton } from "@/components/ui/skeleton";
-import { type CardProduct, productHref } from "@/lib/catalog/product";
+import {
+  type CardProduct,
+  orderLimit,
+  productHref,
+} from "@/lib/catalog/product";
 import { formatTomanParts } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { CartStepper } from "./cart-stepper";
@@ -131,7 +135,10 @@ export function ProductCard({
           variantId={product.variants[0]?.id ?? null}
           productName={name}
           disabled={product.availability === "out_of_stock"}
-          max={product.variants[0]?.stock ?? product.stock}
+          max={orderLimit({
+            stock: product.variants[0]?.stock ?? product.stock,
+            maxPerOrder: product.maxPerOrder,
+          })}
         />
       </div>
     </article>

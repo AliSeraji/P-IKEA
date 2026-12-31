@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { ShoppingBag } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -9,13 +8,15 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
-import { formatNumber } from "@/lib/format";
+import { CART_LABEL } from "@/features/cart/cart";
+import { CartPreview } from "@/features/cart/components/cart-preview";
+import { useCart } from "@/features/cart/use-cart";
 import { CountBadge, countLabel, useCartCount } from "./count-badge";
 
 export function CartButton() {
   const count = useCartCount();
   const [open, setOpen] = useState(false);
-  const close = () => setOpen(false);
+  const cart = useCart(open);
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
@@ -23,27 +24,19 @@ export function CartButton() {
         <Button
           variant="ghost"
           size="icon-lg"
-          aria-label={countLabel("سبد خرید", count)}
+          aria-label={countLabel(CART_LABEL, count)}
           className="relative"
         >
           <ShoppingBag aria-hidden className="size-[20px]" />
           <CountBadge count={count} />
         </Button>
       </PopoverTrigger>
-      <PopoverContent align="end" className="w-[288px]">
-        <div className="flex flex-col gap-3">
-          <p className="font-bold">سبد خرید</p>
-          <p className="text-[14px]/[20px] text-muted-foreground">
-            {count > 0
-              ? `${formatNumber(count)} کالا در سبد خرید شما است.`
-              : "سبد خرید شما خالی است."}
-          </p>
-          <Button asChild>
-            <Link href={count > 0 ? "/cart" : "/categories"} onNavigate={close}>
-              {count > 0 ? "مشاهده سبد خرید" : "مشاهده محصولات"}
-            </Link>
-          </Button>
-        </div>
+      <PopoverContent
+        align="end"
+        aria-label={CART_LABEL}
+        className="relative max-h-(--radix-popover-content-available-height) w-[340px] gap-[12px] overflow-y-auto"
+      >
+        <CartPreview cart={cart} onNavigate={() => setOpen(false)} />
       </PopoverContent>
     </Popover>
   );

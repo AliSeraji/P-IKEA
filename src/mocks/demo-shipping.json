@@ -1,0 +1,35 @@
+[
+  {
+    "id": "demo-shiraz",
+    "title": "پیک شیراز (نمونه)",
+    "note": "تحویل در ۲ روز کاری",
+    "area": "cities",
+    "provinces": [],
+    "cities": ["شیراز"],
+    "priceType": "fixed",
+    "price": 150000,
+    "freeFrom": 20000000
+  },
+  {
+    "id": "demo-fars",
+    "title": "ارسال به استان فارس (نمونه)",
+    "note": "تحویل در ۴ روز کاری",
+    "area": "provinces",
+    "provinces": ["فارس"],
+    "cities": [],
+    "priceType": "fixed",
+    "price": 450000,
+    "freeFrom": null
+  },
+  {
+    "id": "demo-carrier",
+    "title": "باربری به همه شهرها (نمونه)",
+    "note": null,
+    "area": "country",
+    "provinces": [],
+    "cities": [],
+    "priceType": "on_delivery",
+    "price": 0,
+    "freeFrom": null
+  }
+]

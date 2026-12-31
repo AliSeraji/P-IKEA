@@ -8,15 +8,15 @@ import { Button } from "@/components/ui/button";
 import { sendOtpSchema } from "@/lib/auth/schemas";
 import { sendOtpAction } from "../actions";
 import type { AuthStepProps } from "../types";
-import { FormAlert } from "./form-alert";
+import { FormAlert } from "@/components/common/form-alert";
 import { PhoneField } from "./phone-field";
-import { SubmitButton } from "./submit-button";
-import { useAuthRequest } from "./use-auth-request";
+import { SubmitButton } from "@/components/common/submit-button";
+import { useActionRequest } from "@/hooks/use-action-request";
 
 type PhoneForm = z.input<typeof sendOtpSchema>;
 
 export function PhoneStep({ step, goTo }: AuthStepProps<"phone">) {
-  const { pending, error, run } = useAuthRequest();
+  const { pending, error, run } = useActionRequest();
   const [pinFallbackPhone, setPinFallbackPhone] = useState<string | null>(null);
 
   const form = useForm<PhoneForm, unknown, z.output<typeof sendOtpSchema>>({
@@ -37,6 +37,7 @@ export function PhoneStep({ step, goTo }: AuthStepProps<"phone">) {
             intent: "login",
             canUsePin: result.canUsePin,
             resendAt: Date.now() + result.resendAfterSeconds * 1000,
+            demoCode: result.demoCode,
           });
         } else if ("canUsePin" in result && result.canUsePin) {
           setPinFallbackPhone(phone);

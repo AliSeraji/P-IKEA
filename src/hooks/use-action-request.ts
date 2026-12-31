@@ -5,7 +5,7 @@ import { useState, useTransition } from "react";
 type Failure = { ok: false; error: string; retryAfterSeconds?: number };
 
 /** Runs a server action in a transition and keeps its error message. */
-export function useAuthRequest() {
+export function useActionRequest() {
   const [pending, startTransition] = useTransition();
   const [error, setError] = useState<string | null>(null);
 

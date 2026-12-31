@@ -10,9 +10,10 @@ import { toPersianDigits } from "@/lib/format";
 import { sendOtpAction, verifyOtpAction } from "../actions";
 import type { AuthStepProps } from "../types";
 import { DigitCodeInput } from "./digit-code-input";
-import { FormAlert } from "./form-alert";
-import { SubmitButton } from "./submit-button";
-import { useAuthRequest } from "./use-auth-request";
+import { FormAlert } from "@/components/common/form-alert";
+import { SubmitButton } from "@/components/common/submit-button";
+import { TestNotice } from "@/components/common/test-notice";
+import { useActionRequest } from "@/hooks/use-action-request";
 
 function formatSeconds(total: number) {
   const minutes = Math.floor(total / 60);
@@ -23,8 +24,8 @@ function formatSeconds(total: number) {
 export function OtpStep({ step, goTo, onSignedIn }: AuthStepProps<"otp">) {
   const hintId = useId();
   const [code, setCode] = useState("");
-  const verify = useAuthRequest();
-  const resend = useAuthRequest();
+  const verify = useActionRequest();
+  const resend = useActionRequest();
   const secondsLeft = useCountdown(step.resendAt);
 
   const submit = (value: string) => {
@@ -63,6 +64,7 @@ export function OtpStep({ step, goTo, onSignedIn }: AuthStepProps<"otp">) {
             ...step,
             canUsePin: result.canUsePin,
             resendAt: Date.now() + result.resendAfterSeconds * 1000,
+            demoCode: result.demoCode,
           });
         }
       },
@@ -97,6 +99,13 @@ export function OtpStep({ step, goTo, onSignedIn }: AuthStepProps<"otp">) {
           ویرایش شماره
         </Button>
       </div>
+
+      {step.demoCode && (
+        <TestNotice>
+          نسخه آزمایشی است و پیامکی ارسال نمی‌شود. کد شما:{" "}
+          <strong dir="ltr">{toPersianDigits(step.demoCode)}</strong>
+        </TestNotice>
+      )}
 
       <DigitCodeInput
         value={code}

@@ -1,5 +1,6 @@
 import "server-only";
 import { randomUUID } from "node:crypto";
+import { env } from "@/lib/env";
 import {
   otpChallengeRepository,
   rateLimitStore,
@@ -73,6 +74,8 @@ export type SendOtpSuccess = {
   resendAfterSeconds: number;
   expiresInSeconds: number;
   canUsePin: boolean;
+  /** Only in demo mode: the code itself, to show on screen. */
+  demoCode?: string;
 };
 
 export async function sendOtp(
@@ -80,10 +83,13 @@ export async function sendOtp(
   ip: string,
 ): Promise<SendOtpSuccess | AuthFailure> {
   const ipCheck = { rule: RATE_LIMITS.otpSendIpHourly, subject: ip };
-  const phoneChecks = [
-    { rule: RATE_LIMITS.otpSendPhoneCooldown, subject: phone },
-    { rule: RATE_LIMITS.otpSendPhoneHourly, subject: phone },
-  ];
+  // These protect the SMS budget. A demo sends none, and testers log in again and again.
+  const phoneChecks = env.DEMO_MODE
+    ? []
+    : [
+        { rule: RATE_LIMITS.otpSendPhoneCooldown, subject: phone },
+        { rule: RATE_LIMITS.otpSendPhoneHourly, subject: phone },
+      ];
 
   const { decision, ids } = await limiter.limit([ipCheck, ...phoneChecks]);
   if (!decision.allowed) return rateLimited(decision.retryAfterMs);
@@ -124,6 +130,7 @@ export async function sendOtp(
     resendAfterSeconds: seconds(OTP_RESEND_COOLDOWN_MS),
     expiresInSeconds: seconds(OTP_TTL_MS),
     canUsePin,
+    ...(env.DEMO_MODE && { demoCode: code }),
   };
 }
 

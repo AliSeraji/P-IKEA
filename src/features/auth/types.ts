@@ -10,6 +10,8 @@ export type AuthStep =
       intent: OtpIntent;
       canUsePin: boolean;
       resendAt: number;
+      /** Only in demo mode. */
+      demoCode?: string;
     }
   /** `phone` prefills the sign-in form; it may be unvalidated user input. */
   | { name: "pin"; phone?: string }
