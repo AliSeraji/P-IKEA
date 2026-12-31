@@ -32,6 +32,7 @@ export function CartButton() {
         </Button>
       </PopoverTrigger>
       <PopoverContent
+        data-header-tone
         align="end"
         aria-label={CART_LABEL}
         className="relative max-h-(--radix-popover-content-available-height) w-[340px] gap-[12px] overflow-y-auto"

@@ -175,8 +175,8 @@
 }
 
 /* The light part of the Figma home page, every other page (`LightPage`), and the site header while
-   it is over a light area. `data-header-tone` (search, filter and sort menus) is outside the header but
-   always has the header's tone (owner rule). Product cards on light follow Figma `2012:144`. */
+   it is over a light area. `data-header-tone` (the header's menus, filters and sorting) is outside the
+   header but always has the header's tone (owner rule). Product cards on light follow Figma `2012:144`. */
 .theme-light,
 [data-theme="light"],
 html:has([data-site-header][data-theme="light"]) [data-header-tone],
@@ -242,8 +242,8 @@ html:has([data-light-page]:not([style*="display"])) [data-header-tone] {
   --stock-low-dot: #ffb52e;
 }
 
-/* What lies outside the `LightPage`: the page behind it. The menus and drawers are children of the
-   body and stay dark, except those with `data-header-tone`. */
+/* What lies outside the `LightPage`: the page behind it. The phone bottom bar stays dark. Menus and
+   drawers are children of the body, so they are light only with `data-header-tone`. */
 html:has([data-light-page]:not([style*="display"])) {
   color-scheme: light;
   body {

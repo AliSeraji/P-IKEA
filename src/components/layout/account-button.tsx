@@ -64,7 +64,7 @@ export function AccountButton() {
           <ChevronDown aria-hidden className="size-[14px]" />
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-[208px]">
+      <DropdownMenuContent data-header-tone align="end" className="w-[208px]">
         <DropdownMenuLabel>حساب کاربری</DropdownMenuLabel>
         <DropdownMenuSeparator />
         {ACCOUNT_LINKS.map((link) => (

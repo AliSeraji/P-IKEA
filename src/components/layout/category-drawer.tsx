@@ -37,6 +37,7 @@ export function CategoryDrawer({ categories }: CategoryDrawerProps) {
         </Button>
       </SheetTrigger>
       <SheetContent
+        data-header-tone
         side="right"
         className="w-[85vw] max-w-[384px] gap-0 overflow-y-auto overscroll-contain"
       >
