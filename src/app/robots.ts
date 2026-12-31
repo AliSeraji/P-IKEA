@@ -6,6 +6,7 @@ const PRIVATE_PATHS = [
   "/auth",
   "/account",
   "/cart",
+  "/favorites",
   "/checkout",
   "/admin",
   "/api/",

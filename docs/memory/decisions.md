@@ -227,7 +227,7 @@ Source: file `VB67tiRNQf2j5Rn861ytNR`, frame `2012:51`, card `2012:144`. Replace
 - **Below 1024 px** (chosen here, the design has no phone version) the rows keep running edge to edge with the last card cut off.
 - **Card on light** (home and category pages, tokens in `.theme-light`): 1 px frame, 4 px corners, white oval in the IKEA label, price in `#0e0f10` on grey glass, + button `#0e0f10` at 93% with a white icon, both 12 px from the card's edge.
 - **Over room photos the price glass is nearly solid** in the grey it has over white (`--glass-price-scene`; chosen here): dark text was unreadable on dark photos and with the lamp off.
-- Full-width `#d9d9d9` lines above, between and below the rows (`--divider`).
+- **No divider lines** (owner, 2026-12-31): the design has full-width `#d9d9d9` lines above, between and below the rows; the owner had all of them removed. The spacing is unchanged. `--divider` is still used on other pages.
 - Not taken over from the frame: its `#f6f6f6` background (the owner set `#feffff` the same day) and its solid header.
 
 ## 2026-12-29 — Product page from Figma `490:300` (owner request)
@@ -261,3 +261,19 @@ The owner asked for a better page in the current style. A first version had a ph
 - **Page numbers, not infinite scroll** (24 per page; brief allows both): works without JavaScript and Back returns to the same place.
 - **The plain category list stays in the prerendered HTML** and is sent once; chosen results take its place (`CategoryListing`). All variants, also `?page=2`, keep the plain page as canonical. When a category passes 24 products, page 2 and up need their own canonical (brief §13.1).
 - **Not built:** sorting by popularity (no data).
+
+## 2026-12-31 — Favourites page (owner approved the work; no Figma design)
+- **Public page `/favorites`**, not the brief's `/account/wishlist`: that address needs login, which is off. `noindex` and disallowed in robots. Phase 5 can show the same `FavoritesList` in the account (server list, merge on login).
+- **The browser has only the ids**, so `GET /api/products?ids=` returns the products (24 per request; only what a card shows, `toCardProduct`). Newest first, "show more" after 24.
+- **Taking one out is instant, with an undo for 8 seconds** (`Snackbar`) that puts it back in its old place. The keyboard focus goes to the next heart.
+- **Saved products that left the shop** are counted in a line and removed only when the visitor asks.
+- **Links:** heart with a count in the header from `md` up; on phones an item in the bottom bar. With login on, the bar has no room for it (five items), and the account page links to it.
+- **The product cards are unchanged**: the heart lies on top of them, only on this page (`renderOverlay` of `ProductGrid`).
+
+## 2026-12-31 — Category intro texts (approved by the owner)
+One short text per category (150 to 205 characters) under the title, naming the category, Ikea and Shiraz once in a natural sentence. Every product named is in that category. They make no promises about delivery, guarantee or stock. If a named series leaves the shop, change the text too (until Phase 6 puts the texts in the admin).
+
+## 2026-12-31 — VS Code must not read `.next` ("unexpected Turbopack error")
+- **Cause:** the VS Code extension Auto Import (`nucllear.vscode-extension-auto-import`) opens every changed `.js` file in the project, also the ones Next generates. Windows refuses to replace an open file, so Next logs `EPERM … rename` and Turbopack stops with `failed to write to … Access is denied. (os error 5)`; the page then stays on a 500 until the dev server restarts.
+- **Fix:** `.vscode/settings.json` turns off file watching for the generated folders in `.next` (not `.next/**/types`, TypeScript needs those) and limits the extension to `src/`. Keep both when editing that file.
+- **If it returns:** the details are in `%LOCALAPPDATA%\Temp\next-panic-*.log` and `.next/dev/logs/next-development.log`. Look for a program that has files in `.next` open (editor extension, antivirus, sync tool) before changing code.

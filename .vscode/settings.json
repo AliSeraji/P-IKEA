@@ -1,0 +1,18 @@
+{
+  // Next.js replaces these files while it compiles. If an extension has one open at that moment,
+  // Windows refuses the replacement and Turbopack stops with "Access is denied" / EPERM.
+  // `.next/**/types` stays watched: TypeScript needs it for the route types.
+  "files.watcherExclude": {
+    "**/.next/server/**": true,
+    "**/.next/static/**": true,
+    "**/.next/build/**": true,
+    "**/.next/cache/**": true,
+    "**/.next/dev/server/**": true,
+    "**/.next/dev/static/**": true,
+    "**/.next/dev/build/**": true,
+    "**/.next/dev/cache/**": true,
+    "**/.next/dev/logs/**": true
+  },
+  // The Auto Import extension reads every .js/.ts file in the project by default, .next included.
+  "autoimport.filesToScan": "src/**/*.{ts,tsx}"
+}

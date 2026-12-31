@@ -45,7 +45,7 @@ Status: ✅ done · 🔄 in progress · ⬜ todo
 ### Notes for later phases
 - Phase 4: merge the guest cart into the server cart on login (brief §7.2.7 / §9.3). The hook point is `onSignedIn` in `src/features/auth/components/auth-flow.tsx`; `CartRepository` doesn't exist yet, so Phase 2 keeps the guest cart untouched.
 - Phase 5: `/account/security` (change PIN) can reuse `newPinSchema`, `hashPin`, `DigitCodeInput`; the account layout/side menu.
-## Phase 3 — Catalog 🔄
+## Phase 3 — Catalog ✅ (closed 2026-12-31)
 - ✅ `ProductCard` (`src/components/common/product-card/`) from the owner's Figma "light card" (2026-12-21): photo dimmed by default, light switch reveals it (150 ms), glass price chip in thousands of Toman (`formatTomanParts`), IKEA brand chip, + opens into an animated − quantity + stepper (`CartStepper`, Figma `286:139`), disabled when out of stock; sizes scale with the card through container units (`cqw`)
 - ✅ Mock product repository (`src/mocks/products.json`, 6 lamps sharing one photo) + cached `getFeaturedProducts()`; home page "محصولات منتخب" row
 - ✅ Flat categories (2026-12-24): `/categories` and `/categories/[slug]` (breadcrumbs + JSON-LD, metadata, sitemap, prerendered); mock catalog of 96 products (12 per category)
@@ -54,11 +54,14 @@ Status: ✅ done · 🔄 in progress · ⬜ todo
 - ✅ 32 real IKEA products (4 per category) with photos and full specs in the mock data (2026-12-25), ready for the product page; 96 sample products follow them
 - ✅ Search (2026-12-31, awaiting review): `/search?q=`, suggestions while typing in the header panel and on the page, Persian and English
 - ✅ Filters, sorting and page numbers on category pages and search results (2026-12-31, awaiting review): category (search only), colour, material, size, price, in stock; one bottom sheet on phones
-- ⬜ Intro texts of the categories (drafts for the owner to approve)
+- ✅ Intro texts of the 8 categories, approved by the owner (2026-12-31), in `src/mocks/categories.json`
 - ✅ Product pages `/products/[slug]` from Figma `490:300` (2026-12-29, awaiting review): photo gallery, colours, add to cart, stock strip, description, specs, similar products, metadata + JSON-LD, sitemap entries
 - ✅ Product page redesigned (2026-12-31, second version, awaiting review): contained width, 460 px photo with thumbnails, purchase box, heart button, animated spec drawers, room photo beside the specs, price bar on phones and tablets; the + stops at the stock everywhere
-- ⬜ A page that lists favourites (the heart on the product page already saves them), and whether the cards get a heart too
-## Phase 4 — Cart & checkout ⬜
+- ✅ Favourites page `/favorites` (2026-12-31, awaiting review): saved products with a heart to take them out and an undo, reached from the header (tablet and up) and the phone's bottom bar
+- Known: 4 tests in `switch-sound.test.ts` fail since the owner replaced the switch recordings (`86f54d4`); they still describe the old files.
+- ✅ Turbopack "Access is denied" / `EPERM` errors in `npm run dev` traced to a VS Code extension and fixed in `.vscode/settings.json` (2026-12-31, see decisions.md)
+
+## Phase 4 — Cart & checkout ⬜ (start with `/cart`: the cart button leads to a 404)
 ## Phase 5 — User account ⬜
 ## Phase 6 — Admin panel + IKEA importer ⬜
 ## Phase 7 — Discount codes ⬜
@@ -80,3 +83,4 @@ Status: ✅ done · 🔄 in progress · ⬜ todo
 - ✅ Rows run edge to edge with the last card cut off at 80%; no scrollbar anywhere in the app (2026-12-27)
 - ✅ Light background changed from `#f0f2f2` to `#feffff` (2026-12-29)
 - ✅ Category rows on the light part of the home page rebuilt from Figma `2012:51`: side margins, whole cards, divider lines, new price tag and + button on light (2026-12-29)
+- ✅ Divider lines above, between and below the category rows removed (owner, 2026-12-31)

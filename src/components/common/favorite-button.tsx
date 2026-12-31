@@ -8,6 +8,7 @@ import { selectWishlist } from "@/store/selectors";
 type FavoriteButtonProps = {
   productId: string;
   productName: string;
+  onRemove?: () => void;
   className?: string;
 };
 
@@ -15,6 +16,7 @@ type FavoriteButtonProps = {
 export function FavoriteButton({
   productId,
   productName,
+  onRemove,
   className,
 }: FavoriteButtonProps) {
   const isFavorite = useAppStore(
@@ -28,7 +30,11 @@ export function FavoriteButton({
       aria-pressed={isFavorite}
       aria-label={`${productName} در علاقه‌مندی‌ها`}
       title={isFavorite ? "حذف از علاقه‌مندی‌ها" : "افزودن به علاقه‌مندی‌ها"}
-      onClick={() => toggleWishlist(productId)}
+      data-slot="favorite"
+      onClick={() => {
+        toggleWishlist(productId);
+        if (isFavorite) onRemove?.();
+      }}
       className={cn(
         "relative grid size-[44px] shrink-0 cursor-pointer touch-manipulation place-items-center rounded-full border border-divider transition-[scale,border-color] duration-150 ease-out outline-none hover:border-foreground focus-visible:ring-2 focus-visible:ring-ring active:scale-90 motion-reduce:transition-none",
         className,

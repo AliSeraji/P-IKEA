@@ -3,7 +3,7 @@
 import { formatNumber } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { useAppStore } from "@/store";
-import { selectCartCount } from "@/store/selectors";
+import { selectCartCount, selectWishlist } from "@/store/selectors";
 
 export function useCartCount(): number {
   const hasHydrated = useAppStore((state) => state.hasHydrated);
@@ -11,7 +11,13 @@ export function useCartCount(): number {
   return hasHydrated ? count : 0;
 }
 
-export function CartCountBadge({
+export function useFavoritesCount(): number {
+  return useAppStore((state) =>
+    state.hasHydrated ? selectWishlist(state).length : 0,
+  );
+}
+
+export function CountBadge({
   count,
   className,
 }: {
@@ -32,6 +38,7 @@ export function CartCountBadge({
   );
 }
 
-export function cartLabel(count: number): string {
-  return count > 0 ? `سبد خرید، ${formatNumber(count)} کالا` : "سبد خرید";
+/** For screen readers: the badge itself is only a number. */
+export function countLabel(label: string, count: number): string {
+  return count > 0 ? `${label}، ${formatNumber(count)} کالا` : label;
 }

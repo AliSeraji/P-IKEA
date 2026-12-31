@@ -72,6 +72,11 @@ export async function getSearchSuggestions(search: string, count: number) {
   return productRepository.list({ search, page: 1, pageSize: count });
 }
 
+/** Not cached: every visitor asks for another set. */
+export async function getProductsByIds(ids: string[]) {
+  return productRepository.findByIds(ids);
+}
+
 export async function getProductSlugs() {
   "use cache";
   cacheLife("hours");

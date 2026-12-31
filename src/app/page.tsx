@@ -86,13 +86,13 @@ export default async function HomePage() {
           </h1>
         </div>
 
-        <div className="mt-[clamp(2rem,5.5vw,6rem)] border-b border-divider">
+        <div className="mt-[clamp(2rem,5.5vw,6rem)]">
           {categoryRows
             .filter(({ products }) => products.length > 0)
             .map((category) => (
               <div
                 key={category.id}
-                className="border-t border-divider pt-5 pb-8 cv-auto lg:pt-[45px] lg:pb-[56px]"
+                className="pt-5 pb-8 cv-auto lg:pt-[45px] lg:pb-[56px]"
               >
                 <HorizontalList
                   className={LIGHT_ROW.list}

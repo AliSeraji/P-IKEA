@@ -1,7 +1,13 @@
+import Link from "next/link";
 import { Suspense } from "react";
 import { Loader } from "@/components/common/loader";
 import { LightPage } from "@/components/layout/light-page";
+import { Button } from "@/components/ui/button";
 import { LogoutButton } from "@/features/auth/components/logout-button";
+import {
+  FAVORITES_LABEL,
+  FAVORITES_PATH,
+} from "@/features/favorites/favorites";
 import { requireUser } from "@/lib/auth/dal";
 import { toNationalPhone } from "@/lib/auth/phone";
 import { toPersianDigits } from "@/lib/format";
@@ -52,11 +58,13 @@ async function AccountOverview() {
       </dl>
 
       <p className="text-[14px]/[20px] text-muted-foreground">
-        سفارش‌ها، آدرس‌ها، علاقه‌مندی‌ها و تغییر رمز در مراحل بعدی به این بخش
-        اضافه می‌شوند.
+        سفارش‌ها، آدرس‌ها و تغییر رمز در مراحل بعدی به این بخش اضافه می‌شوند.
       </p>
 
-      <div>
+      <div className="flex flex-wrap gap-[12px]">
+        <Button asChild variant="secondary" size="lg">
+          <Link href={FAVORITES_PATH}>{FAVORITES_LABEL}</Link>
+        </Button>
         <LogoutButton />
       </div>
     </div>

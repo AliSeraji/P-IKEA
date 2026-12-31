@@ -1,15 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Skeleton } from "@/components/ui/skeleton";
-import { productHref } from "@/lib/catalog/product";
+import { type CardProduct, productHref } from "@/lib/catalog/product";
 import { formatTomanParts } from "@/lib/format";
 import { cn } from "@/lib/utils";
-import type { Product } from "@/types/catalog";
 import { CartStepper } from "./cart-stepper";
 import { LightSwitch } from "./light-switch";
 
 type ProductCardProps = {
-  product: Product;
+  product: CardProduct;
   /** Rendered width of the photo; match the list/grid item widths. */
   sizes?: string;
   className?: string;

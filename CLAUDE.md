@@ -50,7 +50,7 @@ src/
   components/ui/       shadcn primitives (generated; edit sparingly)
   components/common/   shared app components (HorizontalList, Loader, JsonLd, CategoryTile, ProductCard, …)
   components/layout/   Navbar, TorchBackground, MobileNav, …
-  features/<domain>/   feature components, hooks, server actions (auth, catalog, search, cart, checkout, admin)
+  features/<domain>/   feature components, hooks, server actions (auth, catalog, search, favorites, cart, checkout, admin)
   store/               zustand root store + slices
   lib/                 config (public), env (server), format, seo/, data/ (cached reads), repositories/, catalog/, cart/
   lib/auth/            phone, OTP, PIN rules/hash, rate limiter, signed tokens, session, DAL, service, sms/
@@ -98,7 +98,7 @@ docs/
 - Product page: `/products/[slug]`, built from `src/features/catalog/components/`. The content is at most 1232 px wide, on the same edges as the category pages; the photo is 460 px (owner: never size it to the window, no magnifier). `ProductOverview` is the client part (gallery, colours, heart, cart, `BuyBar` below `lg`); `PurchaseFacts` and `ProductHighlights` (passed in as props) and `ProductDetails` are server-only. Colours come from `product.variants`. Shared row widths are in `components/common/product-rows.ts`.
 - Lists with filters: `<CategoryListing>` on category pages, `<ProductListing>` on `/search` (`src/features/catalog/components/listing/`). Choices live only in the URL: read and write them with `parseListState` / `listHref`. Colour, material and size groups are in `src/lib/catalog/facets.ts`; a new colour or material name may need adding there. Search matching is in `src/lib/catalog/search.ts`.
 - A controlled menu, popover or sheet inside a page closes on leaving it with `useCloseOnHide(setOpen)`.
-- Drawers that open and close in a page use `<Disclosure title defaultOpen?>` (animated, content always in the HTML). The heart is `<FavoriteButton productId productName />`.
+- Drawers that open and close in a page use `<Disclosure title defaultOpen?>` (animated, content always in the HTML). The heart is `<FavoriteButton productId productName onRemove? />`; the saved products are at `/favorites` (`src/features/favorites/`), which guests can open. Lists that the browser loads itself get `CardProduct`s from `GET /api/products?ids=`. A short message with one action (undo) is `<Snackbar />` inside an always-present `role="status"`.
 - Every product photo needs the right `background`: `white` keeps a 12 px margin inside the card's frame (4% on the product page), `studio` (plain light backdrop) and `scene` fill it. Card prices use `font-price` (Daal once its files are supplied, Vazirmatn until then), without a text shadow.
 - Mock products with a `source` are real IKEA UAE products (4 per category, first in `src/mocks/products.json`); the rest are samples. `dimensions` are number + unit: format them with Persian digits. Prices in Toman are placeholders until the owner gives the AED rate and markup.
 - Figma designs: file `VB67tiRNQf2j5Rn861ytNR` (home page, frame `5:2`) and `G6EMaPf6OBPGrR2EUwAl0B` (card and stepper). The connected Figma account allows only ~6 MCP calls a month: one `get_design_context` per component, and download assets right away (links expire after 7 days).

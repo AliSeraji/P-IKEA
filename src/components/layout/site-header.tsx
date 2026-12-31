@@ -2,6 +2,7 @@ import { SearchPanel } from "@/features/search/components/search-panel";
 import { AccountButton } from "./account-button";
 import { CartButton } from "./cart-button";
 import { CategoryDrawer } from "./category-drawer";
+import { FavoritesLink } from "./favorites-link";
 import type { NavCategory } from "./nav-types";
 import { SiteLogo } from "./site-logo";
 
@@ -28,6 +29,9 @@ export function SiteHeader({ categories, authEnabled }: SiteHeaderProps) {
               <AccountButton />
             </div>
           )}
+          <div className="hidden md:block">
+            <FavoritesLink />
+          </div>
           <div className="hidden md:block">
             <CartButton />
           </div>

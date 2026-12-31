@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Suspense } from "react";
-import { CategoryTile } from "@/components/common/category-tile";
+import { CategoryTiles } from "@/components/common/category-tiles";
 import { LightPage } from "@/components/layout/light-page";
 import {
   type NavCategory,
@@ -14,7 +14,7 @@ import {
   parseListState,
   parseSearchQuery,
 } from "@/lib/catalog/search-params";
-import { findCategoriesByName, getCategories } from "@/lib/data/categories";
+import { findCategoriesByName } from "@/lib/data/categories";
 import { getSearchListing } from "@/lib/data/products";
 import { buildMetadata, titles } from "@/lib/seo/metadata";
 
@@ -25,23 +25,6 @@ export const metadata = buildMetadata({
   path: SEARCH_PATH,
   noindex: true,
 });
-
-async function CategoryTiles() {
-  return (
-    <section className="flex flex-col gap-[16px]">
-      <h2 className="text-[16px]/[24px] font-bold md:text-[18px]/[28px]">
-        دسته‌بندی‌ها
-      </h2>
-      <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-8">
-        {toNavCategories(await getCategories()).map((category) => (
-          <li key={category.id}>
-            <CategoryTile {...category} />
-          </li>
-        ))}
-      </ul>
-    </section>
-  );
-}
 
 function MatchingCategories({ categories }: { categories: NavCategory[] }) {
   if (categories.length === 0) return null;

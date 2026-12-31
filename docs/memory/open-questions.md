@@ -60,7 +60,7 @@
 ## Product card (Figma "light card", 2026-12-21)
 - [ ] Sale price: the design has no slot for `compareAtAmount` (old price). How should a discount look?
 - [ ] Low-stock / out-of-stock badge: not in the design (out of stock only disables the +).
-- [ ] Favorite (heart) button: brief §10.2 wants it on product cards; not in the design.
+- [ ] Favorite (heart) button: brief §10.2 wants it on product cards; not in the design. The favourites page shows it on top of the card (2026-12-31); should the other lists do that too?
 - [x] Phone tap targets: solved with a 44 px minimum height (2026-12-24, see decisions.md).
 
 ## Search and filters (2026-12-31)
@@ -72,5 +72,6 @@
 - [ ] The page was redesigned on 2026-12-31 (see decisions.md): owner and designer to confirm the layout, or send the new design.
 - [ ] Give the connected Figma account access to file `WnsdYQtVSwa1JeKX881L6W`, so exact font sizes and colours can be read.
 - [x] Photo zoom: no magnifier (owner, 2026-12-31).
-- [ ] Where do guests find their favourites while login is off? The heart is on the product page since 2026-12-31 and saves in the browser, but no page lists them.
+- [x] Guests find their favourites at `/favorites` (2026-12-31).
+- [ ] The heart in the header (between search and cart) is not in the Figma header: designer to confirm.
 - [ ] Delivery, assembly and returns: short texts for next to the button (shipping cost and area are asked above).

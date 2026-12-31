@@ -10,7 +10,7 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 import { formatNumber } from "@/lib/format";
-import { CartCountBadge, cartLabel, useCartCount } from "./cart-count-badge";
+import { CountBadge, countLabel, useCartCount } from "./count-badge";
 
 export function CartButton() {
   const count = useCartCount();
@@ -23,11 +23,11 @@ export function CartButton() {
         <Button
           variant="ghost"
           size="icon-lg"
-          aria-label={cartLabel(count)}
+          aria-label={countLabel("سبد خرید", count)}
           className="relative"
         >
           <ShoppingBag aria-hidden className="size-[20px]" />
-          <CartCountBadge count={count} />
+          <CountBadge count={count} />
         </Button>
       </PopoverTrigger>
       <PopoverContent align="end" className="w-[288px]">

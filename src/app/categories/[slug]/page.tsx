@@ -55,7 +55,7 @@ export default async function CategoryPage({
             خرید {name} ایکیا در شیراز
           </h1>
           {category.intro && (
-            <p className="max-w-[768px] leading-[28px] text-muted-foreground">
+            <p className="max-w-[768px] text-[14px]/[26px] text-muted-foreground md:text-[16px]/[28px]">
               {category.intro}
             </p>
           )}
