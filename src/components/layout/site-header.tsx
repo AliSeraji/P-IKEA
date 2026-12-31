@@ -1,6 +1,4 @@
-import Link from "next/link";
-import { Search } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { SearchPanel } from "@/features/search/components/search-panel";
 import { AccountButton } from "./account-button";
 import { CartButton } from "./cart-button";
 import { CategoryDrawer } from "./category-drawer";
@@ -24,16 +22,7 @@ export function SiteHeader({ categories, authEnabled }: SiteHeaderProps) {
         </div>
         <SiteLogo />
         <div className="flex items-center gap-1 justify-self-end">
-          <Button
-            asChild
-            variant="ghost"
-            size="icon-lg"
-            className="size-[44px]"
-          >
-            <Link href="/search" aria-label="جستجو">
-              <Search aria-hidden className="size-[20px]" />
-            </Link>
-          </Button>
+          <SearchPanel categories={categories} />
           {authEnabled && (
             <div className="hidden md:block">
               <AccountButton />

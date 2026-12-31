@@ -132,6 +132,7 @@ export function ProductCard({
           variantId={product.variants[0]?.id ?? null}
           productName={name}
           disabled={product.availability === "out_of_stock"}
+          max={product.variants[0]?.stock ?? product.stock}
         />
       </div>
     </article>

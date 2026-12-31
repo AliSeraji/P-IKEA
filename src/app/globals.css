@@ -51,6 +51,7 @@
   --color-price-foreground: var(--price-foreground);
   --color-divider: var(--divider);
   --color-swatch: var(--swatch);
+  --color-favorite: var(--favorite);
   --color-stock-in: var(--stock-in);
   --color-stock-in-from: var(--stock-in-from);
   --color-stock-in-to: var(--stock-in-to);
@@ -174,16 +175,21 @@
 }
 
 /* The light part of the Figma home page, every other page (`LightPage`), and the site header while
-   it is over a light area. Product cards on light follow Figma `2012:144`. */
+   it is over a light area. `data-header-tone` (search, filter and sort menus) is outside the header but
+   always has the header's tone (owner rule). Product cards on light follow Figma `2012:144`. */
 .theme-light,
 [data-theme="light"],
-html:has([data-light-page]:not([style*="display"])) [data-site-header] {
+html:has([data-site-header][data-theme="light"]) [data-header-tone],
+html:has([data-light-page]:not([style*="display"]))
+  :is([data-site-header], [data-header-tone]) {
   color-scheme: light;
 
   --background: var(--background-light);
   --foreground: #1b1b1b;
   --card: #ffffff;
   --card-foreground: #1b1b1b;
+  --popover: var(--background-light);
+  --popover-foreground: #1b1b1b;
   --accent: #e3e7ea;
   --accent-foreground: #1b1b1b;
   --input: rgb(27 27 27 / 0.22);
@@ -216,13 +222,16 @@ html:has([data-light-page]:not([style*="display"])) [data-site-header] {
 }
 
 /* Small grey text needs more contrast than the home page's #7c8791 gives (3.3:1; this is 5.6:1). */
-[data-light-page] {
+[data-light-page],
+html:has([data-site-header][data-theme="light"]) [data-header-tone],
+html:has([data-light-page]:not([style*="display"])) [data-header-tone] {
   --muted-foreground: #5a6164;
 }
 
 /* Product page (Figma `490:300`). The low-stock colours are not in the design. */
 [data-light-page] {
   --swatch: #f0f0f0;
+  --favorite: #d3222a;
   --stock-in: #14604f;
   --stock-in-from: #d4fee3;
   --stock-in-to: #e7f1f2;
@@ -234,7 +243,7 @@ html:has([data-light-page]:not([style*="display"])) [data-site-header] {
 }
 
 /* What lies outside the `LightPage`: the page behind it. The menus and drawers are children of the
-   body and stay dark. */
+   body and stay dark, except those with `data-header-tone`. */
 html:has([data-light-page]:not([style*="display"])) {
   color-scheme: light;
   body {

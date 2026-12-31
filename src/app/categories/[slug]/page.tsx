@@ -1,14 +1,12 @@
 import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/common/breadcrumbs";
-import { ProductGrid } from "@/components/common/product-grid";
 import { LightPage } from "@/components/layout/light-page";
+import { CategoryListing } from "@/features/catalog/components/listing/category-listing";
 import { categoryHref, decodeSlug } from "@/lib/catalog/category";
+import { DEFAULT_LIST_STATE } from "@/lib/catalog/search-params";
 import { getCategories, getCategoryBySlug } from "@/lib/data/categories";
-import { getCategoryProducts } from "@/lib/data/products";
-import { formatNumber } from "@/lib/format";
+import { getCategoryListing } from "@/lib/data/products";
 import { buildMetadata, titles } from "@/lib/seo/metadata";
-
-const PAGE_SIZE = 24;
 
 export async function generateStaticParams() {
   const categories = await getCategories();
@@ -36,13 +34,11 @@ export async function generateMetadata({
 
 export default async function CategoryPage({
   params,
+  searchParams,
 }: PageProps<"/categories/[slug]">) {
   const category = await findCategory(params);
   const name = category.name.fa;
-  const { items, total } = await getCategoryProducts(category.id, {
-    page: 1,
-    pageSize: PAGE_SIZE,
-  });
+  const { total } = await getCategoryListing(category.id, DEFAULT_LIST_STATE);
 
   return (
     <LightPage>
@@ -55,22 +51,17 @@ export default async function CategoryPage({
           ]}
         />
         <header className="flex flex-col gap-2">
-          <div className="flex items-baseline justify-between gap-3">
-            <h1 className="text-[20px]/[28px] font-extrabold md:text-[30px]/[36px]">
-              خرید {name} ایکیا در شیراز
-            </h1>
-            <p className="shrink-0 text-[14px]/[20px] text-muted-foreground">
-              {formatNumber(total)} کالا
-            </p>
-          </div>
+          <h1 className="text-[20px]/[28px] font-extrabold md:text-[30px]/[36px]">
+            خرید {name} ایکیا در شیراز
+          </h1>
           {category.intro && (
             <p className="max-w-[768px] leading-[28px] text-muted-foreground">
               {category.intro}
             </p>
           )}
         </header>
-        {items.length > 0 ? (
-          <ProductGrid products={items} />
+        {total > 0 ? (
+          <CategoryListing category={category} searchParams={searchParams} />
         ) : (
           <p className="rounded-[14px] bg-card px-4 py-12 text-center text-muted-foreground">
             هنوز محصولی در این دسته قرار نگرفته است.

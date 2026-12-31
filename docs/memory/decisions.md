@@ -231,9 +231,33 @@ Source: file `VB67tiRNQf2j5Rn861ytNR`, frame `2012:51`, card `2012:144`. Replace
 - Not taken over from the frame: its `#f6f6f6` background (the owner set `#feffff` the same day) and its solid header.
 
 ## 2026-12-29 — Product page from Figma `490:300` (owner request)
+**The layout was replaced on 2026-12-31 (next entry).** The measurements of the frame are kept here.
 Source: file `WnsdYQtVSwa1JeKX881L6W`, frame `490:300` (1728 px). The connected Figma account has no access to this file, so sizes and colours were measured from the public view at 100%; font sizes and text colours are estimates.
 - **From the design:** 160 px side margins (9.26%), 400 px photo with a 3 px `#d0d0d0` frame and the IKEA label, 40 px gap, 368 px column with name, subtitle, price in full Toman, 72 px colour boxes, 52 px black + button with the stock strip under it, divider 60 px below. The + is `CartStepper`, so it opens into − number +.
 - **The frame is empty below the divider and on the left.** The left stays empty. Below it, chosen here: description and notes, specs in groups that open and close (`<details>`, no JavaScript), and a "محصولات مشابه" row (same category, `LIGHT_ROW`, now in `components/common/product-rows.ts`).
 - **Colour boxes** show `Product.variants`; each colour has its own photos, price, stock and cart line. Products without variants show their photos in the same boxes instead. Only the sample sofa `prod-furniture-01` has variants (drawings recoloured for this).
 - **Also not in the design:** breadcrumbs (brief) in the space above the photo, the lamp switch under the photo of lamps, the phone layout (bars under the photo show which photo is on screen), and the "low stock" and "out of stock" strips.
-- Subtitle = colour and first dimension (`productSubtitle`).
+- Subtitle = colour and first dimension (`productSubtitle`, removed 2026-12-31).
+
+## 2026-12-31 — Product page redesigned (owner request)
+The owner asked for a better page in the current style. A first version had a photo as large as the window allowed (760 px at 1728 px) and a magnifier. **The owner rejected both: photo far too large, content filling the page.** The designer's version may still change this one.
+- **IKEA's sizes were measured and not used:** on a 1728 px window their photo is 795 px and their content 1617 px wide. Taken from them: small, calm type, thumbnails, and drawers beside a room photo.
+- **Contained width:** at most 1232 px, the same edges as the category pages. Overview, specs and similar products all share them.
+- **Three columns from 1280 px:** photo 460 px with thumbnails under it; name, heart, colour, description, three main sizes and "پیش از خرید بدانید"; and a 312 px purchase box with price, button, stock, packages with total weight, and article number. Two columns from 768 px, one on phones, where the purchase box comes right after the name and colours.
+- **Heart** (`FavoriteButton`) beside the name. It saves to `guestWishlist` in the browser. No page lists favourites yet, and the cards have no heart (their design is the owner's).
+- **Drawers** (`Disclosure`) slide open and closed in 300 ms. This animates `grid-template-rows`, a deliberate exception to "only transform and opacity"; it is off with reduced motion. General specs and sizes start open.
+- **Button with words:** `CartStepper` takes a `label` and then says "n عدد در سبد" once opened. Cards pass no label and look the same as before.
+- **The + stops at the stock** (`max`), on the cards too. Before, one could add 3 of a product with 2 left. The server must still check this at checkout (Phase 4).
+- **Below 1024 px** a bar with the price and the button (`BuyBar`) shows while less than half of the main button is on screen; on phones it sits above the bottom navigation.
+- **Left out:** delivery, returns and guarantee text (no rules from the owner yet).
+
+## 2026-12-31 — Search and filters (owner approved the work; no Figma design)
+- **Search text** (`src/lib/catalog/search.ts`) is brought to one spelling first: Arabic ي/ك, آ/ا, digits, capitals, accents (POÄNG = poang), half spaces, joined or separate words, plural endings. Every word must match. Order: name and article number, type, colour, category, material. "ایکیا", "خرید" and "قیمت" are ignored, because they fit every product.
+- **Suggestions**: 2 categories and 5 products, 200 ms after typing stops, from `GET /api/search/suggestions`. In a panel from the header button (with the category links while the field is empty) and under the field of `/search`. Arrow keys, Enter and Escape work.
+- **The panel and the suggestions have the header's tone** (owner, 2026-12-31): dark over the dark part of the home page, light over its light part and on every light page. CSS only: `data-header-tone` in `globals.css` reads the same signals as the header. The filter and sort menus and the phone filter sheet use it too, so they are light (owner, same day). The category menu, the cart popover and the phone bottom bar stay dark.
+- **`/search` is `noindex`**. The parameter is `q`, as announced in the JSON-LD.
+- **Filter groups are ours, not IKEA's** (`src/lib/catalog/facets.ts`): IKEA's many colour and material names are mapped to 14 colours and 7 materials through the English text; small parts (clips, cords, linings) don't count as material; size is the longest outer side. A new name that fits no group is left out of that filter: a test checks that all 32 real products have a group.
+- **Choices live in the URL** (`src/lib/catalog/search-params.ts`) and work at once; each choice shows how many products it would leave.
+- **Page numbers, not infinite scroll** (24 per page; brief allows both): works without JavaScript and Back returns to the same place.
+- **The plain category list stays in the prerendered HTML** and is sent once; chosen results take its place (`CategoryListing`). All variants, also `?page=2`, keep the plain page as canonical. When a category passes 24 products, page 2 and up need their own canonical (brief §13.1).
+- **Not built:** sorting by popularity (no data).

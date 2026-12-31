@@ -2,29 +2,14 @@ import { describe, expect, it } from "vitest";
 import {
   formatMeasurement,
   formatPackage,
-  productSubtitle,
+  formatPackageTotal,
   variantAvailability,
 } from "./specs";
-
-const height = {
-  label: { fa: "ارتفاع", en: "Height" },
-  value: 42,
-  unit: "cm" as const,
-};
 
 describe("product specs", () => {
   it("shows measurements with Persian digits and units", () => {
     expect(formatMeasurement(42, "cm")).toBe("۴۲ سانتی‌متر");
     expect(formatMeasurement(1.5, "m²")).toBe("۱٫۵ متر مربع");
-  });
-
-  it("builds the subtitle from what is known", () => {
-    const color = { fa: "مشکی", en: "Black" };
-    expect(productSubtitle({ color, dimensions: [height] })).toBe(
-      "مشکی، ارتفاع ۴۲ سانتی‌متر",
-    );
-    expect(productSubtitle({ color, dimensions: [] })).toBe("مشکی");
-    expect(productSubtitle({ color: null, dimensions: [] })).toBeNull();
   });
 
   it("describes box and tube packages", () => {
@@ -46,6 +31,23 @@ describe("product specs", () => {
         weightKg: null,
       }),
     ).toBe("۶۵ سانتی‌متر، قطر ۱۲ سانتی‌متر");
+  });
+
+  it("adds up how much there is to carry", () => {
+    const box = {
+      quantity: 2,
+      lengthCm: null,
+      widthCm: null,
+      heightCm: null,
+      diameterCm: null,
+      weightKg: 18.66,
+    };
+    expect(
+      formatPackageTotal([box, { ...box, quantity: 1, weightKg: 22 }]),
+    ).toBe("۳ بسته، ۵۹٫۳۲ کیلوگرم");
+    expect(formatPackageTotal([box, { ...box, weightKg: null }])).toBe(
+      "۴ بسته",
+    );
   });
 
   it("derives a variant's availability from its stock", () => {

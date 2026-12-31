@@ -52,10 +52,12 @@ Status: ✅ done · 🔄 in progress · ⬜ todo
 - ✅ Mobile layout pass (2026-12-24): page no longer wider than the screen, 4×2 category grid, two-column product grid, 44 px card controls, draggable rows
 - ✅ Login switched off behind `AUTH_ENABLED` for Vercel testing (2026-12-24)
 - ✅ 32 real IKEA products (4 per category) with photos and full specs in the mock data (2026-12-25), ready for the product page; 96 sample products follow them
-- ⬜ Category pages: filters, sorting, infinite scroll + `?page=` (they show the first 24 products for now)
+- ✅ Search (2026-12-31, awaiting review): `/search?q=`, suggestions while typing in the header panel and on the page, Persian and English
+- ✅ Filters, sorting and page numbers on category pages and search results (2026-12-31, awaiting review): category (search only), colour, material, size, price, in stock; one bottom sheet on phones
+- ⬜ Intro texts of the categories (drafts for the owner to approve)
 - ✅ Product pages `/products/[slug]` from Figma `490:300` (2026-12-29, awaiting review): photo gallery, colours, add to cart, stock strip, description, specs, similar products, metadata + JSON-LD, sitemap entries
-- ⬜ Product page: photo zoom and favourite (heart) button from the brief (not in the design)
-- ⬜ Search (`/search` 404s until then)
+- ✅ Product page redesigned (2026-12-31, second version, awaiting review): contained width, 460 px photo with thumbnails, purchase box, heart button, animated spec drawers, room photo beside the specs, price bar on phones and tablets; the + stops at the stock everywhere
+- ⬜ A page that lists favourites (the heart on the product page already saves them), and whether the cards get a heart too
 ## Phase 4 — Cart & checkout ⬜
 ## Phase 5 — User account ⬜
 ## Phase 6 — Admin panel + IKEA importer ⬜

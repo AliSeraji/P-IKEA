@@ -63,7 +63,14 @@
 - [ ] Favorite (heart) button: brief §10.2 wants it on product cards; not in the design.
 - [x] Phone tap targets: solved with a 44 px minimum height (2026-12-24, see decisions.md).
 
+## Search and filters (2026-12-31)
+- [ ] The look has no Figma design (made in the current style, owner's choice): designer to confirm or send one.
+- [ ] The 96 sample products have no colour, material or size, so these filters leave them out. Real products need this data.
+- [ ] Sorting by popularity (brief §10.3) needs sales or view numbers, which don't exist yet.
+
 ## Product page (Figma `490:300`, 2026-12-29)
-- [ ] The design is empty below the first section: confirm the description, specs and similar products added there.
+- [ ] The page was redesigned on 2026-12-31 (see decisions.md): owner and designer to confirm the layout, or send the new design.
 - [ ] Give the connected Figma account access to file `WnsdYQtVSwa1JeKX881L6W`, so exact font sizes and colours can be read.
-- [ ] Photo zoom and the favourite (heart) button are in the brief but not in the design: where should they go?
+- [x] Photo zoom: no magnifier (owner, 2026-12-31).
+- [ ] Where do guests find their favourites while login is off? The heart is on the product page since 2026-12-31 and saves in the browser, but no page lists them.
+- [ ] Delivery, assembly and returns: short texts for next to the button (shipping cost and area are asked above).

@@ -6,10 +6,11 @@ import { ProductCard } from "@/components/common/product-card";
 import { LIGHT_ROW } from "@/components/common/product-rows";
 import { LightPage } from "@/components/layout/light-page";
 import { ProductDetails } from "@/features/catalog/components/product-details";
+import { ProductHighlights } from "@/features/catalog/components/product-highlights";
 import { ProductOverview } from "@/features/catalog/components/product-overview";
+import { PurchaseFacts } from "@/features/catalog/components/purchase-facts";
 import { categoryHref, decodeSlug } from "@/lib/catalog/category";
 import { productHref } from "@/lib/catalog/product";
-import { productSubtitle } from "@/lib/catalog/specs";
 import { getCategories } from "@/lib/data/categories";
 import {
   getProductSlugs,
@@ -22,8 +23,9 @@ import { cn } from "@/lib/utils";
 
 const DESCRIPTION_MAX = 160;
 
-// Side margins of 160px on the 1728px wide Figma frame.
-const SIDE = "px-4 md:px-6 lg:px-[9.26%]";
+const SPECS_ID = "specs";
+const RELATED_SIZES =
+  "(min-width: 1280px) 290px, (min-width: 1024px) 30vw, (min-width: 768px) 25vw, (min-width: 640px) 33vw, 53vw";
 
 export async function generateStaticParams() {
   const products = await getProductSlugs();
@@ -64,67 +66,71 @@ export default async function ProductPage({
     getRelatedProducts(product.categoryId, product.id),
   ]);
   const category = categories.find(({ id }) => id === product.categoryId);
-  const subtitle = productSubtitle(product);
   const path = productHref(product);
 
   return (
     <LightPage>
       <JsonLd data={productJsonLd(product, path)} />
 
-      <div className={cn("pb-8 lg:pb-[60px]", SIDE)}>
-        <div className="py-3 lg:py-[14px]">
-          <Breadcrumbs
-            items={[
-              { name: "خانه", path: "/" },
-              { name: "دسته‌بندی‌ها", path: "/categories" },
-              ...(category
-                ? [{ name: category.name.fa, path: categoryHref(category) }]
-                : []),
-              { name: product.name.fa, path },
-            ]}
+      <div className="mx-auto max-w-[1328px] px-4 pt-5 md:px-6 md:pt-8 lg:px-[48px]">
+        <Breadcrumbs
+          items={[
+            { name: "خانه", path: "/" },
+            { name: "دسته‌بندی‌ها", path: "/categories" },
+            ...(category
+              ? [{ name: category.name.fa, path: categoryHref(category) }]
+              : []),
+            { name: product.name.fa, path },
+          ]}
+        />
+        <div className="mt-[16px] md:mt-[24px]">
+          <ProductOverview
+            product={{
+              id: product.id,
+              name: product.name,
+              color: product.color,
+              images: product.images,
+              price: product.price,
+              variants: product.variants,
+              availability: product.availability,
+              stock: product.stock,
+              hasLight: product.hasLight,
+            }}
+            facts={<PurchaseFacts product={product} />}
+            highlights={
+              <ProductHighlights product={product} specsId={SPECS_ID} />
+            }
           />
         </div>
-        <ProductOverview
-          product={{
-            id: product.id,
-            name: product.name,
-            images: product.images,
-            price: product.price,
-            variants: product.variants,
-            availability: product.availability,
-            stock: product.stock,
-            hasLight: product.hasLight,
-          }}
-        >
-          <h1 className="text-[20px]/[32px] font-bold">{product.name.fa}</h1>
-          {subtitle && (
-            <p className="text-[20px]/[32px] font-extralight">{subtitle}</p>
-          )}
-        </ProductOverview>
+        <div className="mt-[40px] border-t border-divider pt-[32px] md:mt-[64px] md:pt-[56px]">
+          <ProductDetails product={product} id={SPECS_ID} />
+        </div>
       </div>
 
-      <div className={cn("border-t border-divider py-8 lg:py-[56px]", SIDE)}>
-        <ProductDetails product={product} />
-      </div>
-
-      {related.length > 0 && (
-        <div className="border-t border-divider pt-5 pb-12 cv-auto lg:pt-[45px] lg:pb-[80px]">
+      {/* Room at the end for the bar with the price below `lg`. */}
+      <div className="mx-auto max-w-[1328px] pt-[48px] pb-[112px] md:pt-[72px] lg:px-[44px] lg:pb-[80px]">
+        {related.length > 0 && (
           <HorizontalList
             className={cn(
               LIGHT_ROW.list,
-              "lg:mx-[calc(9.26%-4px)] lg:[--row-title-inset:0px]",
+              "cv-auto md:[--row-gap:25px] md:[--row-inset:24px] lg:mx-0 lg:[--row-gap:24px] lg:[--row-title-inset:0px] min-[125rem]:[--row-cards:4] min-[160rem]:[--row-cards:4]",
             )}
-            title="محصولات مشابه"
+            title={
+              <span className="text-[20px]/[32px] font-bold md:text-[24px]/[36px]">
+                محصولات مشابه
+              </span>
+            }
+            ariaLabel="محصولات مشابه"
             seeAllHref={category && categoryHref(category)}
             items={related}
             getKey={(item) => item.id}
             renderItem={(item) => (
-              <ProductCard product={item} sizes={LIGHT_ROW.imageSizes} />
+              <ProductCard product={item} sizes={RELATED_SIZES} />
             )}
             itemWidth={LIGHT_ROW.item}
           />
-        </div>
-      )}
+        )}
+      </div>
     </LightPage>
   );
 }

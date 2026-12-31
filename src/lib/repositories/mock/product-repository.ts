@@ -1,3 +1,18 @@
+import { sortCategories } from "@/lib/catalog/category";
+import {
+  buildFacets,
+  compareProducts,
+  type FilterableProduct,
+  matchesFilters,
+  toFilterable,
+} from "@/lib/catalog/facets";
+import {
+  buildSearchIndex,
+  scoreSearch,
+  type SearchIndex,
+  searchTokens,
+} from "@/lib/catalog/search";
+import categories from "@/mocks/categories.json";
 import products from "@/mocks/products.json";
 import {
   MEASUREMENT_UNITS,
@@ -6,7 +21,7 @@ import {
   type ImageAsset,
   type Product,
 } from "@/types/catalog";
-import type { ProductRepository } from "../types";
+import type { ProductQuery, ProductRepository } from "../types";
 
 const AVAILABILITY: readonly Availability[] = [
   "in_stock",
@@ -41,21 +56,55 @@ const fixtures: Product[] = products.map((product) => ({
   })),
 }));
 
-function matchesSearch(product: Product, search: string) {
-  const needle = search.trim().toLowerCase();
-  return (
-    product.name.fa.includes(needle) ||
-    product.name.en.toLowerCase().includes(needle)
-  );
+type Entry = {
+  product: Product;
+  filterable: FilterableProduct;
+  index: SearchIndex;
+};
+
+const entries: Entry[] = fixtures.map((product) => {
+  const category = categories.find(({ id }) => id === product.categoryId);
+  return {
+    product,
+    filterable: toFilterable(product, category?.slug ?? null),
+    index: buildSearchIndex(product, category?.name ?? null),
+  };
+});
+
+const categoryOptions = sortCategories(categories).map(({ slug, name }) => ({
+  value: slug,
+  label: name.fa,
+}));
+
+/** The products of a category or a search, before any filter. */
+function findEntries({
+  categoryIds,
+  search,
+}: Pick<ProductQuery, "categoryIds" | "search">): Entry[] {
+  const inCategories = categoryIds?.length
+    ? entries.filter(({ product }) => categoryIds.includes(product.categoryId))
+    : entries;
+  if (search === undefined) return inCategories;
+
+  const tokens = searchTokens(search);
+  if (!tokens) return [];
+  if (tokens.length === 0) return inCategories;
+  return inCategories
+    .map((entry) => ({ entry, score: scoreSearch(entry.index, tokens) }))
+    .filter(({ score }) => score > 0)
+    .sort((a, b) => b.score - a.score)
+    .map(({ entry }) => entry);
 }
 
 export const mockProductRepository: ProductRepository = {
-  async list({ categoryIds, search, page, pageSize }) {
-    const matches = fixtures.filter(
-      (product) =>
-        (!categoryIds?.length || categoryIds.includes(product.categoryId)) &&
-        (!search || matchesSearch(product, search)),
-    );
+  async list({ filters, sort = "default", page, pageSize, ...scope }) {
+    const matches = findEntries(scope)
+      .filter(
+        ({ filterable }) => !filters || matchesFilters(filterable, filters),
+      )
+      .map(({ product }) => product);
+    const compare = compareProducts(sort);
+    if (compare) matches.sort(compare);
     const start = (page - 1) * pageSize;
     return {
       items: matches.slice(start, start + pageSize),
@@ -63,6 +112,13 @@ export const mockProductRepository: ProductRepository = {
       page,
       pageSize,
     };
+  },
+  async facets({ filters, ...scope }) {
+    return buildFacets(
+      findEntries(scope).map(({ filterable }) => filterable),
+      filters,
+      categoryOptions,
+    );
   },
   async findBySlug(slug) {
     return fixtures.find((product) => product.slug === slug) ?? null;

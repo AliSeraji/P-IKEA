@@ -1,7 +1,9 @@
-import { Plus } from "lucide-react";
+import Image from "next/image";
 import type { ReactNode } from "react";
+import { Disclosure } from "@/components/common/disclosure";
 import { formatMeasurement, formatPackage } from "@/lib/catalog/specs";
 import { formatNumber, toPersianDigits } from "@/lib/format";
+import { cn } from "@/lib/utils";
 import type { Product } from "@/types/catalog";
 
 type Row = { label: string; value: ReactNode };
@@ -12,7 +14,7 @@ function SpecRows({ rows }: { rows: Row[] }) {
       {rows.map(({ label, value }, index) => (
         <div
           key={index}
-          className="grid grid-cols-[2fr_3fr] gap-4 py-[7px] text-[14px]/[26px]"
+          className="grid grid-cols-[2fr_3fr] gap-4 py-[6px] text-[14px]/[26px] sm:grid-cols-[180px_minmax(0,1fr)]"
         >
           <dt className="text-muted-foreground">{label}</dt>
           <dd>{value}</dd>
@@ -22,33 +24,18 @@ function SpecRows({ rows }: { rows: Row[] }) {
   );
 }
 
-function SpecGroup({
-  title,
-  open,
-  children,
+/** All specs in drawers, next to a photo of the product in a room. */
+export function ProductDetails({
+  product,
+  id,
 }: {
-  title: string;
-  open?: boolean;
-  children: ReactNode;
+  product: Product;
+  id: string;
 }) {
-  return (
-    <details open={open} className="group/spec border-b border-divider">
-      <summary className="flex min-h-[60px] cursor-pointer list-none items-center justify-between gap-4 rounded-[2px] text-[16px]/[24px] outline-none focus-visible:ring-2 focus-visible:ring-ring [&::-webkit-details-marker]:hidden">
-        <h3>{title}</h3>
-        <Plus
-          aria-hidden
-          strokeWidth={1}
-          className="size-[24px] shrink-0 transition-transform duration-150 group-open/spec:rotate-45 motion-reduce:transition-none"
-        />
-      </summary>
-      <div className="pb-[20px]">{children}</div>
-    </details>
-  );
-}
-
-/** Below the overview: the description, and the specs as groups that open and close. */
-export function ProductDetails({ product }: { product: Product }) {
-  const { notes, dimensions, materials, care, packages, source } = product;
+  const { dimensions, materials, care, packages, source } = product;
+  const roomPhoto = product.images
+    .slice(1)
+    .find(({ background }) => background === "scene");
 
   const general: Row[] = [
     { label: "نوع محصول", value: product.productType.fa },
@@ -65,56 +52,53 @@ export function ProductDetails({ product }: { product: Product }) {
   ];
 
   return (
-    <div className="grid gap-8 lg:grid-cols-[400px_minmax(0,1fr)] lg:gap-[40px]">
-      <section>
-        <h2 className="text-[20px]/[32px] font-bold">درباره محصول</h2>
-        <p className="mt-[12px] text-[16px]/[32px]">{product.description.fa}</p>
-        {notes.length > 0 && (
-          <ul className="mt-[16px] flex flex-col gap-[8px] border-s-2 border-product-frame ps-[14px] text-[14px]/[26px] text-muted-foreground">
-            {notes.map((note) => (
-              <li key={note.en}>{note.fa}</li>
-            ))}
-          </ul>
-        )}
-      </section>
-
-      <section>
-        <h2 className="text-[20px]/[32px] font-bold">مشخصات</h2>
-        <div className="mt-[12px] border-t border-divider">
-          <SpecGroup title="مشخصات کلی" open>
+    <section
+      id={id}
+      className={cn(
+        "scroll-mt-[76px]",
+        roomPhoto &&
+          "grid gap-[32px] md:grid-cols-[minmax(0,1fr)_280px] lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-[56px] xl:grid-cols-[minmax(0,1fr)_460px] xl:gap-[80px]",
+      )}
+    >
+      <div>
+        <h2 className="text-[20px]/[32px] font-bold md:text-[24px]/[36px]">
+          مشخصات محصول
+        </h2>
+        <div className="mt-[16px] border-t border-divider">
+          <Disclosure title="مشخصات کلی" defaultOpen>
             <SpecRows rows={general} />
-          </SpecGroup>
+          </Disclosure>
           {dimensions.length > 0 && (
-            <SpecGroup title="ابعاد و اندازه‌ها" open>
+            <Disclosure title="ابعاد و اندازه‌ها" defaultOpen>
               <SpecRows
                 rows={dimensions.map(({ label, value, unit }) => ({
                   label: label.fa,
                   value: formatMeasurement(value, unit),
                 }))}
               />
-            </SpecGroup>
+            </Disclosure>
           )}
           {materials.length > 0 && (
-            <SpecGroup title="جنس">
+            <Disclosure title="جنس">
               <SpecRows
                 rows={materials.map(({ part, material }) => ({
                   label: part?.fa ?? "کل محصول",
                   value: material.fa,
                 }))}
               />
-            </SpecGroup>
+            </Disclosure>
           )}
           {care.length > 0 && (
-            <SpecGroup title="نگهداری و شست‌وشو">
+            <Disclosure title="نگهداری و شست‌وشو">
               <ul className="flex flex-col gap-[8px] text-[14px]/[26px]">
                 {care.map((tip) => (
                   <li key={tip.en}>{tip.fa}</li>
                 ))}
               </ul>
-            </SpecGroup>
+            </Disclosure>
           )}
           {packages.length > 0 && (
-            <SpecGroup title="بسته‌بندی">
+            <Disclosure title="بسته‌بندی">
               <SpecRows
                 rows={packages.map((box, index) => ({
                   label:
@@ -125,10 +109,27 @@ export function ProductDetails({ product }: { product: Product }) {
                   value: formatPackage(box),
                 }))}
               />
-            </SpecGroup>
+            </Disclosure>
           )}
         </div>
-      </section>
-    </div>
+      </div>
+
+      {roomPhoto && (
+        <figure className="md:sticky md:top-[80px] md:self-start">
+          <div className="relative aspect-square overflow-hidden rounded-[4px] bg-swatch">
+            <Image
+              src={roomPhoto.url}
+              alt=""
+              fill
+              sizes="(min-width: 1280px) 460px, (min-width: 1024px) 380px, (min-width: 768px) 280px, 92vw"
+              className="object-cover"
+            />
+          </div>
+          <figcaption className="mt-[12px] text-[13px]/[22px] text-muted-foreground">
+            {roomPhoto.alt}
+          </figcaption>
+        </figure>
+      )}
+    </section>
   );
 }

@@ -2,7 +2,6 @@ import { formatNumber } from "@/lib/format";
 import type {
   Availability,
   MeasurementUnit,
-  Product,
   ProductPackage,
   Variant,
 } from "@/types/catalog";
@@ -29,18 +28,6 @@ export function formatMeasurement(
   return `${formatNumber(value)} ${UNIT_LABELS[unit]}`;
 }
 
-/** The line under the product's name: its colour and its first dimension. */
-export function productSubtitle(
-  product: Pick<Product, "color" | "dimensions">,
-): string | null {
-  const [size] = product.dimensions;
-  const parts = [
-    product.color?.fa,
-    size && `${size.label.fa} ${formatMeasurement(size.value, size.unit)}`,
-  ].filter(Boolean);
-  return parts.length > 0 ? parts.join("، ") : null;
-}
-
 export function formatPackage(box: ProductPackage): string {
   const sides = [box.lengthCm, box.widthCm, box.heightCm].filter(
     (side) => side !== null,
@@ -52,6 +39,22 @@ export function formatPackage(box: ProductPackage): string {
     box.weightKg !== null && formatMeasurement(box.weightKg, "kg"),
   ].filter(Boolean);
   return parts.join("، ");
+}
+
+/** "۲ بسته، ۷۲٫۷۸ کیلوگرم": how much there is to carry. */
+export function formatPackageTotal(boxes: ProductPackage[]): string {
+  const count = boxes.reduce((total, { quantity }) => total + quantity, 0);
+  const weight = boxes.reduce(
+    (total, { quantity, weightKg }) => total + quantity * (weightKg ?? 0),
+    0,
+  );
+  const isWeightKnown = boxes.every(({ weightKg }) => weightKg !== null);
+  return [
+    `${formatNumber(count)} بسته`,
+    isWeightKnown && formatMeasurement(Math.round(weight * 100) / 100, "kg"),
+  ]
+    .filter(Boolean)
+    .join("، ");
 }
 
 export function variantAvailability({
